@@ -4,6 +4,7 @@ from typing import AsyncIterator
 
 from pipeline.comps import run_comps_step
 from pipeline.draft import run_draft_step
+from pipeline.laws import LawCitation, fetch_texas_protest_laws
 from pipeline.math_engine import compute_math
 from pipeline.search import PageDocument
 from pipeline.subject import run_subject_step
@@ -109,14 +110,29 @@ async def run_live_pipeline(
             tax_rate_input=req.tax_rate,
         )
 
-        # Step 5: Draft
+        # Step 5: Pull live Texas Tax Code & TCAD rules via Tavily, then Draft
         yield ProgressEvent(
             step="draft",
-            message="Drafting Travis County property tax protest letter...",
+            message="Fetching live Texas Tax Code statutes & TCAD rules and drafting protest letter...",
         )
-        protest = await run_draft_step(subject, comps, analysis, verifier_issues)
+        law_citations, law_docs = await fetch_texas_protest_laws(
+            homestead_cap_flag=analysis.homestead_cap_flag,
+        )
+        protest = await run_draft_step(
+            subject,
+            comps,
+            analysis,
+            verifier_issues,
+            legal_authorities=law_citations,
+        )
 
-        sources = _collect_sources(subject, comps, all_docs)
+        sources = _collect_sources(subject, comps, all_docs + law_docs)
+        # Ensure live statutory/TCAD law citations are always included in sources
+        seen_src = {s.url for s in sources}
+        for c in law_citations:
+            if c.url not in seen_src:
+                seen_src.add(c.url)
+                sources.append(SourceItem(title=f"{c.section} — {c.title}", url=c.url))
         result = SledgeResult(
             subject=subject,
             comps=comps,

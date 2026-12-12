@@ -9,6 +9,7 @@ import anthropic
 
 from config import API_TIMEOUT_SECONDS, MODEL, PARSER, get_anthropic_api_key
 from pipeline.draft import DRAFT_SYSTEM_PROMPT
+from pipeline.laws import LawCitation, fetch_texas_protest_laws
 from pipeline.math_engine import compute_math
 from pipeline.runner import run_live_pipeline
 from pipeline.subject import run_subject_step
@@ -88,6 +89,7 @@ async def _run_war_room_draft(
     attacks: list[WarRoomAttack],
     verdict: WarRoomVerdict,
     cached_bundle: str,
+    legal_authorities: list[LawCitation] | None = None,
 ) -> ProtestDraft:
     system = build_cached_system(DRAFT_SYSTEM_PROMPT + WAR_ROOM_DRAFT_ADDENDUM, cached_bundle)
     payload = {
@@ -95,6 +97,7 @@ async def _run_war_room_draft(
         "comps": [c.model_dump() for c in comps],
         "analysis": analysis.model_dump(),
         "verifier_issues": verifier_issues,
+        "legal_authorities": [c.model_dump() for c in (legal_authorities or [])],
         "war_room_evidence": [e.model_dump() for e in evidence],
         "war_room_attacks": [a.model_dump() for a in attacks],
         "war_room_verdict": verdict.model_dump(),
@@ -204,13 +207,18 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
         tax_rate_input=req.tax_rate,
     )
 
-    # Step 7: Draft citing comps, defects, and market evidence (using cached bundle)
+    # Step 7: Fetch live Texas Tax Code & TCAD rules via Tavily, then draft protest letter
     ctx.emit(
         ProgressEvent(
             step="draft",
-            message="Drafting War Room protest letter citing comps, defects, and market trends...",
+            message="Fetching live Texas Tax Code statutes & TCAD rules and drafting War Room protest letter...",
         )
     )
+    law_citations, law_docs = await fetch_texas_protest_laws(
+        homestead_cap_flag=analysis.homestead_cap_flag,
+    )
+    for doc in law_docs:
+        ctx.record_source(doc.url, doc.content, title=doc.title, counted_page=True)
     protest = await _run_war_room_draft(
         subject,
         final_comps,
@@ -220,6 +228,7 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
         attacks,
         verdict,
         full_bundle,
+        legal_authorities=law_citations,
     )
 
     cited_urls: list[str] = []
@@ -242,6 +251,8 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
     for atk in attacks:
         if atk.source_url:
             cited_urls.append(atk.source_url)
+    for c in law_citations:
+        cited_urls.append(c.url)
 
     sources = ctx.build_sources(cited_urls)
     elapsed = round(time.monotonic() - started, 2)
