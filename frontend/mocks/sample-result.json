@@ -1,0 +1,62 @@
+{
+  "subject": {
+    "address": "1407 Brentwood St, Austin, TX 78757",
+    "sqft": { "value": 1620, "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": "TCAD improvement detail, main area" },
+    "year_built": { "value": 1954, "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": null },
+    "beds": { "value": 3, "tag": "SOURCED", "source_url": "https://www.redfin.com/TX/Austin/1407-Brentwood-St-78757/home/0000001", "formula": null, "note": null },
+    "baths": { "value": 2, "tag": "USER_PROVIDED", "source_url": null, "formula": null, "note": "From the appraisal notice you entered" },
+    "lot_size": { "value": null, "tag": "NOT_FOUND", "source_url": null, "formula": null, "note": "Lot size not found in public sources" },
+    "tcad_market_value": { "value": 712500, "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": "2026 preliminary market value" },
+    "tcad_appraised_value": { "value": 598950, "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": "Appraised value after 10% homestead cap" }
+  },
+  "comps": [
+    { "address": "5602 Woodrow Ave, Austin, TX 78756", "price": { "value": 629000, "tag": "SOURCED", "source_url": "https://www.redfin.com/TX/Austin/5602-Woodrow-Ave-78756/home/0000002", "formula": null, "note": null }, "sold_date": "2026-03-14", "sqft": 1580, "beds": 3, "baths": 2, "price_per_sqft": 398.1, "source_url": "https://www.redfin.com/TX/Austin/5602-Woodrow-Ave-78756/home/0000002", "weak": false, "weak_reason": null },
+    { "address": "1503 W Koenig Ln, Austin, TX 78756", "price": { "value": 692500, "tag": "SOURCED", "source_url": "https://www.zillow.com/homedetails/1503-W-Koenig-Ln-Austin-TX-78756/0000003_zpid/", "formula": null, "note": null }, "sold_date": "2026-02-02", "sqft": 1710, "beds": 3, "baths": 2, "price_per_sqft": 404.97, "source_url": "https://www.zillow.com/homedetails/1503-W-Koenig-Ln-Austin-TX-78756/0000003_zpid/", "weak": false, "weak_reason": null },
+    { "address": "1609 Brentwood St, Austin, TX 78757", "price": { "value": 616000, "tag": "SOURCED", "source_url": "https://www.redfin.com/TX/Austin/1609-Brentwood-St-78757/home/0000004", "formula": null, "note": null }, "sold_date": "2026-04-21", "sqft": 1495, "beds": 3, "baths": 1.5, "price_per_sqft": 412.04, "source_url": "https://www.redfin.com/TX/Austin/1609-Brentwood-St-78757/home/0000004", "weak": false, "weak_reason": null },
+    { "address": "5300 Grover Ave, Austin, TX 78756", "price": { "value": 705000, "tag": "SOURCED", "source_url": "https://www.zillow.com/homedetails/5300-Grover-Ave-Austin-TX-78756/0000005_zpid/", "formula": null, "note": null }, "sold_date": "2025-07-30", "sqft": 1900, "beds": 4, "baths": 3, "price_per_sqft": 371.05, "source_url": "https://www.zillow.com/homedetails/5300-Grover-Ave-Austin-TX-78756/0000005_zpid/", "weak": true, "weak_reason": "17% larger than subject and sold more than 6 months before Jan 1" },
+    { "address": "1206 Romeria Dr, Austin, TX 78757", "price": { "value": 649500, "tag": "SOURCED", "source_url": "https://www.redfin.com/TX/Austin/1206-Romeria-Dr-78757/home/0000006", "formula": null, "note": null }, "sold_date": "2026-01-09", "sqft": 1550, "beds": 3, "baths": 2, "price_per_sqft": 419.03, "source_url": "https://www.redfin.com/TX/Austin/1206-Romeria-Dr-78757/home/0000006", "weak": false, "weak_reason": null },
+    { "address": "5709 Shoal Creek Blvd, Austin, TX 78757", "price": { "value": 653500, "tag": "SOURCED", "source_url": "https://www.zillow.com/homedetails/5709-Shoal-Creek-Blvd-Austin-TX-78757/0000007_zpid/", "formula": null, "note": null }, "sold_date": "2025-12-05", "sqft": 1680, "beds": 3, "baths": 2, "price_per_sqft": 388.99, "source_url": "https://www.zillow.com/homedetails/5709-Shoal-Creek-Blvd-Austin-TX-78757/0000007_zpid/", "weak": true, "weak_reason": "Fronts a busy arterial road, which can lower price" }
+  ],
+  "analysis": {
+    "median_price_per_sqft": { "value": 401.54, "tag": "CALCULATED", "source_url": null, "formula": "median(398.10, 404.97, 412.04, 371.05, 419.03, 388.99) = (398.10 + 404.97) / 2", "note": "Median of 6 comparable sales" },
+    "indicated_value": { "value": 650495, "tag": "CALCULATED", "source_url": null, "formula": "401.54 $/sqft x 1,620 sqft", "note": null },
+    "proposed_value": { "value": 712500, "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": "TCAD 2026 proposed market value" },
+    "requested_value": { "value": 650495, "tag": "CALCULATED", "source_url": null, "formula": "= indicated value from median comp $/sqft", "note": null },
+    "tax_rate": { "value": 0.02, "tag": "ASSUMED", "source_url": null, "formula": null, "note": "Typical combined Austin rate. Check your notice for the exact rate." },
+    "est_annual_savings": { "value": 1240.1, "tag": "CALCULATED", "source_url": null, "formula": "(712,500 - 650,495) x 2.0%", "note": "Upper bound. The homestead cap may reduce this-year savings." },
+    "worth_filing": true,
+    "homestead_cap_flag": true,
+    "homestead_cap_note": "Your appraised value ($598,950) is already limited by the 10% homestead cap and sits below the value we request ($650,495). A successful protest lowers your market value and protects future years, but may not lower this year's bill."
+  },
+  "verifier_issues": [
+    "Recomputed all 6 comp $/sqft values from listed price and sqft. All match within $0.01.",
+    "Median $/sqft recomputed independently: 401.54. Matches.",
+    "Lot size not found on TCAD or listing sites. Left blank instead of estimating.",
+    "5300 Grover Ave sold 5 months before the Jan 1 valuation date. Flagged as weak, kept in median.",
+    "Baths taken from your notice because Redfin (2) and Zillow (2.5) disagree."
+  ],
+  "protest": {
+    "summary": "TCAD's proposed market value of $712,500 is about 9.5% above what six recent nearby sales support. Comparable homes sold for a median of $401.54 per square foot, which indicates a value of $650,495.",
+    "grounds": "Value is over market value (Texas Tax Code 41.41(a)(1)). Value is unequal compared with other properties (Texas Tax Code 41.41(a)(2)).",
+    "talking_points": [
+      "Six homes within one mile sold between July 2025 and April 2026 at a median of $401.54 per square foot.",
+      "At 1,620 sqft, that median indicates a market value of $650,495, not $712,500.",
+      "Even the highest comp ($419.03/sqft) implies only $678,829, still below TCAD's value.",
+      "The home was built in 1954 with original layout. Most comps have updated kitchens per their listings.",
+      "I request a market value of $650,495. I can accept a value at or below $665,000 to settle today."
+    ],
+    "how_to_file": "File online through the TCAD Portal at traviscad.org by May 15 (or 30 days after your notice was mailed, whichever is later). Choose 'Value is over market value' and 'Value is unequal'. Upload this letter and the comp list as evidence. You can also mail Form 50-132 to Travis Central Appraisal District, P.O. Box 149012, Austin, TX 78714. TCAD may offer an informal settlement online before your ARB hearing.",
+    "full_text_markdown": "# Notice of Protest and Evidence Summary\n\n**To:** Travis Central Appraisal District, Appraisal Review Board  \n**Property:** 1407 Brentwood St, Austin, TX 78757  \n**Tax year:** 2026  \n**Date:** ____________\n\n## Request\n\nI protest the 2026 proposed market value of **$712,500** for the property above. Based on recent comparable sales, I request a market value of **$650,495**.\n\n## Grounds\n\n1. The value is over market value (Texas Tax Code 41.41(a)(1)).\n2. The value is unequal compared with other properties (Texas Tax Code 41.41(a)(2)).\n\n## Subject property\n\n| Item | Value | Source |\n|---|---|---|\n| Living area | 1,620 sqft | TCAD property detail |\n| Year built | 1954 | TCAD property detail |\n| Beds / baths | 3 / 2 | Redfin, owner notice |\n| Proposed market value | $712,500 | TCAD 2026 notice |\n\n## Comparable sales\n\n| Address | Sold | Price | Sqft | $/sqft |\n|---|---|---|---|---|\n| 5602 Woodrow Ave | 2026-03-14 | $629,000 | 1,580 | $398.10 |\n| 1503 W Koenig Ln | 2026-02-02 | $692,500 | 1,710 | $404.97 |\n| 1609 Brentwood St | 2026-04-21 | $616,000 | 1,495 | $412.04 |\n| 5300 Grover Ave | 2025-07-30 | $705,000 | 1,900 | $371.05 |\n| 1206 Romeria Dr | 2026-01-09 | $649,500 | 1,550 | $419.03 |\n| 5709 Shoal Creek Blvd | 2025-12-05 | $653,500 | 1,680 | $388.99 |\n| **Median** | | | | **$401.54** |\n\n## Calculation\n\nMedian price per square foot of $401.54 multiplied by 1,620 sqft of living area gives an indicated market value of **$650,495**. This is $62,005 (8.7%) below the proposed value.\n\n## Conclusion\n\nThe evidence shows the proposed value exceeds market value. I ask the Appraisal Review Board to set the 2026 market value at $650,495.\n\nRespectfully submitted,\n\n______________________________  \nProperty owner\n\n---\n\n*Sources: TCAD property detail; Redfin and Zillow sale records listed above.*\n"
+  },
+  "sources": [
+    { "title": "TCAD property detail, 1407 Brentwood St", "url": "https://travis.prodigycad.com/property-detail/0000000001" },
+    { "title": "Redfin, 5602 Woodrow Ave sale", "url": "https://www.redfin.com/TX/Austin/5602-Woodrow-Ave-78756/home/0000002" },
+    { "title": "Zillow, 1503 W Koenig Ln sale", "url": "https://www.zillow.com/homedetails/1503-W-Koenig-Ln-Austin-TX-78756/0000003_zpid/" },
+    { "title": "Redfin, 1609 Brentwood St sale", "url": "https://www.redfin.com/TX/Austin/1609-Brentwood-St-78757/home/0000004" },
+    { "title": "Zillow, 5300 Grover Ave sale", "url": "https://www.zillow.com/homedetails/5300-Grover-Ave-Austin-TX-78756/0000005_zpid/" },
+    { "title": "Redfin, 1206 Romeria Dr sale", "url": "https://www.redfin.com/TX/Austin/1206-Romeria-Dr-78757/home/0000006" },
+    { "title": "Zillow, 5709 Shoal Creek Blvd sale", "url": "https://www.zillow.com/homedetails/5709-Shoal-Creek-Blvd-Austin-TX-78757/0000007_zpid/" },
+    { "title": "Texas Tax Code Chapter 41, Local Review", "url": "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.41.htm" },
+    { "title": "TCAD: Protesting your value", "url": "https://traviscad.org/protests/" }
+  ]
+}
