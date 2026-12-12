@@ -1,12 +1,13 @@
 {
   "subject": {
-    "address": "506 Krebs Ln, Austin, TX 78704",
+    "address": "2412 Jones Rd, Austin, TX 78745",
+    "property_id": null,
     "sqft": {
-      "value": 1025,
+      "value": 3280,
       "tag": "SOURCED",
-      "source_url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955",
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
       "formula": null,
-      "note": "Realtor.com lists 3 bed, 1 bath, 1,025 sqft single family home at 506 Krebs Ln."
+      "note": "Redfin sold listing: 3280 sq. ft."
     },
     "year_built": {
       "value": null,
@@ -16,214 +17,196 @@
       "note": null
     },
     "beds": {
-      "value": 3,
+      "value": 4,
       "tag": "SOURCED",
-      "source_url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955",
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
       "formula": null,
       "note": null
     },
     "baths": {
-      "value": 1,
+      "value": 3,
       "tag": "SOURCED",
-      "source_url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955",
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
       "formula": null,
       "note": null
     },
     "lot_size": {
-      "value": null,
-      "tag": "NOT_FOUND",
-      "source_url": null,
+      "value": 2.75,
+      "tag": "SOURCED",
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
       "formula": null,
-      "note": null
+      "note": "Unit is acres (2.75 acres)"
     },
     "tcad_market_value": {
-      "value": 850000.0,
+      "value": 1550000.0,
       "tag": "USER_PROVIDED",
       "source_url": null,
       "formula": null,
       "note": "Proposed market value from user appraisal notice"
     },
     "tcad_appraised_value": {
-      "value": null,
-      "tag": "NOT_FOUND",
+      "value": 1480000.0,
+      "tag": "USER_PROVIDED",
       "source_url": null,
       "formula": null,
-      "note": null
+      "note": "Proposed appraised value from user appraisal notice"
     }
   },
   "comps": [
     {
-      "address": "507 Krebs Ln, Austin, TX 78704",
+      "address": "5202 Buffalo Pass, Austin, TX 78745",
       "price": {
-        "value": 499000.0,
+        "value": 859000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
+        "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
         "formula": null,
         "note": null
       },
-      "sold_date": "2026-02-24",
-      "sqft": 1025.0,
-      "beds": 3.0,
-      "baths": 1.0,
-      "price_per_sqft": 486.83,
-      "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "4503 Garnett St, Austin, TX 78745",
-      "price": {
-        "value": 345000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-11-26",
-      "sqft": 1020.0,
-      "beds": 3.0,
-      "baths": 1.0,
-      "price_per_sqft": 338.24,
-      "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "2404 Euclid Ave, Austin, TX 78704",
-      "price": {
-        "value": 610000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-04-25",
-      "sqft": 1050.0,
-      "beds": 2.0,
-      "baths": 1.0,
-      "price_per_sqft": 580.95,
-      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "63 Navasota St, Austin, TX 78702",
-      "price": {
-        "value": 575000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-06-27",
-      "sqft": 996.0,
-      "beds": 2.0,
-      "baths": 2.0,
-      "price_per_sqft": 577.31,
-      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "412 Krebs Ln, Austin, TX 78704",
-      "price": {
-        "value": 538000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.realtor.com/realestateandhomes-detail/502-Krebs-Ln_Austin_TX_78704_M71107-67532",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": null,
-      "sqft": 1061.0,
-      "beds": 3.0,
-      "baths": 1.0,
-      "price_per_sqft": 507.07,
-      "source_url": "https://www.realtor.com/realestateandhomes-detail/502-Krebs-Ln_Austin_TX_78704_M71107-67532",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "2702 Little John Ln, Austin, TX 78704",
-      "price": {
-        "value": 545000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-10-23",
-      "sqft": 1072.0,
-      "beds": 3.0,
-      "baths": 1.0,
-      "price_per_sqft": 508.4,
-      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "3203 Dolphin Dr, Austin, TX 78704",
-      "price": {
-        "value": 639000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-10-22",
-      "sqft": 977.0,
+      "sold_date": "2025-08-28",
+      "sqft": 2223.0,
       "beds": 3.0,
       "baths": 2.0,
-      "price_per_sqft": 654.04,
-      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+      "price_per_sqft": 386.41,
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "3605 Marcae Ct, Austin, TX 78704",
+      "address": "2005 Oakglen Dr, Austin, TX 78745",
+      "price": {
+        "value": 800000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2026-03-10",
+      "sqft": 1903.0,
+      "beds": 3.0,
+      "baths": 2.5,
+      "price_per_sqft": 420.39,
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "5 Pillow Rd, Sunset Valley, TX 78745",
+      "price": {
+        "value": 795000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-06-02",
+      "sqft": 1852.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 429.27,
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "5911 West Gate Blvd, Austin, TX 78745",
+      "price": {
+        "value": 525000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-10-06",
+      "sqft": 1612.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 325.68,
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "5423 Fairmont Cir, Austin, TX 78745",
+      "price": {
+        "value": 599000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2026-03-24",
+      "sqft": 1540.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 388.96,
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "5008 Buckskin Pass, Austin, TX 78745",
+      "price": {
+        "value": 539000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2026-03-27",
+      "sqft": 1535.0,
+      "beds": 3.0,
+      "baths": 2.5,
+      "price_per_sqft": 351.14,
+      "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "1121 Stoneoak Ln, Austin, TX 78745",
       "price": {
         "value": 475000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
+        "source_url": "https://www.redfin.com/TX/Austin/1011-Austin-Highlands-Blvd-78745/home/31755744",
         "formula": null,
         "note": null
       },
-      "sold_date": "2025-12-11",
-      "sqft": 1080.0,
+      "sold_date": "2026-05-22",
+      "sqft": 1392.0,
       "beds": 3.0,
-      "baths": 1.0,
-      "price_per_sqft": 439.81,
-      "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
+      "baths": 2.0,
+      "price_per_sqft": 341.24,
+      "source_url": "https://www.redfin.com/TX/Austin/1011-Austin-Highlands-Blvd-78745/home/31755744",
       "weak": false,
       "weak_reason": null
     }
   ],
   "analysis": {
     "median_price_per_sqft": {
-      "value": 507.74,
+      "value": 386.41,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "median([338.24, 439.81, 486.83, 507.07, 508.40, 577.31, 580.95, 654.04]) = 507.74",
-      "note": "Computed from 8 verified comparable sales"
+      "formula": "median([325.68, 341.24, 351.14, 386.41, 388.96, 420.39, 429.27]) = 386.41",
+      "note": "Computed from 7 verified comparable sales"
     },
     "indicated_value": {
-      "value": 520433.5,
+      "value": 1267424.8,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "507.74 * 1025 = 520433.50",
+      "formula": "386.41 * 3280 = 1267424.80",
       "note": null
     },
     "proposed_value": {
-      "value": 850000.0,
+      "value": 1550000.0,
       "tag": "USER_PROVIDED",
       "source_url": null,
       "formula": null,
       "note": "Proposed market value from user appraisal notice"
     },
     "requested_value": {
-      "value": 520433.5,
+      "value": 1267424.8,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "min(520433.50, 850000.00) = 520433.50",
+      "formula": "min(1267424.80, 1550000.00) = 1267424.80",
       "note": null
     },
     "tax_rate": {
@@ -234,92 +217,320 @@
       "note": "Default Travis County combined property tax rate (2.0%)"
     },
     "est_annual_savings": {
-      "value": 6591.33,
+      "value": 5651.5,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "(850000.00 - 520433.50) * 0.02 = 6591.33",
+      "formula": "(1550000.00 - 1267424.80) * 0.02 = 5651.50",
       "note": null
     },
     "worth_filing": true,
-    "homestead_cap_flag": false,
-    "homestead_cap_note": null
+    "homestead_cap_flag": true,
+    "homestead_cap_note": "Proposed appraised value ($1,480,000.00) exceeds 110% of last year's appraised value ($1,120,000.00 x 1.10 = $1,232,000.00). Verify Texas Tax Code Sec. 23.23 homestead cap application with TCAD.",
+    "win_probability_band": null
   },
+  "defects": null,
   "verifier_issues": [
-    "412 Krebs Ln has no sold_date, so the 12-month recency requirement cannot be verified."
+    "The $1,052,000 sale price (item 15) is sourced from Homes.com, which is not among the source excerpts. Redfin and Compass confirm the 3/24/2026 sale and the $999,900 list price but not the close price. Obtain the closing disclosure or settlement statement, since Texas is a non-disclosure state.",
+    "The tax year and valuation date are not confirmed. The subject sale (3/24/2026) and comp 1121 Stoneoak Ln (5/22/2026) both postdate a presumed Jan 1, 2026 valuation date.",
+    "All candidate comps are far smaller than the subject (1,285-2,223 sqft vs 3,280) and none is a comparable acreage or creek-frontage lot. Land value is not captured, and $/sqft extrapolation is weak.",
+    "8 of 9 comps cite the subject's Redfin page (likely a 'similar homes' widget) rather than their own listing records. Their sale prices, dates and specs are not independently verified in the excerpts.",
+    "5 Pillow Rd is in the City of Sunset Valley, a different municipal jurisdiction with potentially different land values.",
+    "1013 Austin Highlands Blvd ($232.68/sqft, $299K) was excluded as an outlier and likely a different property type (condo or townhome).",
+    "Item 0's quote ('FEMA Flood Plain: Yes-100 yr') is truncated in the Compass excerpt ('FEMA Flood P...'). It is only partially verified, though item 1 corroborates the flood insurance requirement.",
+    "Items 16 (Redfin AVM) and 18 (14 permits on Realtor.com) cite text not present in the source excerpts.",
+    "The date of the prior $780,000 sale (MLS 4679652) is unknown, so its condition statements (items 2-3) may be stale. That listing also reports about 3,200 sqft vs 3,280 sqft.",
+    "Item 9 references a '38% increase' that is not supported anywhere in the bundle. The prior-year TCAD value is missing.",
+    "Item 6 relies on the subject being in the West Gate-to-South Congress project reach. The listing places it between Manchaca and Brodie, so it may be upstream, and the city page does not name the address.",
+    "Item 10 (ABoR Dec 2024 report) reflects 2024 vs 2023 trends and is stale for a 2026 valuation.",
+    "Item 14's quote is truncated ('down by -6.') and reflects listing prices, not sold prices.",
+    "Subject property_id is null and year_built is NOT_FOUND in the tax record. The 1981 figure comes only from the MLS listing.",
+    "The appraised value ($1.48M) is below market value ($1.55M), which suggests a homestead cap. If ownership changed in March 2026, cap eligibility may change for the new owner."
   ],
   "protest": {
-    "summary": "Protest of the proposed market value of $850,000 for 506 Krebs Ln, Austin, TX 78704. Eight verified comparable sales give a median of $507.74 per sqft. Applied to the subject's 1,025 sqft, that indicates a value of $520,433.50, which is the requested value. Estimated annual tax savings are $6,591.33, based on an assumed 2.0% combined tax rate.",
-    "grounds": "1) Over market value (Texas Tax Code Sec. 41.41): the proposed market value of $850,000 exceeds the market value indicated by eight verified comparable sales, which is $520,433.50. 2) Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3)): the subject is appraised at a higher level than comparable properties of similar size, bedroom and bathroom count in the same area. Year built, lot size and the current appraised value were not available from public records. Attach the official TCAD Notice of Appraised Value.",
+    "summary": "Protest of the proposed Travis County appraisal for 2412 Jones Rd, Austin, TX 78745 (4 bd / 3 ba, 3,280 sq ft, 2.75 acres). The notice values, as provided by the homeowner, are $1,550,000 market and $1,480,000 appraised. Seven verified comparable sales have a median of $386.41 per sq ft, which indicates $1,267,424.80 for the subject. The requested value is $1,267,424.80. The subject also reportedly sold on 3/24/2026 for $1,052,000, but that price comes only from Homes.com. The homeowner should bring the closing statement. The estimated annual tax savings are $5,651.50, using an assumed 2.0% combined tax rate. A homestead cap flag is present and should be verified with TCAD.",
+    "grounds": "1) Over market value (Texas Tax Code Sec. 41.41): TCAD's proposed market value of $1,550,000 exceeds the value indicated by seven verified comparable sales ($386.41 median per sq ft x 3,280 sq ft = $1,267,424.80). It also exceeds the subject's own recent sale. The subject is listed in the FEMA 100-year floodplain, has Williamson Creek frontage, and was built in 1981. Austin-area prices have been flat to declining.\n\n2) Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3)): TCAD's proposed value implies a per-square-foot figure above every verified comparable sale in the subject's ZIP code (highest verified comp: $429.27 per sq ft). The subject's value should be no higher than the median appraisal of comparable properties. The homeowner should request TCAD's comparable appraised values at the informal hearing.\n\nLimitations: the comps are smaller than the subject (1,392 to 2,223 sq ft) and none has acreage or creek frontage. They are a cross-check, and no land adjustment is applied. The subject's $1,052,000 closing price is from Homes.com only and must be documented. The subject property ID and year built were not available from public records.",
     "talking_points": [
-      "The proposed market value of $850,000 is far above the $520,433.50 indicated by the median of eight verified comparable sales.",
-      "The median price per sqft of the eight comps is $507.74. Multiplied by the subject's 1,025 sqft, that gives $520,433.50.",
-      "Several close comps match the subject closely: 507 Krebs Ln (1,025 sqft, 3 bed/1 bath, sold for $499,000 on 2026-02-24) and 4503 Garnett St (1,020 sqft, 3 bed/1 bath, sold for $345,000 on 2025-11-26).",
-      "Comps in 78704 with 3 bed/1 bath layouts sold at $439.81 to $508.40 per sqft: 3605 Marcae Ct, 507 Krebs Ln, 412 Krebs Ln and 2702 Little John Ln. All are well below the proposed value.",
-      "Request a reduction to $520,433.50 under both over-market-value and unequal-appraisal grounds, and ask the appraiser to show the equity comparables behind the $850,000 figure. Note that the sale date for 412 Krebs Ln was not available from public records."
+      "Lead with the subject's own sale. It was listed at $999,900 and closed on 3/24/2026 (confirmed by Redfin and Compass), with a reported close price of $1,052,000 (Homes.com). That is far below TCAD's $1,550,000 market value. Bring the closing statement, because Texas is a non-disclosure state.",
+      "Seven verified ZIP 78745 sales have a median of $386.41 per sq ft, which gives $1,267,424.80 for 3,280 sq ft. The highest comp is $429.27 per sq ft, and TCAD's proposed value implies a figure above that. Acknowledge that the comps are smaller and ask TCAD to show what land value and adjustments support its number.",
+      "The property has location and condition burdens. MLS data lists it in the FEMA 100-year floodplain (quote: 'FEMA Flood Plain: Yes-100 yr'), an earlier listing said 'Flood plain insurance required.', and the lot has Williamson Creek frontage. The City of Austin reports serious flooding in 1998, 2001 and 2013 on the middle Williamson Creek corridor. The home was built in 1981.",
+      "The market is flat to declining. MSA median price fell 2.4% in 2025 ($435,000), the Austin median was $570,000 vs $573,000 (-0.6%), and December 2025 Austin median sold price was down 4% ($580,000 vs $604,000). Zillow shows the ZIP 78745 typical value down 4.0%. No upward time adjustment is justified.",
+      "Raise the unequal appraisal ground and the homestead cap. Ask TCAD for the appraised values of its equity comparables. Confirm how Texas Tax Code Sec. 23.23 applies: last year's appraised value of $1,120,000 x 1.10 = $1,232,000, versus the $1,480,000 proposed appraised value. Also confirm whether the March 2026 ownership change affects cap eligibility."
     ],
-    "how_to_file": "File through the TCAD online portal or by submitting Texas Comptroller Form 50-132 (Notice of Protest) to the Travis Central Appraisal District. The deadline is May 15 or 30 days after the notice of appraised value was delivered, whichever is later. Check both boxes for over market value and unequal appraisal, request an informal hearing with a TCAD appraiser, and attach the official TCAD Notice of Appraised Value and this comparable sales table.",
-    "full_text_markdown": "# Notice of Protest - Travis Central Appraisal District\n\n**To:** Travis Central Appraisal District / Appraisal Review Board\n**Property:** 506 Krebs Ln, Austin, TX 78704\n**Owner:** [Owner name]\n**Date:** [Date]\n\n## Grounds for Protest\n\nI protest the 2026 appraisal of the above property on two grounds: (1) **over market value** under Texas Tax Code Sec. 41.41, and (2) **unequal appraisal** under Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3).\n\nThe subject is a 3 bed, 1 bath, 1,025 sqft single family home (Realtor.com). Year built, lot size and the current appraised value were not available from public records. The official TCAD Notice of Appraised Value is attached. The proposed market value on that notice is **$850,000**.\n\n## Comparable Sales\n\n| Address | Sold Date | Sqft | Bed/Bath | Price | $/Sqft |\n|---|---|---|---|---|---|\n| 507 Krebs Ln, 78704 | 2026-02-24 | 1,025 | 3/1 | $499,000 | $486.83 |\n| 4503 Garnett St, 78745 | 2025-11-26 | 1,020 | 3/1 | $345,000 | $338.24 |\n| 2404 Euclid Ave, 78704 | 2025-04-25 | 1,050 | 2/1 | $610,000 | $580.95 |\n| 63 Navasota St, 78702 | 2025-06-27 | 996 | 2/2 | $575,000 | $577.31 |\n| 412 Krebs Ln, 78704 | Not available | 1,061 | 3/1 | $538,000 | $507.07 |\n| 2702 Little John Ln, 78704 | 2025-10-23 | 1,072 | 3/1 | $545,000 | $508.40 |\n| 3203 Dolphin Dr, 78704 | 2025-10-22 | 977 | 3/2 | $639,000 | $654.04 |\n| 3605 Marcae Ct, 78704 | 2025-12-11 | 1,080 | 3/1 | $475,000 | $439.81 |\n\nThe sale date for 412 Krebs Ln was not available from public records.\n\n## Calculation\n\n- Median of the eight comparable $/sqft values: **$507.74**\n- Indicated value: $507.74 x 1,025 sqft = **$520,433.50**\n- Proposed value: $850,000\n- Requested value: the lesser of $520,433.50 and $850,000 = **$520,433.50**\n\nAt an assumed combined tax rate of 2.0%, the estimated annual savings are ($850,000 - $520,433.50) x 0.02 = $6,591.33.\n\n## Request\n\nI request that the proposed market value be reduced to **$520,433.50**. Because the subject is appraised above the level indicated by comparable properties, the appraisal is both over market value and unequal. I request an informal hearing with a TCAD appraiser and, if needed, a formal hearing before the Appraisal Review Board.\n\nRespectfully submitted,\n\n[Owner name]\n[Mailing address and phone]"
+    "how_to_file": "File a Notice of Protest with the Travis Central Appraisal District through the TCAD online portal, or by submitting Texas Comptroller Form 50-132. The deadline is May 15 or 30 days after the Notice of Appraised Value was delivered, whichever is later. Public records did not provide the subject's property ID or confirm the tax year, so the homeowner should attach their official TCAD Notice of Appraised Value when filing. Bring a copy of the closing statement for the 3/24/2026 sale and a copy of this letter to the informal hearing.",
+    "full_text_markdown": "# Notice of Protest - Travis Central Appraisal District\n\n**To:** Travis Central Appraisal District / Appraisal Review Board\n**Re:** 2412 Jones Rd, Austin, TX 78745 (Property ID: not available from public records)\n**Owner:** [Owner Name]  |  **Date:** [Date]\n\nI protest the proposed appraisal of this property under Texas Tax Code Sec. 41.41 on two grounds: (1) **over market value**, and (2) **unequal appraisal** (Sec. 41.41 and Sec. 41.43(b)(3)). The notice values are $1,550,000 market and $1,480,000 appraised. I recommend attaching the official TCAD Notice of Appraised Value to this protest when filing.\n\n**Subject:** 4 bd / 3 ba, 3,280 sq ft, 2.75 acres. Year built was not available from public records; the MLS listing states 1981.\n\n## Comparable Sales (ZIP 78745)\n\n| Address | Sold | Sq Ft | Price | $/Sq Ft |\n|---|---|---|---|---|\n| 5202 Buffalo Pass | 2025-08-28 | 2,223 | $859,000 | $386.41 |\n| 2005 Oakglen Dr | 2026-03-10 | 1,903 | $800,000 | $420.39 |\n| 5 Pillow Rd, Sunset Valley | 2025-06-02 | 1,852 | $795,000 | $429.27 |\n| 5911 West Gate Blvd | 2025-10-06 | 1,612 | $525,000 | $325.68 |\n| 5423 Fairmont Cir | 2026-03-24 | 1,540 | $599,000 | $388.96 |\n| 5008 Buckskin Pass | 2026-03-27 | 1,535 | $539,000 | $351.14 |\n| 1121 Stoneoak Ln | 2026-05-22 | 1,392 | $475,000 | $341.24 |\n\n**Calculation:** median $/sq ft = $386.41; $386.41 x 3,280 sq ft = **$1,267,424.80**. TCAD's proposed market value implies a figure above the highest comp ($429.27/sq ft). These comps are smaller than the subject and none has acreage, so no land adjustment is applied and they serve as a cross-check.\n\n## Subject's Own Sale\nThe subject was listed at $999,900 and closed on 3/24/2026 (Redfin, Compass). The reported close price is $1,052,000 (Homes.com). I will present the closing statement at the hearing.\n\n## Location and Condition\n- MLS data lists the lot in the FEMA 100-year floodplain (\"FEMA Flood Plain: Yes-100 yr\"); an earlier listing states \"Flood plain insurance required.\"\n- The lot has Williamson Creek frontage. The City of Austin reports serious flooding in 1998, 2001 and 2013 on the middle Williamson Creek corridor.\n- The home was built in 1981 per the MLS listing.\n\n## Market Trend\n- MSA 2025 median price: $435,000, down 2.4% (Unlock MLS).\n- City of Austin 2025 median: $570,000 vs. $573,000, down 0.6%; December 2025 median sold price $580,000, down 4% year over year.\n- ZIP 78745 typical home value down 4.0% (Zillow).\n\n## Requested Value\nI request a market value of **$1,267,424.80**, and reserve the right to amend this request to a lower value supported by the closing documentation.\n\n## Homestead Cap Note\nThe proposed appraised value ($1,480,000) exceeds 110% of last year's appraised value ($1,120,000 x 1.10 = $1,232,000). Please verify the application of Texas Tax Code Sec. 23.23 and my cap eligibility.\n\nRespectfully submitted,\n[Owner Name]"
   },
   "sources": [
     {
-      "title": "506 Krebs Ln, Austin, TX 78704 - Realtor.com\u00ae",
-      "url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955"
+      "title": "2412 Jones Rd, Austin, TX 78745",
+      "url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390"
     },
     {
-      "title": "502 Krebs Ln, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994"
+      "title": "https://www.redfin.com/TX/Austin/1011-Austin-Highlands-Blvd-78745/home/31755744",
+      "url": "https://www.redfin.com/TX/Austin/1011-Austin-Highlands-Blvd-78745/home/31755744"
     },
     {
-      "title": "506 Krebs Ln, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998"
+      "title": "2412 Jones Rd, Austin, TX 78745 - Compass Real Estate",
+      "url": "https://www.compass.com/homedetails/2412-Jones-Rd-Austin-TX-78745/1G8A6Q_pid"
     },
     {
-      "title": "1318 Bonham Ter, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330"
+      "title": "Closed: 2412 Jones RD, Austin, TX, 78745 for $780,000.|  Realty Texas",
+      "url": "https://www.realtytexas.com/austin/2412-jones-road-austin-78745-id-359556093-mls-4679652.html/branded/virtual-tour"
     },
     {
-      "title": "502 Krebs Ln, Austin, TX 78704 | Realtor.com\u00ae",
-      "url": "https://www.realtor.com/realestateandhomes-detail/502-Krebs-Ln_Austin_TX_78704_M71107-67532"
+      "title": "2412 Jones Road, Austin Property Listing: MLS\u00ae #1986347",
+      "url": "https://www.viprealestate.com/listing-abor/1986347-2412-jones-road-austin-tx-78745"
     },
     {
-      "title": "506 Krebs Ln, Austin, TX 78704 | Zillow",
-      "url": "https://www.zillow.com/homedetails/506-Krebs-Ln-Austin-TX-78704/29478732_zpid"
+      "title": "Creek Flooding | Austin Watershed Protection | AustinTexas.gov",
+      "url": "https://www.austintexas.gov/department/creek-flooding"
     },
     {
-      "title": "507 Krebs Ln, Austin, TX 78704",
-      "url": "https://www.redfin.com/TX/Austin/507-Krebs-Ln-78704/home/31705044"
+      "title": "December 2025 Central Texas Housing Report | Unlock MLS",
+      "url": "https://www.unlockmls.com/news/december-2025-central-texas-housing-report"
     },
     {
-      "title": "2506 Ann Arbor Ave, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/2506-Ann-Arbor-Ave-78704/home/31681228"
+      "title": "Austin\u2019s Residential Market Slowed Through 2025",
+      "url": "https://therealdeal.com/texas/austin/2026/01/19/austins-residential-market-slowed-through-2025"
     },
     {
-      "title": "Recently Sold Homes in 78704 - 810 Transactions | Zillow",
-      "url": "https://www.zillow.com/austin-tx-78704/sold"
+      "title": "Austin Board of REALTORS Monthly Local Market Report",
+      "url": "https://assets.ctfassets.net/pu0snv8rn9fa/iKgxDIkrV3vWAf6yYQHY5/106e9ce88cca8614ce8082448a437714/December_2024_Local_Market_Area_Report.pdf"
     },
     {
-      "title": "Recently Sold Homes in Zilker Austin - 155 Transactions | Zillow",
-      "url": "https://www.zillow.com/zilker-austin-tx/sold"
+      "title": "December 2025 Austin Real Estate Price Report | How's the Market",
+      "url": "https://www.austinrealestatehomesblog.com/real-estate-price-reports/december-2025"
     },
     {
-      "title": "Recently Sold Homes in Barton Hills Austin - 151 Transactions | Zillow",
-      "url": "https://www.zillow.com/barton-hills-austin-tx/sold"
+      "title": "78745, TX Housing Market: 2026 Home Prices & Trends | Zillow",
+      "url": "https://www.zillow.com/home-values/92654/austin-tx-78745"
     },
     {
-      "title": "Recently Sold Homes in Travis Heights Austin - 1716 Transactions | Zillow",
-      "url": "https://www.zillow.com/travis-heights-austin-tx/sold/15_p"
+      "title": "78745 Housing Market Data - Austin, TX Home Prices & Rental Trends",
+      "url": "https://www.realtor.com/local/market/texas/zipcode-78745"
     },
     {
-      "title": "Austin, TX Recently Sold Homes | Redfin",
-      "url": "https://www.redfin.com/city/30818/TX/Austin/recently-sold"
+      "title": "2412 Jones Rd, Austin, TX 78745 - Homes.com",
+      "url": "https://www.homes.com/property/2412-jones-rd-austin-tx/z5bveb64l39kp"
     },
     {
-      "title": "Recently Sold Homes in 78704, TX - Redfin",
-      "url": "https://www.redfin.com/zipcode/78704/recently-sold"
-    },
-    {
-      "title": "Recently Sold Homes in 78704, TX | Realtor.com\u00ae",
-      "url": "https://www.realtor.com/realestateandhomes-search/78704/show-recently-sold"
+      "title": "2412 Jones Rd, Austin, TX 78745 - Realtor.com",
+      "url": "https://www.realtor.com/realestateandhomes-detail/2412-Jones-Rd_Austin_TX_78745_M74053-99747"
     }
-  ]
+  ],
+  "filing_desk": null,
+  "war_room": {
+    "plan": "TCAD proposes $1,550,000 market and $1,480,000 appraised for this 3,280 sqft, 4/3 home on 2.75 acres in 78745. The appraised value is 32% above last year's $1,120,000. With a homestead, the 10% cap should limit it to about $1,232,000 unless there are new improvements or the homestead (or a recent ownership change, since the Redfin record is a sold listing) restarted the cap, so we must verify cap eligibility and attack the market value. The market value challenge rests on three lines: (1) same-ZIP size- and acreage-adjusted sales showing the land and improvements are over-valued, (2) site defects such as Williamson Creek/Atlas 14 floodplain, arterial noise and nearby construction, and (3) evidence that Austin and 78745 prices were flat or falling at the Jan 1 valuation date.",
+    "evidence": [
+      {
+        "agent": "defects_hunter",
+        "claim": "MLS data lists the subject lot as in the FEMA 100-year floodplain. This points to flood-insurance and development constraints, which weigh on market value.",
+        "value_impact": "lower",
+        "number": "100-yr floodplain",
+        "source_url": "https://www.compass.com/homedetails/2412-Jones-Rd-Austin-TX-78745/1G8A6Q_pid",
+        "quote": "FEMA Flood Plain: Yes-100 yr",
+        "judge_score": 2
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "An earlier MLS listing for 2412 Jones Rd (MLS 4679652, closed at $780,000) says flood plain insurance is required. That is a recurring cost and a buyer deterrent.",
+        "value_impact": "lower",
+        "number": "Flood insurance required",
+        "source_url": "https://www.realtytexas.com/austin/2412-jones-road-austin-78745-id-359556093-mls-4679652.html/branded/virtual-tour",
+        "quote": "Flood plain insurance required.",
+        "judge_score": 2
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The same earlier listing says the kitchen and baths were partially gutted and needed updates. That shows deferred condition and no completed renovation at that time. I found no City of Austin permit record to show later additions.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://www.realtytexas.com/austin/2412-jones-road-austin-78745-id-359556093-mls-4679652.html/branded/virtual-tour",
+        "quote": "Kitchen/baths have been partially gutted and are ready for updates.",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The same earlier listing describes a private-entry business suite that was previously a hair salon. The buyer was told to research other business uses. That is an unconventional layout with uncertain permitted use.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://www.realtytexas.com/austin/2412-jones-road-austin-78745-id-359556093-mls-4679652.html/branded/virtual-tour",
+        "quote": "private-entry business suite, previously used as hair salon. Potential guest unit, or other business applications to be researched by buyer.",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The lot has Williamson Creek frontage, a creek that has a documented flooding history. Creek-adjacent acreage is likely constrained by floodplain and water-quality setbacks.",
+        "value_impact": "lower",
+        "number": "2.75 acres",
+        "source_url": "https://www.viprealestate.com/listing-abor/1986347-2412-jones-road-austin-tx-78745",
+        "quote": "Nestled on 2.75 acres with tranquil Williamson Creek frontage",
+        "judge_score": 2
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The home was built in 1981, so it is about 45 years old. Original systems may be aged. The tax record shows no year built, so this is the age signal.",
+        "value_impact": "lower",
+        "number": 1981,
+        "source_url": "https://www.viprealestate.com/listing-abor/1986347-2412-jones-road-austin-tx-78745",
+        "quote": "Built in 1981 and spanning 3,280 square feet",
+        "judge_score": 2
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The City of Austin says the middle Williamson Creek corridor (West Gate to South Congress) had serious floods in 1998, 2001 and 2013. The listing puts the home in the Westgate area. That is the same corridor, though the page does not name this address.",
+        "value_impact": "lower",
+        "number": "1998, 2001, 2013",
+        "source_url": "https://www.austintexas.gov/department/creek-flooding",
+        "quote": "This area experienced serious flooding in 1998, 2001 and 2013.",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The City is studying costly flood-risk-reduction options for middle Williamson Creek (buyouts, creek modifications, or a bypass tunnel). Some options need easements from private owners. No funding is secured, so flood risk and possible easement exposure persist.",
+        "value_impact": "lower",
+        "number": "$20M to $600M+",
+        "source_url": "https://www.austintexas.gov/department/creek-flooding",
+        "quote": "Some alternatives will require the purchase of easements.",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Full-year 2025 MSA median residential price was down 2.4% from 2024 (Unlock MLS/ABoR).",
+        "value_impact": "lower",
+        "number": "-2.4%",
+        "source_url": "https://www.unlockmls.com/news/december-2025-central-texas-housing-report",
+        "quote": "$435,000 \u2013 Median price for residential homes, 2.4% less than 2024.",
+        "judge_score": 2
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "City of Austin median price was essentially flat to slightly down for 2025 ($570,000 vs $573,000). This does not support a 38% increase.",
+        "value_impact": "lower",
+        "number": "-0.6%",
+        "source_url": "https://therealdeal.com/texas/austin/2026/01/19/austins-residential-market-slowed-through-2025",
+        "quote": "The median price of an Austin home was $570,000 at year-end, just 0.6 percent less than $573,000 in 2024.",
+        "judge_score": 2
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "ABoR December 2024 report (Jan 1, 2025 reference): MSA single-family year-to-date 2024 median price was $448,000, down 2.3%, and average $/sqft was $253, down 2.4%.",
+        "value_impact": "lower",
+        "number": "-2.3%",
+        "source_url": "https://assets.ctfassets.net/pu0snv8rn9fa/iKgxDIkrV3vWAf6yYQHY5/106e9ce88cca8614ce8082448a437714/December_2024_Local_Market_Area_Report.pdf",
+        "quote": "YTD: | 27,930 | 0.6% | $16,082,970,340 | -0.5% | $575,831 | -1.1% | $448,000 | -2.3% | $253 | -2.4% | 69 |",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "City of Austin single-family median sold price in December 2025 was $580,000, down 4% from $604,000 in December 2024 (Eleven Oaks, MLS-based).",
+        "value_impact": "lower",
+        "number": "-4%",
+        "source_url": "https://www.austinrealestatehomesblog.com/real-estate-price-reports/december-2025",
+        "quote": "the median sold price for a single family home in Austin was $580,000 compared to $604,000 in December 2024, showing a 4% decrease",
+        "judge_score": 2
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Austin median price per square foot in December 2025 was $292 vs $297 a year earlier, a 1.7% decline.",
+        "value_impact": "lower",
+        "number": "-1.7%",
+        "source_url": "https://www.austinrealestatehomesblog.com/real-estate-price-reports/december-2025",
+        "quote": "the median price per square foot was $292 compared to $297 in December 2024, showing a 1.7% decrease",
+        "judge_score": 2
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Zillow ZHVI for ZIP 78745 shows the typical home value at $401,019, down 4.0% over the past year (page dated 2026, exact month not shown).",
+        "value_impact": "lower",
+        "number": "-4.0%",
+        "source_url": "https://www.zillow.com/home-values/92654/austin-tx-78745",
+        "quote": "The average 78745home value is$401,019, down 4.0% over the past year.",
+        "judge_score": 2
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Realtor.com shows the ZIP 78745 median listing price at $450K, down 6.56% year over year.",
+        "value_impact": "lower",
+        "number": "-6.56%",
+        "source_url": "https://www.realtor.com/local/market/texas/zipcode-78745",
+        "quote": "Year-over-year, the median listing price is down by -6.",
+        "judge_score": 1
+      },
+      {
+        "agent": "redteam",
+        "claim": "The subject sold on 3/24/2026 for $1,052,000, about 5% above its final $999,900 list price. This is the best direct market evidence, and it is below TCAD's $1.55M proposed market value. The over-list close shows buyer demand for this acreage property.",
+        "value_impact": "lower",
+        "number": 1052000,
+        "source_url": "https://www.homes.com/property/2412-jones-rd-austin-tx/z5bveb64l39kp",
+        "quote": "Closed $1,052,000",
+        "judge_score": 3
+      },
+      {
+        "agent": "redteam",
+        "claim": "Redfin's automated estimate for the subject, $1,134,699, is $135K above the $1.00M list price. That is a modeled value above the contract price.",
+        "value_impact": "higher",
+        "number": 1134699,
+        "source_url": "https://www.redfin.com/TX/Austin/2412-Jones-Rd-78745/home/31957390",
+        "quote": "$135K over list price of $1.00M",
+        "judge_score": 1
+      },
+      {
+        "agent": "redteam",
+        "claim": "The 2026 listing describes a large kitchen with plenty of workspace. The earlier listing said the kitchen and baths were partially gutted. That suggests the condition problem was cured before the 2026 sale. The Realtor.com features also list a kitchen island, vaulted ceilings and crown molding.",
+        "value_impact": "higher",
+        "number": null,
+        "source_url": "https://www.viprealestate.com/listing-abor/1986347-2412-jones-road-austin-tx-78745",
+        "quote": "a large kitchen with plenty of workspace",
+        "judge_score": 2
+      },
+      {
+        "agent": "redteam",
+        "claim": "Realtor.com's property history shows permits on file for the property, which contradicts the claim that no permit record exists. This points to investment in the home over time, though the permit scopes are not shown.",
+        "value_impact": "higher",
+        "number": 14,
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/2412-Jones-Rd_Austin_TX_78745_M74053-99747",
+        "quote": "14 permits",
+        "judge_score": 1
+      },
+      {
+        "agent": "redteam",
+        "claim": "A separate private-entry suite adds utility beyond a standard 4/3 home. It can serve as a guest unit or business space. This is an amenity comparable small homes lack, though permitted use is unverified.",
+        "value_impact": "higher",
+        "number": null,
+        "source_url": "https://www.realtytexas.com/austin/2412-jones-road-austin-78745-id-359556093-mls-4679652.html/branded/virtual-tour",
+        "quote": "Potential guest unit, or other business applications to be researched by buyer.",
+        "judge_score": 1
+      },
+      {
+        "agent": "redteam",
+        "claim": "Within Austin city limits, 2025 sales and prices held roughly flat, which undercuts the argument for a steep market decline. The report also shows city dollar volume rising.",
+        "value_impact": "neutral",
+        "number": "-0.6%",
+        "source_url": "https://therealdeal.com/texas/austin/2026/01/19/austins-residential-market-slowed-through-2025",
+        "quote": "within Austin city limits, sales and prices remained largely unchanged, and volume increased",
+        "judge_score": 2
+      }
+    ],
+    "attacks": [],
+    "verdict": {
+      "kept_comp_addresses": [
+        "5202 Buffalo Pass, Austin, TX 78745",
+        "2005 Oakglen Dr, Austin, TX 78745",
+        "5 Pillow Rd, Sunset Valley, TX 78745",
+        "5911 West Gate Blvd, Austin, TX 78745",
+        "5423 Fairmont Cir, Austin, TX 78745",
+        "5008 Buckskin Pass, Austin, TX 78745",
+        "1121 Stoneoak Ln, Austin, TX 78745"
+      ],
+      "win_probability_low": 72,
+      "win_probability_high": 88,
+      "reasoning": "The decisive evidence is the subject's own arm's-length sale. It closed on 3/24/2026 at a reported $1,052,000 after a $999,900 list. Redfin and Compass confirm the sale date and the list price. The $1,052,000 price itself comes only from Homes.com, which is not in the excerpts. That price is about 32% below TCAD's $1.55M proposed market value and about 29% below the $1.48M appraised value. The sale was less than 3 months after the presumed Jan 1, 2026 valuation date. If the owner can produce a closing statement, ARB panels routinely give a recent subject sale heavy weight. That is especially true in a soft market: MSA prices were down 2.4%, the City of Austin was flat to down 4%, and ZIP 78745 was down 4% on Zillow. A falling market also means no time adjustment pushes the value up.\n\nSeveral factors support value at or below the sale price:\n- MLS shows the lot in the 100-year floodplain.\n- An earlier listing says flood insurance is required.\n- The lot has Williamson Creek frontage.\n- The home was built in 1981.\n\nThe red-team points do not close the gap:\n- Redfin's AVM ($1.13M) is still roughly $415K below TCAD.\n- The kitchen appears to have been cured since the earlier listing.\n- Permits are on file and the home has a flex suite.\n\nThe comparable sales are much smaller (1,392-2,223 sqft) and sit on standard lots, not 2.75 acres, so they are only a secondary cross-check. Applying their roughly $325-$430/sqft range to 3,280 sqft gives about $1.07M-$1.41M, which still sits below $1.55M. I excluded 1013 Austin Highlands Blvd as a low-end outlier ($232/sqft, likely a different product type).\n\nTCAD's likely counterarguments are:\n- The sale postdates Jan 1.\n- Acreage land value is underrepresented in the comps.\n- Post-sale improvements may have occurred.\n- Texas non-disclosure means the price must be documented.\n\nA reduction toward roughly $1.05M-$1.15M is likely. A full reduction to the sale price is somewhat less certain."
+    },
+    "stats": {
+      "tool_calls": 35,
+      "pages_read": 135,
+      "agents": 6,
+      "seconds": 302.4
+    }
+  }
 }

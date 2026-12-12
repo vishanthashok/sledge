@@ -248,6 +248,23 @@ async def run_parallel_hunters(
     if not isinstance(results[0], Exception):
         comps, comp_ev = results[0]
         evidence.extend(comp_ev)
+    if not comps:
+        try:
+            from pipeline.comps import run_comps_step
+
+            fallback_comps, _ = await run_comps_step(subject)
+            comps = fallback_comps
+            for c in comps:
+                ctx.emit(
+                    AgentEvent(
+                        agent="comps_hunter",
+                        action="found",
+                        detail=f"Comp {c.address} sold for ${c.price.value:,.0f} ({c.sqft:.0f} sqft, ${c.price_per_sqft:.2f}/sqft)",
+                        url=c.source_url,
+                    )
+                )
+        except Exception:
+            pass
     if not isinstance(results[1], Exception):
         evidence.extend(results[1])
     if not isinstance(results[2], Exception):
