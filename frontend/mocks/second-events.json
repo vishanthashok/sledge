@@ -1,0 +1,93 @@
+[
+  {
+    "type": "agent",
+    "agent": "planner",
+    "action": "thinking",
+    "detail": "Check Berkman sales.",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "planner",
+    "action": "tool_call",
+    "detail": "parcel_lookup: 5608 Berkman Dr",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "tool_call",
+    "detail": "web_search: 78723 closed sales",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "tool_call",
+    "detail": "read_page: improvement history",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "tool_call",
+    "detail": "web_search: Windsor Park price trends",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "found",
+    "detail": "5610 Berkman Dr \u00b7 $510,000",
+    "url": "https://www.redfin.com/zipcode/78723"
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "thinking",
+    "detail": "Checking sale volume.",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "thinking",
+    "detail": "No documented condition adjustments.",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "redteam",
+    "action": "tool_call",
+    "detail": "read_page: sale coverage",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "redteam",
+    "action": "attack",
+    "detail": "Comps: One sale cannot establish a market trend.",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "rebut",
+    "detail": "No further closed sales available.",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "judge",
+    "action": "thinking",
+    "detail": "Reviewing sale coverage.",
+    "url": null
+  },
+  {
+    "type": "agent",
+    "agent": "judge",
+    "action": "verdict",
+    "detail": "No reduction supported.",
+    "url": null
+  }
+]

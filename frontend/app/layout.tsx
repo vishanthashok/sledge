@@ -1,22 +1,11 @@
-import type { Metadata, Viewport } from "next";
-import { Source_Serif_4, Inter, Alfa_Slab_One } from "next/font/google";
+import "@fontsource-variable/inter";
+import "@fontsource/instrument-serif";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/jetbrains-mono";
 import "./globals.css";
+import "./filing.css";
 
-const serif = Source_Serif_4({ variable: "--font-serif-face", subsets: ["latin"], display: "swap" });
-const logo = Alfa_Slab_One({ variable: "--font-logo-face", weight: "400", subsets: ["latin"], display: "swap" });
-const sans = Inter({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
-
-export const metadata: Metadata = {
-  title: "SLEDGE · Travis County property tax protest",
-  description: "Live comps, verified math and a ready-to-file Travis County protest in about 60 seconds.",
-};
-
-export const viewport: Viewport = { themeColor: "#14233F", width: "device-width", initialScale: 1 };
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body className={`${serif.variable} ${sans.variable} ${logo.variable}`}>{children}</body>
-    </html>
-  );
+export const metadata = {title:"SLEDGE | Travis County",description:"Build a property tax protest with cited evidence."};
+export default function Layout({children}:{children:React.ReactNode}){
+  return <html lang="en"><body>{children}</body></html>
 }

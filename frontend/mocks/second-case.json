@@ -1,0 +1,26 @@
+{
+ "subject":{
+  "address":"5608 Berkman Dr, Austin, TX 78723",
+  "sqft":{"value":1500,"tag":"USER_PROVIDED","source_url":null,"formula":null,"note":null},
+  "year_built":{"value":1960,"tag":"USER_PROVIDED","source_url":null,"formula":null,"note":null},
+  "beds":{"value":3,"tag":"USER_PROVIDED","source_url":null,"formula":null,"note":null},
+  "baths":{"value":2,"tag":"USER_PROVIDED","source_url":null,"formula":null,"note":null},
+  "lot_size":{"value":null,"tag":"NOT_FOUND","source_url":null,"formula":null,"note":null},
+  "tcad_market_value":{"value":495000,"tag":"USER_PROVIDED","source_url":null,"formula":null,"note":null},
+  "tcad_appraised_value":{"value":495000,"tag":"USER_PROVIDED","source_url":null,"formula":null,"note":null}
+ },
+ "comps":[{"address":"5610 Berkman Dr, Austin, TX 78723","price":{"value":510000,"tag":"SOURCED","source_url":"https://www.redfin.com/zipcode/78723","formula":null,"note":"Simulated sale"},"sold_date":"2025-12-04","sqft":1500,"beds":3,"baths":2,"price_per_sqft":340,"source_url":"https://www.redfin.com/zipcode/78723","weak":true,"weak_reason":"Only one sale available."}],
+ "analysis":{
+  "median_price_per_sqft":{"value":340,"tag":"CALCULATED","source_url":null,"formula":"510000 / 1500","note":null},
+  "indicated_value":{"value":510000,"tag":"CALCULATED","source_url":null,"formula":"340 × 1500","note":null},
+  "proposed_value":{"value":495000,"tag":"USER_PROVIDED","source_url":null,"formula":null,"note":null},
+  "requested_value":{"value":495000,"tag":"CALCULATED","source_url":null,"formula":"Lower of indicated and proposed values","note":null},
+  "tax_rate":{"value":0.02,"tag":"ASSUMED","source_url":null,"formula":null,"note":null},
+  "est_annual_savings":{"value":0,"tag":"CALCULATED","source_url":null,"formula":"No reduction requested","note":null},
+  "worth_filing":false,"homestead_cap_flag":false,"homestead_cap_note":null
+ },
+ "verifier_issues":["One comparable is insufficient for a strong case."],
+ "protest":{"summary":"No reduction supported.","grounds":"Insufficient support","talking_points":["Check the recorded area before accepting the notice."],"how_to_file":"Check your notice for the deadline before deciding whether to file.","full_text_markdown":"# Case review\n\n**5608 Berkman Dr, Austin, TX 78723**\n\nThe available sale does not support a reduction below $495,000. No protest letter was drafted."},
+ "sources":[{"title":"Berkman area · simulated example","url":"https://www.redfin.com/zipcode/78723"}],
+ "war_room":{"plan":"Check Berkman sales.","evidence":[{"agent":"comps_hunter","claim":"Nearby sale exceeds the proposed value","value_impact":"No reduction","number":510000,"source_url":"https://www.redfin.com/zipcode/78723","quote":"5610 Berkman Dr · $510,000","judge_score":1}],"attacks":[{"target_claim":"Nearby sale","attack":"One sale cannot establish a market trend.","source_url":"https://www.redfin.com/zipcode/78723","rebuttal":"No further closed sales available.","conceded":true}],"verdict":{"kept_comp_addresses":[],"win_probability_low":8,"win_probability_high":15,"reasoning":"The only sale is above the notice value. No documented defects justify an adjustment."},"stats":{"agents":6,"tool_calls":5,"pages_read":7,"seconds":18}}
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" fill="none" stroke="#7094bf" stroke-width="1">
+<defs>
+ <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke-width=".5" opacity=".45"/></pattern>
+ <pattern id="roof" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M0 0V7" stroke-width="2"/></pattern>
+ <pattern id="wall" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0V6" opacity=".45"/></pattern>
+ <pattern id="siding" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 0H10" opacity=".65"/></pattern>
+ <g id="window"><rect width="46" height="72" fill="#0a1627"/><rect x="4" y="4" width="38" height="64"/><path d="M23 4V68M4 33H42M0 72h49v4H0z"/></g>
+ <path id="cross" d="M-6 0H6M0 -6V6" stroke="#c5defc" stroke-width="1.6"/>
+</defs>
+<path fill="url(#grid)" stroke="none" d="M0 0H720V620H0z"/>
+<g stroke-dasharray="4 6" opacity=".7">
+ <path d="M0 372L720 12M0 490L720 130M0 530L720 170M0 130L720 490M0 230L720 590M0 30L720 390M124 0V620M385 0V620M604 0V620M0 412H720M0 154H720"/>
+</g>
+<path d="M20 380L330 225L682 401L372 556Z" fill="#10223a" fill-opacity=".65"/>
+<path d="M38 380L330 234L664 401L372 547Z" stroke-dasharray="6 5"/>
+<path d="M56 424L356 574M50 428l12 -8M350 578l12 -8M395 573L690 425M390 568l10 10M685 420l10 10"/>
+<g transform="matrix(1 .5 0 1 124 236)">
+ <path d="M0 0H261V130H0Z" fill="#162d49"/><path d="M0 0H261V130H0Z" fill="url(#siding)"/>
+ <use href="#window" x="16" y="27"/><use href="#window" x="69" y="27"/>
+ <use href="#window" x="195" y="27"/>
+ <path d="M133 122V24H180V122Z" fill="#101b30"/><path d="M139 30H174V75H139ZM139 82H174V115H139ZM0 120H261M0 8H261M0 13H261"/>
+</g>
+<g transform="matrix(1 -.5 0 1 385 366.5)">
+ <path d="M0 0L109.5 -124L219 0V130H0Z" fill="#0d1c31"/><path d="M0 0L109.5 -124L219 0V130H0Z" fill="url(#wall)"/>
+ <use href="#window" x="23" y="30"/><use href="#window" x="87" y="30"/><use href="#window" x="151" y="30"/>
+ <path d="M0 120H219M88 -51H131V-12H88ZM88 -45H131M88 -39H131M88 -33H131M88 -27H131M88 -21H131M0 6H219"/>
+</g>
+<path d="M103 236L233 52L508 189.5L378 373.5Z" fill="#182e49"/>
+<path d="M103 236L233 52L508 189.5L378 373.5Z" fill="url(#roof)"/>
+<path d="M103 236V244L378 381.5L508 198L624 267V259L508 189.5L378 373.5ZM378 373.5V381.5" fill="#0c1829" stroke="#adcdf3"/>
+<path d="M329 169V73L350 62L376 75V154L355 182Z" fill="#132640"/><path d="M329 73L355 86L376 75M355 86V182M325 71L350 58L380 73V81L355 94L325 79Z"/>
+<path d="M103 351L385 492V504L103 363ZM103 351L124 341M385 492L406 482M103 266L385 407L417 391L135 250Z" fill="#172b44"/>
+<path d="M103 266V274L385 415L417 399V391M385 407V415M110 278V354H116V281M222 334V410H228V337M296 371V447H302V374M375 410V487H381V413" fill="#102039"/>
+<path d="M235 429L218 438L279 469L296 459M218 438V444L279 475L296 465V459M279 469V475M218 444L201 453L262 484L279 475M201 453V459L262 490L279 481V475M262 484V490"/>
+<g stroke="#b5d6ff"><path d="M525 357L613 313H699M208 163L141 98H40"/><circle cx="525" cy="357" r="4" fill="#91bdf6"/><circle cx="208" cy="163" r="4" fill="#91bdf6"/></g>
+<g font-family="monospace" font-size="11" letter-spacing="2" stroke="none" fill="#adcdf3"><text x="42" y="88">ROOFLINE</text><text x="615" y="303">EXTERIOR</text><text x="480" y="550" transform="rotate(-26.56 480 550)">LOT BOUNDARY</text></g>
+<use href="#cross" x="124" y="412"/><use href="#cross" x="604" y="154"/><use href="#cross" x="385" y="556"/><use href="#cross" x="604" y="412"/>
+</svg>

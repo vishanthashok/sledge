@@ -323,6 +323,7 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
                   <button
                     type="button"
                     onClick={() => setStep(s.id)}
+                    aria-current={active ? "step" : undefined}
                     className={`group flex w-full flex-col items-start rounded-lg border px-2.5 py-2 text-left transition sm:px-3 ${
                       active
                         ? "border-navy bg-navy text-white shadow-sm"
@@ -584,7 +585,7 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
               </div>
               <div className="flex flex-col justify-between sm:items-end">
                 <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a9bfdd]">
-                  Win-probability band
+                  Filing estimate · win-probability band
                 </div>
                 <span className="mt-1.5 inline-flex w-fit items-center rounded-full bg-emerald-400/20 px-3 py-1 text-sm font-semibold text-emerald-200 ring-1 ring-emerald-300/40">
                   {winBand}
@@ -1030,3 +1031,4 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
     </div>
   );
 }
+
