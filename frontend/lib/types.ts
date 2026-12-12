@@ -21,9 +21,59 @@ export type Comp = {
   weak_reason: string | null;
 };
 
+export type FilingDeskItem = {
+  value: string | null;
+  source_url?: string | null;
+  note?: string | null;
+};
+
+export type FilingDesk = {
+  property_id?: string | null;
+  online_protest_url?: FilingDeskItem | string | null;
+  online_protest_source_url?: string | null;
+  mailing_address?: FilingDeskItem | string | null;
+  mailing_address_source_url?: string | null;
+  deadline?: FilingDeskItem | string | null;
+  deadline_date?: string | null;
+  deadline_source_url?: string | null;
+  source_url?: string | null;
+};
+
+export type HearingPreference = "in_person" | "phone" | "affidavit";
+
+export type PacketOwnerInfo = {
+  full_name: string;
+  mailing_address: string;
+  phone: string;
+  email: string;
+  hearing_preference: HearingPreference;
+};
+
+export type PacketRequest = {
+  property_id: string;
+  owner: PacketOwnerInfo;
+  result: SledgeResult;
+};
+
+export type PacketSection = {
+  title: string;
+  pages: number;
+  description?: string | null;
+};
+
+export type PacketResponse = {
+  filename: string;
+  total_pages: number;
+  sections: PacketSection[];
+  pdf_url?: string | null;
+  pdf_base64?: string | null;
+  note?: string | null;
+};
+
 export type SledgeResult = {
   subject: {
     address: string;
+    property_id?: Value | string | null;
     sqft: Value;
     year_built: Value;
     beds: Value;
@@ -43,7 +93,9 @@ export type SledgeResult = {
     worth_filing: boolean;
     homestead_cap_flag: boolean;
     homestead_cap_note: string | null;
+    win_probability_band?: string | null;
   };
+  defects?: string[];
   verifier_issues: string[];
   protest: {
     summary: string;
@@ -53,6 +105,7 @@ export type SledgeResult = {
     full_text_markdown: string;
   };
   sources: { title: string; url: string }[];
+  filing_desk?: FilingDesk | null;
 };
 
 export type Step = "subject" | "comps" | "math" | "verify" | "draft";

@@ -1,4 +1,4 @@
-import type { SledgeRequest, StreamEvent, Step } from "./types";
+import type { PacketRequest, PacketResponse, SledgeRequest, StreamEvent, Step } from "./types";
 import sample from "@/mocks/sample-result.json";
 import type { SledgeResult } from "./types";
 
@@ -100,4 +100,155 @@ export async function runSledge(req: SledgeRequest, onEvent: Handler, signal?: A
   }
   await readNdjson(res.body, wrapped);
   if (!sawTerminal) onEvent({ type: "error", message: "The server closed the connection before finishing." });
+}
+
+function escapePdfText(s: string): string {
+  return s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+}
+
+/** Build a valid minimal single-page PDF in memory for mock mode preview & download. */
+function buildMockPdfBase64(req: PacketRequest, sections: { title: string; pages: number }[]): string {
+  const lines = [
+    "SLEDGE - OFFICIAL PROTEST FILING PACKET (MOCK PREVIEW)",
+    `Property: ${req.result.subject.address}`,
+    `TCAD Property ID: ${req.property_id || "Pending entry"}`,
+    `Owner: ${req.owner.full_name || "Property Owner"}`,
+    `Hearing Preference: ${req.owner.hearing_preference.replace("_", " ")}`,
+    "------------------------------------------------------------",
+    "INCLUDED DOCUMENTS:",
+    ...sections.map((s, i) => `${i + 1}. ${s.title} (${s.pages} ${s.pages === 1 ? "page" : "pages"})`),
+    "------------------------------------------------------------",
+    "REMINDER: Sign and date Form 50-132 before filing.",
+  ];
+
+  const streamOps = [
+    "BT",
+    "/F1 11 Tf",
+    "54 740 Td",
+    "16 TL",
+    ...lines.map((line, idx) => `${idx === 0 ? "" : "T* "}(${escapePdfText(line)}) Tj`),
+    "ET",
+  ].join("\n");
+
+  const objs: string[] = [
+    "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+    "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+    "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
+    "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+    `5 0 obj\n<< /Length ${streamOps.length} >>\nstream\n${streamOps}\nendstream\nendobj\n`,
+  ];
+
+  let pdf = "%PDF-1.4\n";
+  const offsets: number[] = [0];
+  for (const obj of objs) {
+    offsets.push(pdf.length);
+    pdf += obj;
+  }
+  const xrefPos = pdf.length;
+  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i <= objs.length; i++) {
+    pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`;
+
+  return typeof window !== "undefined" ? window.btoa(pdf) : "";
+}
+
+export async function generatePacket(req: PacketRequest): Promise<PacketResponse> {
+  if (USE_MOCK) {
+    await sleep(600);
+    const isAffidavit = req.owner.hearing_preference === "affidavit";
+    const sections = [
+      { title: "Cover letter & executive summary", pages: 1, description: "Addressed to Travis Central Appraisal District" },
+      { title: "Form 50-132 (Notice of Protest)", pages: 2, description: "Pre-filled Texas Comptroller protest form" },
+      ...(isAffidavit
+        ? [{ title: "Form 50-283 (Property Owner's Affidavit of Evidence)", pages: 2, description: "Sworn affidavit for hearing-free submission" }]
+        : []),
+      { title: "Evidence Exhibits A-F", pages: 6, description: "Subject profile, comparable sales grid, math ledger, verifier log & citations" },
+    ];
+    const total_pages = sections.reduce((sum, s) => sum + s.pages, 0);
+    return {
+      filename: `sledge-protest-packet-${(req.property_id || "tcad").replace(/[^a-z0-9]/gi, "")}.pdf`,
+      total_pages,
+      sections,
+      pdf_base64: buildMockPdfBase64(req, sections),
+      note: "Sign and date Form 50-132 before filing.",
+    };
+  }
+
+  const res = await fetch(`${API_URL}/api/packet`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(req),
+  });
+  if (!res.ok) {
+    let detail = "";
+    try { detail = (await res.text()).slice(0, 200); } catch {}
+    throw new Error(`Packet generation failed (${res.status})${detail ? `: ${detail}` : ""}`);
+  }
+  const contentType = res.headers.get("content-type") || "";
+  if (contentType.includes("application/pdf")) {
+    const blob = await res.blob();
+    const pdf_url = URL.createObjectURL(blob);
+    const isAffidavit = req.owner.hearing_preference === "affidavit";
+    const sections = [
+      { title: "Cover letter", pages: 1 },
+      { title: "Form 50-132", pages: 2 },
+      ...(isAffidavit ? [{ title: "Form 50-283", pages: 2 }] : []),
+      { title: "Evidence Exhibits A-F", pages: 6 },
+    ];
+    return {
+      filename: `sledge-protest-packet.pdf`,
+      total_pages: sections.reduce((s, x) => s + x.pages, 0),
+      sections,
+      pdf_url,
+      note: "Sign and date Form 50-132 before filing.",
+    };
+  }
+  return (await res.json()) as PacketResponse;
+}
+
+export async function downloadDeadlineIcs(params: {
+  address: string;
+  deadlineDate?: string | null;
+  propertyId?: string;
+}): Promise<void> {
+  if (USE_MOCK) {
+    const iso = (params.deadlineDate || "2027-05-15").replace(/-/g, "");
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//SLEDGE//Travis County Protest//EN",
+      "BEGIN:VEVENT",
+      `DTSTART;VALUE=DATE:${iso}`,
+      `DTEND;VALUE=DATE:${iso}`,
+      `SUMMARY:TCAD Property Tax Protest Deadline - ${params.address}`,
+      `DESCRIPTION:File your Travis County property tax protest for ${params.address}${params.propertyId ? ` (Property ID: ${params.propertyId})` : ""}.`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "tcad-protest-deadline.ics";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return;
+  }
+
+  const qs = new URLSearchParams();
+  if (params.address) qs.set("address", params.address);
+  if (params.deadlineDate) qs.set("deadline", params.deadlineDate);
+  if (params.propertyId) qs.set("property_id", params.propertyId);
+  const res = await fetch(`${API_URL}/api/packet/ics?${qs.toString()}`);
+  if (!res.ok) {
+    throw new Error(`Calendar download failed (${res.status})`);
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "tcad-protest-deadline.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

@@ -1,6 +1,7 @@
 {
   "subject": {
     "address": "1407 Brentwood St, Austin, TX 78757",
+    "property_id": { "value": "234567", "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": "TCAD Property ID" },
     "sqft": { "value": 1620, "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": "TCAD improvement detail, main area" },
     "year_built": { "value": 1954, "tag": "SOURCED", "source_url": "https://travis.prodigycad.com/property-detail/0000000001", "formula": null, "note": null },
     "beds": { "value": 3, "tag": "SOURCED", "source_url": "https://www.redfin.com/TX/Austin/1407-Brentwood-St-78757/home/0000001", "formula": null, "note": null },
@@ -26,8 +27,14 @@
     "est_annual_savings": { "value": 1240.1, "tag": "CALCULATED", "source_url": null, "formula": "(712,500 - 650,495) x 2.0%", "note": "Upper bound. The homestead cap may reduce this-year savings." },
     "worth_filing": true,
     "homestead_cap_flag": true,
-    "homestead_cap_note": "Your appraised value ($598,950) is already limited by the 10% homestead cap and sits below the value we request ($650,495). A successful protest lowers your market value and protects future years, but may not lower this year's bill."
+    "homestead_cap_note": "Your appraised value ($598,950) is already limited by the 10% homestead cap and sits below the value we request ($650,495). A successful protest lowers your market value and protects future years, but may not lower this year's bill.",
+    "win_probability_band": "High (65%–80%)"
   },
+  "defects": [
+    "1954 original layout and unrenovated kitchen compared to updated comparable sales",
+    "TCAD market value ($439.81/sqft) exceeds all six nearby comparable sales",
+    "Homestead cap disparity signals sustained over-assessment of market value"
+  ],
   "verifier_issues": [
     "Recomputed all 6 comp $/sqft values from listed price and sqft. All match within $0.01.",
     "Median $/sqft recomputed independently: 401.54. Matches.",
@@ -58,5 +65,23 @@
     { "title": "Zillow, 5709 Shoal Creek Blvd sale", "url": "https://www.zillow.com/homedetails/5709-Shoal-Creek-Blvd-Austin-TX-78757/0000007_zpid/" },
     { "title": "Texas Tax Code Chapter 41, Local Review", "url": "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.41.htm" },
     { "title": "TCAD: Protesting your value", "url": "https://traviscad.org/protests/" }
-  ]
+  ],
+  "filing_desk": {
+    "property_id": "234567",
+    "online_protest_url": {
+      "value": "https://www.traviscad.org/e-file/",
+      "source_url": "https://traviscad.org/protests/",
+      "note": "TCAD Online Protest Portal"
+    },
+    "mailing_address": {
+      "value": "Travis Central Appraisal District, P.O. Box 149012, Austin, TX 78714-9012",
+      "source_url": "https://traviscad.org/protests/",
+      "note": "Official mailing address for Form 50-132"
+    },
+    "deadline": {
+      "value": "2027-05-15",
+      "source_url": "https://traviscad.org/protests/",
+      "note": "May 15 or 30 days after the notice was delivered, whichever is later"
+    }
+  }
 }
