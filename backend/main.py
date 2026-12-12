@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from config import DATA_DIR
+from pipeline.runner import run_live_pipeline
 from schemas import (
     ErrorEvent,
     ProgressEvent,
@@ -79,9 +80,8 @@ async def _stream_sledge(req: SledgeRequest) -> AsyncIterator[str]:
             yield _ndjson(ErrorEvent(message="Address is required.").model_dump())
             return
 
-        # Placeholder until live pipeline steps are wired in
-        async for line in _stream_demo("1"):
-            yield line
+        async for event in run_live_pipeline(req):
+            yield _ndjson(event.model_dump())
     except Exception as exc:
         yield _ndjson(ErrorEvent(message=f"Unexpected pipeline error: {exc}").model_dump())
 

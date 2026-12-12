@@ -1,0 +1,53 @@
+from __future__ import annotations
+
+import json
+
+from pipeline.llm import call_claude_json
+from schemas import Analysis, Comp, ProtestDraft, SubjectProperty
+
+DRAFT_SYSTEM_PROMPT = """You draft formal Travis County, Texas residential property tax protests.
+STRICT RULES:
+1. Return ONLY valid JSON matching:
+   {
+     "summary": string,
+     "grounds": string,
+     "talking_points": [string, string, string, string, string],
+     "how_to_file": string,
+     "full_text_markdown": string
+   }
+2. Use ONLY numbers, addresses, dates, and URLs present in the verified JSON provided to you. NEVER invent or extrapolate any number, dollar figure, sqft, date, or address.
+3. If a value is NOT_FOUND or null, state that it was not available from public records and recommend attaching the official TCAD Notice of Appraised Value.
+4. Grounds MUST cite both:
+   - Over market value (Texas Tax Code Sec. 41.41)
+   - Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3))
+5. `talking_points` MUST contain exactly 5 concise, high-impact points for the informal hearing with the TCAD appraiser.
+6. `how_to_file` MUST mention filing via the TCAD online portal or Texas Comptroller Form 50-132, and state the deadline: May 15 or 30 days after the notice was delivered, whichever is later.
+7. `full_text_markdown` MUST be a complete, ready-to-submit protest letter addressed to the Travis Central Appraisal District, including a clean Markdown table of the verified comparable sales, the calculation using ONLY the verified numbers, the requested value, and any homestead cap note if `homestead_cap_flag` is true.
+"""
+
+
+async def run_draft_step(
+    subject: SubjectProperty,
+    comps: list[Comp],
+    analysis: Analysis,
+    verifier_issues: list[str],
+) -> ProtestDraft:
+    verified_payload = {
+        "subject": subject.model_dump(),
+        "comps": [c.model_dump() for c in comps],
+        "analysis": analysis.model_dump(),
+        "verifier_issues": verifier_issues,
+    }
+
+    user_prompt = (
+        "Draft the Travis County property tax protest JSON using ONLY the verified data below.\n\n"
+        f"VERIFIED DATA JSON:\n{json.dumps(verified_payload, indent=2)}"
+    )
+
+    draft = await call_claude_json(
+        system_prompt=DRAFT_SYSTEM_PROMPT,
+        user_prompt=user_prompt,
+        response_model=ProtestDraft,
+        max_tokens=4096,
+    )
+    return draft
