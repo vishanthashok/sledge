@@ -1,0 +1,235 @@
+{
+  "subject": {
+    "address": "2104 Barton Hills Dr, Austin, TX 78704",
+    "sqft": {
+      "value": 2150,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": "Placeholder demo data until populated via cache.py"
+    },
+    "year_built": {
+      "value": 1968,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    },
+    "beds": {
+      "value": 4,
+      "tag": "SOURCED",
+      "source_url": "https://www.redfin.com/TX/Austin/2104-Barton-Hills-Dr-78704",
+      "formula": null,
+      "note": null
+    },
+    "baths": {
+      "value": 2.5,
+      "tag": "SOURCED",
+      "source_url": "https://www.redfin.com/TX/Austin/2104-Barton-Hills-Dr-78704",
+      "formula": null,
+      "note": null
+    },
+    "lot_size": {
+      "value": "8,712 sqft",
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    },
+    "tcad_market_value": {
+      "value": 925000,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    },
+    "tcad_appraised_value": {
+      "value": 925000,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    }
+  },
+  "comps": [
+    {
+      "address": "2208 Barton Hills Dr, Austin, TX 78704",
+      "price": {
+        "value": 775000,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/2208-Barton-Hills-Dr-78704",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2026-02-14",
+      "sqft": 2080,
+      "beds": 3,
+      "baths": 2,
+      "price_per_sqft": 372.6,
+      "source_url": "https://www.redfin.com/TX/Austin/2208-Barton-Hills-Dr-78704",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "1914 Rabb Glen St, Austin, TX 78704",
+      "price": {
+        "value": 815000,
+        "tag": "SOURCED",
+        "source_url": "https://www.zillow.com/homedetails/1914-Rabb-Glen-St-Austin-TX-78704",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2026-01-22",
+      "sqft": 2210,
+      "beds": 4,
+      "baths": 2.5,
+      "price_per_sqft": 368.78,
+      "source_url": "https://www.zillow.com/homedetails/1914-Rabb-Glen-St-Austin-TX-78704",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "2305 Ford St, Austin, TX 78704",
+      "price": {
+        "value": 790000,
+        "tag": "SOURCED",
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/2305-Ford-St_Austin_TX_78704",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-11-30",
+      "sqft": 2120,
+      "beds": 3,
+      "baths": 2.5,
+      "price_per_sqft": 372.64,
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/2305-Ford-St_Austin_TX_78704",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "2011 Forestglade Dr, Austin, TX 78704",
+      "price": {
+        "value": 845000,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/2011-Forestglade-Dr-78704",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-10-18",
+      "sqft": 2290,
+      "beds": 4,
+      "baths": 3,
+      "price_per_sqft": 369.0,
+      "source_url": "https://www.redfin.com/TX/Austin/2011-Forestglade-Dr-78704",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "1806 Kinney Ave, Austin, TX 78704",
+      "price": {
+        "value": 760000,
+        "tag": "SOURCED",
+        "source_url": "https://www.zillow.com/homedetails/1806-Kinney-Ave-Austin-TX-78704",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-05-09",
+      "sqft": 1950,
+      "beds": 3,
+      "baths": 2,
+      "price_per_sqft": 389.74,
+      "source_url": "https://www.zillow.com/homedetails/1806-Kinney-Ave-Austin-TX-78704",
+      "weak": true,
+      "weak_reason": "Sold over 9 months ago and renovated modern interior compared to 1968 subject."
+    }
+  ],
+  "analysis": {
+    "median_price_per_sqft": {
+      "value": 370.8,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "median([368.78, 369.00, 372.60, 372.64]) = 370.80",
+      "note": "Computed from 4 verified non-weak comparable sales"
+    },
+    "indicated_value": {
+      "value": 797220.0,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "370.80 * 2150 = 797220.00",
+      "note": null
+    },
+    "proposed_value": {
+      "value": 925000.0,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": "From TCAD proposed market value"
+    },
+    "requested_value": {
+      "value": 797220.0,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "min(797220.00, 925000.00) = 797220.00",
+      "note": null
+    },
+    "tax_rate": {
+      "value": 0.02,
+      "tag": "ASSUMED",
+      "source_url": null,
+      "formula": null,
+      "note": "Default Travis County combined property tax rate (2.0%)"
+    },
+    "est_annual_savings": {
+      "value": 2555.6,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "(925000.00 - 797220.00) * 0.02 = 2555.60",
+      "note": null
+    },
+    "worth_filing": true,
+    "homestead_cap_flag": true,
+    "homestead_cap_note": "Proposed appraised value ($925,000) exceeds 110% of last year's appraised value ($810,000 x 1.10 = $891,000). Verify Texas Tax Code Sec. 23.23 homestead cap application with TCAD."
+  },
+  "verifier_issues": [
+    "Marked 1806 Kinney Ave as a weak comp due to older sale date (2025-05-09) and smaller footprint (1,950 sqft)."
+  ],
+  "protest": {
+    "summary": "TCAD's proposed market value of $925,000 ($430.23/sqft) exceeds recent comparable sales in Barton Hills (78704), which support a median of $370.80/sqft and an indicated value of $797,220. Filing a protest could save an estimated $2,555.60 annually at an assumed 2.0% tax rate.",
+    "grounds": "Over market value under Texas Tax Code Sec. 41.41(a)(1) and unequal appraisal compared to median adjusted comparable properties under Texas Tax Code Sec. 41.41(a)(2) and Sec. 41.43(b)(3).",
+    "talking_points": [
+      "Four recent comparable sales in 78704 within 10% of the subject's 2,150 sqft sold at a median of $370.80/sqft, indicating a market value of $797,220.",
+      "2208 Barton Hills Dr (2,080 sqft, same street) sold on 2026-02-14 for $775,000 ($372.60/sqft), well below TCAD's $430.23/sqft valuation of the subject.",
+      "1914 Rabb Glen St (2,210 sqft, 4 bed / 2.5 bath) sold on 2026-01-22 for $815,000 ($368.78/sqft), directly contradicting a $925,000 assessment.",
+      "Under Texas Tax Code Sec. 41.43(b)(3), the appraised value should not exceed the median of a reasonable number of appropriately adjusted comparable properties.",
+      "Confirm the 10% homestead cap under Texas Tax Code Sec. 23.23 is properly applied to the appraised value."
+    ],
+    "how_to_file": "File online via the Travis Central Appraisal District (TCAD) portal at https://www.traviscad.org/e-file/ or submit Texas Comptroller Form 50-132 (Property Owner's Notice of Protest) by mail or in person. The statutory deadline is May 15 or 30 days after the Notice of Appraised Value was delivered, whichever is later.",
+    "full_text_markdown": "# Notice of Property Tax Protest\n\n**To:** Travis Central Appraisal District (TCAD) / Appraisal Review Board  \n**Property Address:** 2104 Barton Hills Dr, Austin, TX 78704  \n**Proposed Market Value:** $925,000  \n**Requested Market Value:** $797,220  \n\n## Grounds for Protest\n\nPursuant to **Texas Tax Code Sec. 41.41(a)(1)** (incorrect appraised/market value) and **Sec. 41.41(a)(2) & Sec. 41.43(b)(3)** (unequal appraisal), I formally protest the proposed market value of $925,000 for 2104 Barton Hills Dr, Austin, TX 78704.\n\n## Comparable Sales Analysis\n\nBased on four recent comparable sales in ZIP 78704 (excluding one older outlier sale), the median sale price is **$370.80/sqft**:\n\n| Address | Sold Date | Sqft | Sale Price | Price/Sqft |\n| --- | --- | --- | --- | --- |\n| 2208 Barton Hills Dr, Austin, TX 78704 | 2026-02-14 | 2,080 | $775,000 | $372.60 |\n| 1914 Rabb Glen St, Austin, TX 78704 | 2026-01-22 | 2,210 | $815,000 | $368.78 |\n| 2305 Ford St, Austin, TX 78704 | 2025-11-30 | 2,120 | $790,000 | $372.64 |\n| 2011 Forestglade Dr, Austin, TX 78704 | 2025-10-18 | 2,290 | $845,000 | $369.00 |\n\nApplying the median **$370.80/sqft** to the subject property's **2,150 sqft** yields an indicated market value of **$797,220**.\n\n## Requested Relief\n\nI respectfully request that TCAD reduce the market value of 2104 Barton Hills Dr to **$797,220** and confirm application of the 10% homestead cap where applicable. At an assumed 2.0% combined tax rate, this reduction represents **$2,555.60** in estimated annual tax savings.\n\n## Filing Instructions\n\nSubmit this protest through the TCAD online portal or via Texas Comptroller Form 50-132 on or before **May 15** or **30 days after delivery of the appraisal notice**, whichever is later.\n"
+  },
+  "sources": [
+    {
+      "title": "Travis Central Appraisal District Property Search",
+      "url": "https://www.traviscad.org/property-search/"
+    },
+    {
+      "title": "2104 Barton Hills Dr, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/2104-Barton-Hills-Dr-78704"
+    },
+    {
+      "title": "2208 Barton Hills Dr, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/2208-Barton-Hills-Dr-78704"
+    },
+    {
+      "title": "1914 Rabb Glen St, Austin, TX 78704 | Zillow",
+      "url": "https://www.zillow.com/homedetails/1914-Rabb-Glen-St-Austin-TX-78704"
+    },
+    {
+      "title": "2305 Ford St, Austin, TX 78704 | Realtor.com",
+      "url": "https://www.realtor.com/realestateandhomes-detail/2305-Ford-St_Austin_TX_78704"
+    },
+    {
+      "title": "2011 Forestglade Dr, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/2011-Forestglade-Dr-78704"
+    }
+  ]
+}

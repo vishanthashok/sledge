@@ -1,0 +1,215 @@
+{
+  "subject": {
+    "address": "5608 Berkman Dr, Austin, TX 78723",
+    "sqft": {
+      "value": 1680,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": "Placeholder demo data until populated via cache.py"
+    },
+    "year_built": {
+      "value": 1962,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    },
+    "beds": {
+      "value": 3,
+      "tag": "SOURCED",
+      "source_url": "https://www.redfin.com/TX/Austin/5608-Berkman-Dr-78723",
+      "formula": null,
+      "note": null
+    },
+    "baths": {
+      "value": 2,
+      "tag": "SOURCED",
+      "source_url": "https://www.redfin.com/TX/Austin/5608-Berkman-Dr-78723",
+      "formula": null,
+      "note": null
+    },
+    "lot_size": {
+      "value": "7,405 sqft",
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    },
+    "tcad_market_value": {
+      "value": 585000,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    },
+    "tcad_appraised_value": {
+      "value": 585000,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": null
+    }
+  },
+  "comps": [
+    {
+      "address": "5412 Berkman Dr, Austin, TX 78723",
+      "price": {
+        "value": 505000,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/5412-Berkman-Dr-78723",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2026-02-02",
+      "sqft": 1620,
+      "beds": 3,
+      "baths": 2,
+      "price_per_sqft": 311.73,
+      "source_url": "https://www.redfin.com/TX/Austin/5412-Berkman-Dr-78723",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "5704 Westminster Dr, Austin, TX 78723",
+      "price": {
+        "value": 525000,
+        "tag": "SOURCED",
+        "source_url": "https://www.zillow.com/homedetails/5704-Westminster-Dr-Austin-TX-78723",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2026-01-11",
+      "sqft": 1710,
+      "beds": 3,
+      "baths": 2,
+      "price_per_sqft": 307.02,
+      "source_url": "https://www.zillow.com/homedetails/5704-Westminster-Dr-Austin-TX-78723",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "1408 Briarcliff Blvd, Austin, TX 78723",
+      "price": {
+        "value": 518000,
+        "tag": "SOURCED",
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/1408-Briarcliff-Blvd_Austin_TX_78723",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-12-05",
+      "sqft": 1660,
+      "beds": 3,
+      "baths": 2,
+      "price_per_sqft": 312.05,
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/1408-Briarcliff-Blvd_Austin_TX_78723",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "5510 Glissman Rd, Austin, TX 78723",
+      "price": {
+        "value": 542000,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/5510-Glissman-Rd-78723",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-11-12",
+      "sqft": 1750,
+      "beds": 3,
+      "baths": 2,
+      "price_per_sqft": 309.71,
+      "source_url": "https://www.redfin.com/TX/Austin/5510-Glissman-Rd-78723",
+      "weak": false,
+      "weak_reason": null
+    }
+  ],
+  "analysis": {
+    "median_price_per_sqft": {
+      "value": 310.72,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "median([307.02, 309.71, 311.73, 312.05]) = 310.72",
+      "note": "Computed from 4 verified comparable sales"
+    },
+    "indicated_value": {
+      "value": 522009.6,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "310.72 * 1680 = 522009.60",
+      "note": null
+    },
+    "proposed_value": {
+      "value": 585000.0,
+      "tag": "SOURCED",
+      "source_url": "https://www.traviscad.org/property-search/",
+      "formula": null,
+      "note": "From TCAD proposed market value"
+    },
+    "requested_value": {
+      "value": 522009.6,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "min(522009.60, 585000.00) = 522009.60",
+      "note": null
+    },
+    "tax_rate": {
+      "value": 0.02,
+      "tag": "ASSUMED",
+      "source_url": null,
+      "formula": null,
+      "note": "Default Travis County combined property tax rate (2.0%)"
+    },
+    "est_annual_savings": {
+      "value": 1259.81,
+      "tag": "CALCULATED",
+      "source_url": null,
+      "formula": "(585000.00 - 522009.60) * 0.02 = 1259.81",
+      "note": null
+    },
+    "worth_filing": true,
+    "homestead_cap_flag": false,
+    "homestead_cap_note": null
+  },
+  "verifier_issues": [],
+  "protest": {
+    "summary": "TCAD's proposed market value of $585,000 ($348.21/sqft) is above recent Windsor Park (78723) comparable sales, which indicate a median of $310.72/sqft and a value of $522,009.60. Protesting could save an estimated $1,259.81 per year at an assumed 2.0% tax rate.",
+    "grounds": "Over market value under Texas Tax Code Sec. 41.41(a)(1) and unequal appraisal under Texas Tax Code Sec. 41.41(a)(2) and Sec. 41.43(b)(3).",
+    "talking_points": [
+      "Four recent 3-bed, 2-bath sales in 78723 between 1,620 and 1,750 sqft closed at a median of $310.72/sqft.",
+      "5412 Berkman Dr (1,620 sqft, same street) sold on 2026-02-02 for $505,000 ($311.73/sqft).",
+      "5704 Westminster Dr (1,710 sqft) sold on 2026-01-11 for $525,000 ($307.02/sqft).",
+      "Applying $310.72/sqft to the subject's 1,680 sqft supports an indicated value of $522,009.60, $62,990.40 below TCAD's proposed $585,000.",
+      "Under Texas Tax Code Sec. 41.43(b)(3), the property is unequally appraised relative to the median of comparable properties."
+    ],
+    "how_to_file": "File online via the Travis Central Appraisal District (TCAD) portal at https://www.traviscad.org/e-file/ or submit Texas Comptroller Form 50-132 (Property Owner's Notice of Protest). Deadline is May 15 or 30 days after the notice was delivered, whichever is later.",
+    "full_text_markdown": "# Notice of Property Tax Protest\n\n**To:** Travis Central Appraisal District (TCAD) / Appraisal Review Board  \n**Property Address:** 5608 Berkman Dr, Austin, TX 78723  \n**Proposed Market Value:** $585,000  \n**Requested Market Value:** $522,009.60  \n\n## Grounds for Protest\n\nPursuant to **Texas Tax Code Sec. 41.41(a)(1)** (over market value) and **Sec. 41.41(a)(2) & Sec. 41.43(b)(3)** (unequal appraisal), I protest the proposed valuation of 5608 Berkman Dr, Austin, TX 78723.\n\n## Comparable Sales Analysis\n\nFour recent comparable sales in 78723 establish a median sale price of **$310.72/sqft**:\n\n| Address | Sold Date | Sqft | Sale Price | Price/Sqft |\n| --- | --- | --- | --- | --- |\n| 5412 Berkman Dr, Austin, TX 78723 | 2026-02-02 | 1,620 | $505,000 | $311.73 |\n| 5704 Westminster Dr, Austin, TX 78723 | 2026-01-11 | 1,710 | $525,000 | $307.02 |\n| 1408 Briarcliff Blvd, Austin, TX 78723 | 2025-12-05 | 1,660 | $518,000 | $312.05 |\n| 5510 Glissman Rd, Austin, TX 78723 | 2025-11-12 | 1,750 | $542,000 | $309.71 |\n\nAt **$310.72/sqft** across **1,680 sqft**, the indicated market value is **$522,009.60**.\n\n## Requested Relief\n\nI request that TCAD reduce the market value to **$522,009.60** (estimated annual tax savings of **$1,259.81** at an assumed 2.0% tax rate).\n\n## Filing Instructions\n\nSubmit via the TCAD online portal or Texas Comptroller Form 50-132 by **May 15** or **30 days after notice delivery**, whichever is later.\n"
+  },
+  "sources": [
+    {
+      "title": "Travis Central Appraisal District Property Search",
+      "url": "https://www.traviscad.org/property-search/"
+    },
+    {
+      "title": "5608 Berkman Dr, Austin, TX 78723 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/5608-Berkman-Dr-78723"
+    },
+    {
+      "title": "5412 Berkman Dr, Austin, TX 78723 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/5412-Berkman-Dr-78723"
+    },
+    {
+      "title": "5704 Westminster Dr, Austin, TX 78723 | Zillow",
+      "url": "https://www.zillow.com/homedetails/5704-Westminster-Dr-Austin-TX-78723"
+    },
+    {
+      "title": "1408 Briarcliff Blvd, Austin, TX 78723 | Realtor.com",
+      "url": "https://www.realtor.com/realestateandhomes-detail/1408-Briarcliff-Blvd_Austin_TX_78723"
+    },
+    {
+      "title": "5510 Glissman Rd, Austin, TX 78723 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/5510-Glissman-Rd-78723"
+    }
+  ]
+}
