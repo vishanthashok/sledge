@@ -71,6 +71,7 @@ export type PacketResponse = {
 };
 
 export type SledgeResult = {
+  war_room?: WarRoom | null;
   subject: {
     address: string;
     property_id?: Value | string | null;
@@ -84,6 +85,7 @@ export type SledgeResult = {
   };
   comps: Comp[];
   analysis: {
+    gap_percent?: number;
     median_price_per_sqft: Value;
     indicated_value: Value;
     proposed_value: Value;
@@ -111,6 +113,7 @@ export type SledgeResult = {
 export type Step = "subject" | "comps" | "math" | "verify" | "draft";
 
 export type StreamEvent =
+  | AgentEvent
   | { type: "progress"; step: Step; message: string }
   | { type: "result"; data: SledgeResult }
   | { type: "error"; message: string };
@@ -127,7 +130,24 @@ export type Notice = {
 };
 
 export type SledgeRequest = {
+  mode?: "linear" | "agent";
+  demo?: "1" | "2";
   address: string;
   notice?: Notice;
   tax_rate?: number;
+};
+
+
+export type Agent = "planner"|"comps_hunter"|"defects_hunter"|"market_hunter"|"redteam"|"judge";
+export type Stats = {tool_calls:number; pages_read:number; agents:number; seconds:number};
+export type AgentEvent = {
+  type:"agent"; agent:Agent; action:"thinking"|"tool_call"|"found"|"attack"|"rebut"|"verdict";
+  detail:string; url:string|null; stats?:Partial<Stats>;
+};
+export type WarRoom = {
+  plan:string;
+  evidence:{agent:string; claim:string; value_impact:string|number|null; number:number|string|null; source_url:string|null; quote:string; judge_score:number|null}[];
+  attacks:{target_claim:string; attack:string; source_url:string|null; rebuttal:string|null; conceded:boolean}[];
+  verdict:{kept_comp_addresses:string[]; win_probability_low:number; win_probability_high:number; reasoning:string};
+  stats:Stats;
 };

@@ -1,3 +1,6 @@
+import second from "@/mocks/second-case.json";
+import secondEvents from "@/mocks/second-events.json";
+import sequence from "@/mocks/agent-events.json";
 import type { PacketRequest, PacketResponse, SledgeRequest, StreamEvent, Step } from "./types";
 import sample from "@/mocks/sample-result.json";
 import type { SledgeResult } from "./types";
@@ -9,11 +12,12 @@ type Handler = (e: StreamEvent) => void;
 
 const sleep = (ms: number, signal?: AbortSignal) =>
   new Promise<void>((res, rej) => {
-    const t = setTimeout(res, ms);
-    signal?.addEventListener("abort", () => {
+    const t = setTimeout(() => { signal?.removeEventListener("abort", abort); res(); }, ms);
+    function abort() {
       clearTimeout(t);
       rej(new DOMException("Aborted", "AbortError"));
-    });
+    }
+    signal?.addEventListener("abort", abort, {once:true});
   });
 
 const MOCK_STEPS: [Step, string, number][] = [
@@ -34,11 +38,17 @@ async function playMock(req: SledgeRequest, onEvent: Handler, signal?: AbortSign
     onEvent({ type: "error", message: "We couldn't find that address in Travis County records." });
     return;
   }
-  for (const [step, message, ms] of MOCK_STEPS) {
+  if(req.mode==="agent"){
+    for(const event of req.demo==="2"?secondEvents:sequence){
+      onEvent(event as StreamEvent);
+      await sleep(event.action==="attack"?400:270,signal);
+    }
+  } else for (const [step, message, ms] of MOCK_STEPS) {
     onEvent({ type: "progress", step, message });
     await sleep(ms, signal);
   }
-  const data = JSON.parse(JSON.stringify(sample)) as SledgeResult;
+  const data = JSON.parse(JSON.stringify(req.demo==="2"?second:sample)) as SledgeResult;
+  if(req.mode!=="agent") delete data.war_room;
   onEvent({ type: "result", data });
 }
 
@@ -252,3 +262,4 @@ export async function downloadDeadlineIcs(params: {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+

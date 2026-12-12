@@ -1,0 +1,508 @@
+[
+  {
+    "type": "agent",
+    "agent": "planner",
+    "action": "thinking",
+    "detail": "Locate the Travis County parcel and review the notice.",
+    "url": null,
+    "stats": {
+      "tool_calls": 0,
+      "pages_read": 0
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "planner",
+    "action": "tool_call",
+    "detail": "parcel_lookup: 1407 Brentwood St",
+    "url": null,
+    "stats": {
+      "tool_calls": 1,
+      "pages_read": 0
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "planner",
+    "action": "found",
+    "detail": "Subject matched · 1,620 sqft",
+    "url": "https://travis.prodigycad.com/property-detail/0000000001",
+    "stats": {
+      "tool_calls": 2,
+      "pages_read": 1
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "planner",
+    "action": "thinking",
+    "detail": "Compare Brentwood sales and check condition records before review.",
+    "url": null,
+    "stats": {
+      "tool_calls": 3,
+      "pages_read": 2
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "thinking",
+    "detail": "Match size and sale date",
+    "url": null,
+    "stats": {
+      "tool_calls": 4,
+      "pages_read": 4
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "thinking",
+    "detail": "Inspect public improvement records",
+    "url": null,
+    "stats": {
+      "tool_calls": 5,
+      "pages_read": 5
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "thinking",
+    "detail": "Compare recent price bands",
+    "url": null,
+    "stats": {
+      "tool_calls": 6,
+      "pages_read": 7
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "tool_call",
+    "detail": "web_search: Woodrow Ave closed sales",
+    "url": null,
+    "stats": {
+      "tool_calls": 7,
+      "pages_read": 8
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "tool_call",
+    "detail": "web_search: Brentwood build permits",
+    "url": null,
+    "stats": {
+      "tool_calls": 8,
+      "pages_read": 9
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "tool_call",
+    "detail": "web_search: Austin 78757 recent closings",
+    "url": null,
+    "stats": {
+      "tool_calls": 9,
+      "pages_read": 11
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "tool_call",
+    "detail": "read_page: sale record",
+    "url": null,
+    "stats": {
+      "tool_calls": 10,
+      "pages_read": 12
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "tool_call",
+    "detail": "read_page: improvement record",
+    "url": null,
+    "stats": {
+      "tool_calls": 11,
+      "pages_read": 14
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "tool_call",
+    "detail": "read_page: listing history",
+    "url": null,
+    "stats": {
+      "tool_calls": 12,
+      "pages_read": 15
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "found",
+    "detail": "Woodrow supports a lower value",
+    "url": "https://www.redfin.com/TX/Austin/5602-Woodrow-Ave-78756/home/0000002",
+    "stats": {
+      "tool_calls": 13,
+      "pages_read": 16
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "found",
+    "detail": "Original construction predates nearby rebuilds",
+    "url": "https://travis.prodigycad.com/property-detail/0000000001",
+    "stats": {
+      "tool_calls": 14,
+      "pages_read": 18
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "found",
+    "detail": "Woodrow closed below Romeria",
+    "url": "https://www.redfin.com/TX/Austin/5602-Woodrow-Ave-78756/home/0000002",
+    "stats": {
+      "tool_calls": 15,
+      "pages_read": 19
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "tool_call",
+    "detail": "web_search: 1609 Brentwood St sale",
+    "url": null,
+    "stats": {
+      "tool_calls": 16,
+      "pages_read": 21
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "tool_call",
+    "detail": "web_search: roof permits 1407 Brentwood",
+    "url": null,
+    "stats": {
+      "tool_calls": 17,
+      "pages_read": 22
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "tool_call",
+    "detail": "web_search: Romeria January sale",
+    "url": null,
+    "stats": {
+      "tool_calls": 18,
+      "pages_read": 23
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "tool_call",
+    "detail": "read_page: sale record",
+    "url": null,
+    "stats": {
+      "tool_calls": 19,
+      "pages_read": 25
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "tool_call",
+    "detail": "read_page: improvement record",
+    "url": null,
+    "stats": {
+      "tool_calls": 20,
+      "pages_read": 26
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "tool_call",
+    "detail": "read_page: listing history",
+    "url": null,
+    "stats": {
+      "tool_calls": 21,
+      "pages_read": 28
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "found",
+    "detail": "Same-street sale on Brentwood",
+    "url": "https://www.redfin.com/TX/Austin/1609-Brentwood-St-78757/home/0000004",
+    "stats": {
+      "tool_calls": 22,
+      "pages_read": 29
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "found",
+    "detail": "No verified roof replacement date",
+    "url": "https://travis.prodigycad.com/property-detail/0000000001",
+    "stats": {
+      "tool_calls": 23,
+      "pages_read": 30
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "found",
+    "detail": "Romeria sets an upper reference",
+    "url": "https://www.redfin.com/TX/Austin/1206-Romeria-Dr-78757/home/0000006",
+    "stats": {
+      "tool_calls": 24,
+      "pages_read": 32
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "tool_call",
+    "detail": "web_search: Grover Ave sale history",
+    "url": null,
+    "stats": {
+      "tool_calls": 25,
+      "pages_read": 33
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "tool_call",
+    "detail": "web_search: TCAD condition codes",
+    "url": null,
+    "stats": {
+      "tool_calls": 26,
+      "pages_read": 35
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "tool_call",
+    "detail": "web_search: Shoal Creek December sale",
+    "url": null,
+    "stats": {
+      "tool_calls": 27,
+      "pages_read": 36
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "tool_call",
+    "detail": "read_page: sale record",
+    "url": null,
+    "stats": {
+      "tool_calls": 28,
+      "pages_read": 37
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "tool_call",
+    "detail": "read_page: improvement record",
+    "url": null,
+    "stats": {
+      "tool_calls": 29,
+      "pages_read": 39
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "tool_call",
+    "detail": "read_page: listing history",
+    "url": null,
+    "stats": {
+      "tool_calls": 30,
+      "pages_read": 40
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "found",
+    "detail": "Grover has more living space",
+    "url": "https://www.zillow.com/homedetails/5300-Grover-Ave-Austin-TX-78756/0000005_zpid/",
+    "stats": {
+      "tool_calls": 31,
+      "pages_read": 42
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "found",
+    "detail": "Interior condition needs owner photos",
+    "url": "https://travis.prodigycad.com/property-detail/0000000001",
+    "stats": {
+      "tool_calls": 32,
+      "pages_read": 43
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "found",
+    "detail": "Shoal Creek supports the lower end",
+    "url": "https://www.zillow.com/homedetails/5709-Shoal-Creek-Blvd-Austin-TX-78757/0000007_zpid/",
+    "stats": {
+      "tool_calls": 33,
+      "pages_read": 44
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "redteam",
+    "action": "thinking",
+    "detail": "Test the strongest claims against appraisal objections.",
+    "url": null,
+    "stats": {
+      "tool_calls": 34,
+      "pages_read": 46
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "redteam",
+    "action": "attack",
+    "detail": "Comps: Woodrow is outside the subject ZIP.",
+    "url": "https://www.redfin.com/TX/Austin/5602-Woodrow-Ave-78756/home/0000002",
+    "stats": {
+      "tool_calls": 35,
+      "pages_read": 47
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "thinking",
+    "detail": "Reviewing the objection against the source.",
+    "url": null,
+    "stats": {
+      "tool_calls": 36,
+      "pages_read": 49
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "comps_hunter",
+    "action": "rebut",
+    "detail": "The sale is close in size and supported by a same-street closing.",
+    "url": "https://www.redfin.com/TX/Austin/5602-Woodrow-Ave-78756/home/0000002",
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 50
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "redteam",
+    "action": "attack",
+    "detail": "Defects: Missing roof records do not establish damage.",
+    "url": "https://travis.prodigycad.com/property-detail/0000000001",
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 51
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "thinking",
+    "detail": "Reviewing the objection against the source.",
+    "url": null,
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 52
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "defects_hunter",
+    "action": "rebut",
+    "detail": "Agreed. No roof adjustment without an inspection.",
+    "url": "https://travis.prodigycad.com/property-detail/0000000001",
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 52
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "redteam",
+    "action": "attack",
+    "detail": "Market: Romeria suggests stronger pricing.",
+    "url": "https://www.redfin.com/TX/Austin/1206-Romeria-Dr-78757/home/0000006",
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 52
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "thinking",
+    "detail": "Reviewing the objection against the source.",
+    "url": null,
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 52
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "market_hunter",
+    "action": "rebut",
+    "detail": "Even this upper reference falls below the proposed rate per square foot.",
+    "url": "https://www.redfin.com/TX/Austin/1206-Romeria-Dr-78757/home/0000006",
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 52
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "judge",
+    "action": "thinking",
+    "detail": "Check cited sales and remove unsupported adjustments.",
+    "url": null,
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 52
+    }
+  },
+  {
+    "type": "agent",
+    "agent": "judge",
+    "action": "verdict",
+    "detail": "62–74% chance of a reduction. Roof adjustment excluded.",
+    "url": null,
+    "stats": {
+      "tool_calls": 37,
+      "pages_read": 52
+    }
+  }
+]
