@@ -100,7 +100,6 @@ export default function Home() {
           <ErrorState
             message={error}
             onRetry={() => lastReq && start(lastReq)}
-            onDemo={() => start({ address: "Demo house 1", demo: "1" })}
             onReset={reset}
           />
         )}

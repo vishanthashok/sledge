@@ -81,9 +81,6 @@ export default function Hero({ onSubmit, initialAddress = "" }: { onSubmit: (r: 
               <span className={`inline-block transition-transform ${open ? "rotate-90" : ""}`}>›</span>
               Have your appraisal notice? Add values
             </button>
-            <span className="hidden text-white/30 sm:inline">|</span>
-            <button type="button" onClick={() => onSubmit({ address: "Demo house 1", demo: "1" })} className="text-[#a9bfdd] underline-offset-4 hover:underline">Try demo house 1</button>
-            <button type="button" onClick={() => onSubmit({ address: "Demo house 2", demo: "2" })} className="text-[#a9bfdd] underline-offset-4 hover:underline">Try demo house 2</button>
           </div>
 
           {open && (

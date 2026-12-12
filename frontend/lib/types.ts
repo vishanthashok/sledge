@@ -77,5 +77,4 @@ export type SledgeRequest = {
   address: string;
   notice?: Notice;
   tax_rate?: number;
-  demo?: "1" | "2";
 };

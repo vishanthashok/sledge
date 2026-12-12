@@ -88,10 +88,9 @@ class NoticeInput(BaseModel):
 
 
 class SledgeRequest(BaseModel):
-    address: str = ""
+    address: str
     notice: Optional[NoticeInput] = None
     tax_rate: Optional[float] = None
-    demo: Optional[str] = None
 
 
 class SubjectProperty(BaseModel):

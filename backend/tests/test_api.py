@@ -38,26 +38,13 @@ def test_cors_localhost_and_vercel() -> None:
         assert resp.headers.get("access-control-allow-origin") == origin
 
 
-def test_demo_1_and_2_streaming() -> None:
-    for slot in ("1", "2"):
-        resp = client.post("/api/sledge", json={"address": "", "demo": slot})
-        assert resp.status_code == 200
-        assert resp.headers["content-type"].startswith("application/x-ndjson")
-        lines = [json.loads(line) for line in resp.text.strip().splitlines() if line.strip()]
-        steps = [e["step"] for e in lines if e["type"] == "progress"]
-        assert steps == ["subject", "comps", "math", "verify", "draft"]
-        assert lines[-1]["type"] == "result"
-        result = SledgeResult.model_validate(lines[-1]["data"])
-        assert len(result.comps) >= 4
-        assert result.protest.full_text_markdown
-        assert len(result.protest.talking_points) == 5
-
-
-def test_invalid_demo_returns_error_event() -> None:
-    resp = client.post("/api/sledge", json={"address": "", "demo": "9"})
+def test_empty_address_returns_error_event() -> None:
+    resp = client.post("/api/sledge", json={"address": "   "})
     assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("application/x-ndjson")
     lines = [json.loads(line) for line in resp.text.strip().splitlines() if line.strip()]
     assert lines[-1]["type"] == "error"
+    assert "Address" in lines[-1]["message"]
 
 
 def test_notice_overrides() -> None:
