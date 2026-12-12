@@ -151,3 +151,28 @@ export type WarRoom = {
   verdict:{kept_comp_addresses:string[]; win_probability_low:number; win_probability_high:number; reasoning:string};
   stats:Stats;
 };
+
+export type MailClass = "certified_return_receipt" | "certified" | "first_class";
+
+export type MailSendRequest = {
+  property_id: string;
+  owner: PacketOwnerInfo;
+  result: SledgeResult;
+  recipient_address?: string | null;
+  mail_class: MailClass;
+  signature_confirmed: boolean;
+};
+
+export type MailSendResponse = {
+  status: "queued" | "dry_run";
+  provider: "lob_live" | "lob_test" | "dry_run";
+  letter_id: string;
+  tracking_number: string;
+  mail_class: MailClass;
+  recipient_address: string;
+  return_address: string;
+  total_pages: number;
+  expected_delivery_date: string;
+  preview_url?: string | null;
+  note: string;
+};

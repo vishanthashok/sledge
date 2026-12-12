@@ -4,15 +4,18 @@ import asyncio
 import json
 from typing import AsyncIterator, Optional
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
 
 from config import DATA_DIR
+from mail_sender import send_protest_mail
 from packet import build_deadline_ics, build_filing_packet
 from pipeline.runner import run_live_pipeline
 from schemas import (
     ErrorEvent,
+    MailSendRequest,
+    MailSendResponse,
     PacketRequest,
     PacketResponse,
     ProgressEvent,
@@ -104,6 +107,16 @@ async def run_sledge(req: SledgeRequest) -> StreamingResponse:
 async def create_packet(req: PacketRequest) -> PacketResponse:
     _, response = await asyncio.to_thread(build_filing_packet, req)
     return response
+
+
+@app.post("/api/packet/mail", response_model=MailSendResponse)
+async def mail_packet(req: MailSendRequest) -> MailSendResponse:
+    try:
+        return await asyncio.to_thread(send_protest_mail, req)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
 @app.get("/api/packet/ics")

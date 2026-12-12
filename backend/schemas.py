@@ -281,3 +281,29 @@ class ResultEvent(BaseModel):
 class ErrorEvent(BaseModel):
     type: Literal["error"] = "error"
     message: str
+
+
+MailClass = Literal["certified_return_receipt", "certified", "first_class"]
+
+
+class MailSendRequest(BaseModel):
+    property_id: str = ""
+    owner: PacketOwnerInfo
+    result: SledgeResult
+    recipient_address: Optional[str] = None
+    mail_class: MailClass = "certified_return_receipt"
+    signature_confirmed: bool = False
+
+
+class MailSendResponse(BaseModel):
+    status: Literal["queued", "dry_run"]
+    provider: Literal["lob_live", "lob_test", "dry_run"]
+    letter_id: str
+    tracking_number: str
+    mail_class: MailClass
+    recipient_address: str
+    return_address: str
+    total_pages: int
+    expected_delivery_date: str
+    preview_url: Optional[str] = None
+    note: str

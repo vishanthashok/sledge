@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Card from "./Card";
-import { downloadDeadlineIcs, generatePacket } from "@/lib/api";
+import { downloadDeadlineIcs, generatePacket, sendPacketByMail } from "@/lib/api";
 import { fmtValue, money, num } from "@/lib/format";
 import type {
   FilingDeskItem,
   HearingPreference,
+  MailClass,
+  MailSendResponse,
   PacketResponse,
   PacketSection,
   SledgeResult,
@@ -154,6 +156,12 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
   const [pdfBlobUrl, setPdfBlobUrl] = useState<string | null>(null);
   const [icsError, setIcsError] = useState<string | null>(null);
 
+  const [mailClass, setMailClass] = useState<MailClass>("certified_return_receipt");
+  const [mailConfirmed, setMailConfirmed] = useState(false);
+  const [mailLoading, setMailLoading] = useState(false);
+  const [mailError, setMailError] = useState<string | null>(null);
+  const [mailReceipt, setMailReceipt] = useState<MailSendResponse | null>(null);
+
   const storageKey = useMemo(
     () => `sledge:filed:${(result.subject?.address || "property").toLowerCase().trim()}`,
     [result.subject?.address]
@@ -277,6 +285,41 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
       });
     } catch (err) {
       setIcsError((err as Error).message || "Could not download calendar invite.");
+    }
+  }
+
+  async function handleSendMailDirect() {
+    setMailLoading(true);
+    setMailError(null);
+    try {
+      const resp = await sendPacketByMail({
+        property_id: propertyId.trim(),
+        owner: {
+          full_name: fullName.trim(),
+          mailing_address: mailingAddress.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          hearing_preference: hearingPref,
+        },
+        result,
+        recipient_address: mailAddress.value,
+        mail_class: mailClass,
+        signature_confirmed: mailConfirmed,
+      });
+      setMailReceipt(resp);
+      if (resp.tracking_number) {
+        setSavedConfirmation(resp.tracking_number);
+        setConfirmationInput(resp.tracking_number);
+        try {
+          window.localStorage.setItem(storageKey, resp.tracking_number);
+        } catch {
+          // Ignore storage failures
+        }
+      }
+    } catch (err) {
+      setMailError(err instanceof Error ? err.message : "Could not send certified mail.");
+    } finally {
+      setMailLoading(false);
     }
   }
 
@@ -915,8 +958,110 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
                     )}
                   </div>
                   <p className="mt-3 text-sm font-medium text-slate-700">
-                    Send certified mail, keep the receipt.
+                    Send certified mail, keep the receipt — or dispatch directly from SLEDGE below.
                   </p>
+
+                  {/* Direct certified mail dispatch */}
+                  <div className="mt-4 space-y-3 rounded-lg border border-slate-200 bg-white p-3.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold uppercase tracking-wide text-steel">
+                        Send directly from app
+                      </span>
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                        USPS via Lob
+                      </span>
+                    </div>
+
+                    <label className="block">
+                      <span className="mb-1 block text-xs font-medium text-slate-600">
+                        Mail service
+                      </span>
+                      <select
+                        value={mailClass}
+                        onChange={(e) => setMailClass(e.target.value as MailClass)}
+                        className="w-full rounded-md border border-slate-300 bg-white px-2.5 py-2 text-xs text-navy focus:border-steel focus:outline-none focus:ring-2 focus:ring-steel/30"
+                      >
+                        <option value="certified_return_receipt">
+                          USPS Certified Mail + Return Receipt (Recommended)
+                        </option>
+                        <option value="certified">USPS Certified Mail</option>
+                        <option value="first_class">USPS First Class Mail</option>
+                      </select>
+                    </label>
+
+                    {(!fullName.trim() || !mailingAddress.trim()) && (
+                      <p className="text-xs text-amber-800">
+                        Add your full name and return mailing address in{" "}
+                        <button
+                          type="button"
+                          onClick={() => setStep(2)}
+                          className="font-semibold underline hover:text-navy"
+                        >
+                          Step 2
+                        </button>{" "}
+                        before mailing.
+                      </p>
+                    )}
+
+                    <label className="flex items-start gap-2 text-xs text-slate-700">
+                      <input
+                        type="checkbox"
+                        checked={mailConfirmed}
+                        onChange={(e) => setMailConfirmed(e.target.checked)}
+                        className="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-steel focus:ring-steel"
+                      />
+                      <span>
+                        I confirm my owner details and return address are accurate and authorize mailing this packet to TCAD.
+                      </span>
+                    </label>
+
+                    <button
+                      type="button"
+                      onClick={handleSendMailDirect}
+                      disabled={
+                        mailLoading ||
+                        !mailConfirmed ||
+                        !fullName.trim() ||
+                        !mailingAddress.trim()
+                      }
+                      className="w-full rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white transition hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {mailLoading ? "Sending via USPS..." : "Send mail directly from app"}
+                    </button>
+
+                    {mailError && (
+                      <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+                        {mailError}
+                      </div>
+                    )}
+
+                    {mailReceipt && (
+                      <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-950">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold uppercase tracking-wide text-emerald-800">
+                            {mailReceipt.status === "queued" ? "USPS Mail Queued" : "Mail Preview Ready"}
+                          </span>
+                          <span className="font-mono text-[11px] text-emerald-900">
+                            {mailReceipt.tracking_number}
+                          </span>
+                        </div>
+                        <div className="mt-1.5 space-y-0.5 text-emerald-900">
+                          <div>Pages: {mailReceipt.total_pages} · Est. delivery: {mailReceipt.expected_delivery_date}</div>
+                          <div>{mailReceipt.note}</div>
+                          {mailReceipt.preview_url && (
+                            <a
+                              href={mailReceipt.preview_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-block font-semibold underline"
+                            >
+                              View USPS mail proof ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

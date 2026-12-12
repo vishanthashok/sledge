@@ -1,7 +1,15 @@
 import second from "@/mocks/second-case.json";
 import secondEvents from "@/mocks/second-events.json";
 import sequence from "@/mocks/agent-events.json";
-import type { PacketRequest, PacketResponse, SledgeRequest, StreamEvent, Step } from "./types";
+import type {
+  MailSendRequest,
+  MailSendResponse,
+  PacketRequest,
+  PacketResponse,
+  SledgeRequest,
+  StreamEvent,
+  Step,
+} from "./types";
 import sample from "@/mocks/sample-result.json";
 import type { SledgeResult } from "./types";
 
@@ -261,5 +269,50 @@ export async function downloadDeadlineIcs(params: {
   a.download = "tcad-protest-deadline.ics";
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export async function sendPacketByMail(req: MailSendRequest): Promise<MailSendResponse> {
+  if (USE_MOCK) {
+    await sleep(650);
+    if (!req.signature_confirmed) {
+      throw new Error("Please confirm authorization before mailing your protest packet.");
+    }
+    const id = Math.random().toString(16).slice(2, 12).toUpperCase();
+    const delivery = new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10);
+    return {
+      status: "dry_run",
+      provider: "dry_run",
+      letter_id: `ltr_mock_${id.toLowerCase()}`,
+      tracking_number: `MOCK-USPS-${id}`,
+      mail_class: req.mail_class,
+      recipient_address:
+        req.recipient_address ||
+        "Travis Central Appraisal District, P.O. Box 149012, Austin, TX 78714-9012",
+      return_address: req.owner.mailing_address || req.result.subject?.address || "",
+      total_pages: req.owner.hearing_preference === "affidavit" ? 13 : 10,
+      expected_delivery_date: delivery,
+      preview_url: null,
+      note: "Mock mode preview. Disable mock mode and set LOB_API_KEY on the backend to dispatch physical USPS Certified Mail.",
+    };
+  }
+
+  const res = await fetch(`${API_URL}/api/packet/mail`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(req),
+  });
+  if (!res.ok) {
+    let detail = "";
+    try {
+      const errJson = await res.json();
+      detail = errJson?.detail || JSON.stringify(errJson);
+    } catch {
+      try {
+        detail = (await res.text()).slice(0, 200);
+      } catch {}
+    }
+    throw new Error(detail || `Mail dispatch failed (${res.status})`);
+  }
+  return (await res.json()) as MailSendResponse;
 }
 
