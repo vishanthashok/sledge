@@ -59,7 +59,7 @@ async def _stream_demo(slot: str) -> AsyncIterator[str]:
         ("draft", "Prepared Travis County protest letter and hearing talking points."),
     ]
     for step, detail in steps:
-        yield _ndjson(ProgressEvent(step=step, detail=detail).model_dump())
+        yield _ndjson(ProgressEvent(step=step, message=detail).model_dump())
         await asyncio.sleep(0.15)
 
     yield _ndjson(ResultEvent(data=result).model_dump())
