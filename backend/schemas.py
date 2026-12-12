@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Literal, Optional, Union
 
 from pydantic import BaseModel, Field, field_validator
@@ -239,6 +240,33 @@ class PacketOwnerInfo(BaseModel):
     hearing_preference: HearingPreference = "in_person"
 
 
+def default_travis_filing_desk() -> FilingDesk:
+    now = datetime.now(timezone.utc)
+    year = now.year + 1 if (now.month, now.day) > (5, 15) else now.year
+    return FilingDesk(
+        online_protest_url=FilingDeskItem(
+            value="https://www.traviscad.org/e-file/",
+            source_url="https://www.traviscad.org/protests/",
+            note="Travis Central Appraisal District official online e-file portal.",
+        ),
+        online_protest_source_url="https://www.traviscad.org/protests/",
+        mailing_address=FilingDeskItem(
+            value="Travis Central Appraisal District, P.O. Box 149012, Austin, TX 78714-9012",
+            source_url="https://www.traviscad.org/contact/",
+            note="Official TCAD mailing address for Form 50-132 protests.",
+        ),
+        mailing_address_source_url="https://www.traviscad.org/contact/",
+        deadline=FilingDeskItem(
+            value=f"May 15, {year}",
+            source_url="https://comptroller.texas.gov/taxes/property-tax/protests/",
+            note="Texas Tax Code Sec. 41.44: May 15 or 30 days after the Notice of Appraised Value is delivered, whichever is later.",
+        ),
+        deadline_date=f"{year}-05-15",
+        deadline_source_url="https://comptroller.texas.gov/taxes/property-tax/protests/",
+        source_url="https://www.traviscad.org/protests/",
+    )
+
+
 class SledgeResult(BaseModel):
     subject: SubjectProperty
     comps: list[Comp]
@@ -247,8 +275,15 @@ class SledgeResult(BaseModel):
     verifier_issues: list[str]
     protest: ProtestDraft
     sources: list[SourceItem]
-    filing_desk: Optional[FilingDesk] = None
+    filing_desk: Optional[FilingDesk] = Field(default_factory=default_travis_filing_desk)
     war_room: Optional[WarRoomResult] = None
+
+    @field_validator("filing_desk", mode="before")
+    @classmethod
+    def _ensure_filing_desk(cls, v: object) -> object:
+        if v is None:
+            return default_travis_filing_desk()
+        return v
 
 
 class PacketRequest(BaseModel):
