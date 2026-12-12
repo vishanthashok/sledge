@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #14233f;
+  --color-navy-800: #1c2f52;
+  --color-steel: #4f6d96;
+  --color-steel-100: #e6ecf4;
+  --color-steel-50: #f3f6fa;
+  --color-paper: #fbfaf7;
+  --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #ffffff;
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tooltip used by tag badges and weak chips */
+.tip { position: relative; }
+.tip-body {
+  pointer-events: none;
+  position: absolute;
+  z-index: 40;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 280px;
+  white-space: normal;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+  background: var(--color-navy);
+  padding: 8px 10px;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(20, 35, 63, 0.25);
+  opacity: 0;
+  transition: opacity 120ms, transform 120ms;
+}
+.tip:hover .tip-body,
+.tip:focus-within .tip-body,
+.tip:focus .tip-body { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Protest letter typography */
+.letter { font-family: var(--font-serif-face), Georgia, serif; color: #111827; font-size: 15px; line-height: 1.65; }
+.letter h1 { font-size: 1.6rem; font-weight: 700; margin: 0 0 1rem; color: var(--color-navy); line-height: 1.25; }
+.letter h2 { font-size: 1.15rem; font-weight: 700; margin: 1.6rem 0 0.5rem; color: var(--color-navy); }
+.letter h3 { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; }
+.letter p { margin: 0 0 0.8rem; }
+.letter ul, .letter ol { margin: 0 0 0.9rem 1.4rem; }
+.letter ul { list-style: disc; }
+.letter ol { list-style: decimal; }
+.letter li { margin: 0.2rem 0; }
+.letter a { color: var(--color-steel); text-decoration: underline; }
+.letter hr { border: 0; border-top: 1px solid #d1d5db; margin: 1.5rem 0; }
+.letter table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1rem; font-family: var(--font-sans-face), system-ui, sans-serif; font-size: 13px; }
+.letter th, .letter td { border: 1px solid #d8dee8; padding: 6px 8px; text-align: left; }
+.letter th { background: var(--color-steel-50); font-weight: 600; }
+.letter em { color: #4b5563; }
+
+@media print {
+  @page { margin: 0.75in; }
+  body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  #protest-letter, #protest-letter * { visibility: visible !important; }
+  #protest-letter {
+    position: absolute !important;
+    left: 0; top: 0; width: 100%;
+    max-height: none !important; overflow: visible !important;
+    border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
+    background: #fff !important;
+  }
+  .letter { font-size: 12pt; }
+  .letter table { page-break-inside: avoid; }
+  .letter a { color: #000; }
+}
+
+.tip-down .tip-body { bottom: auto; top: calc(100% + 8px); transform: translateX(-50%) translateY(-4px); }
+.tip-down:hover .tip-body, .tip-down:focus .tip-body, .tip-down:focus-within .tip-body { transform: translateX(-50%) translateY(0); }

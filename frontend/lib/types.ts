@@ -1,0 +1,81 @@
+export type Tag = "SOURCED" | "CALCULATED" | "ASSUMED" | "USER_PROVIDED" | "NOT_FOUND";
+
+export type Value = {
+  value: number | string | null;
+  tag: Tag;
+  source_url: string | null;
+  formula: string | null;
+  note: string | null;
+};
+
+export type Comp = {
+  address: string;
+  price: Value;
+  sold_date: string | null;
+  sqft: number;
+  beds: number | null;
+  baths: number | null;
+  price_per_sqft: number;
+  source_url: string;
+  weak: boolean;
+  weak_reason: string | null;
+};
+
+export type SledgeResult = {
+  subject: {
+    address: string;
+    sqft: Value;
+    year_built: Value;
+    beds: Value;
+    baths: Value;
+    lot_size: Value;
+    tcad_market_value: Value;
+    tcad_appraised_value: Value;
+  };
+  comps: Comp[];
+  analysis: {
+    median_price_per_sqft: Value;
+    indicated_value: Value;
+    proposed_value: Value;
+    requested_value: Value;
+    tax_rate: Value;
+    est_annual_savings: Value;
+    worth_filing: boolean;
+    homestead_cap_flag: boolean;
+    homestead_cap_note: string | null;
+  };
+  verifier_issues: string[];
+  protest: {
+    summary: string;
+    grounds: string;
+    talking_points: string[];
+    how_to_file: string;
+    full_text_markdown: string;
+  };
+  sources: { title: string; url: string }[];
+};
+
+export type Step = "subject" | "comps" | "math" | "verify" | "draft";
+
+export type StreamEvent =
+  | { type: "progress"; step: Step; message: string }
+  | { type: "result"; data: SledgeResult }
+  | { type: "error"; message: string };
+
+export type Notice = {
+  proposed_market_value?: number;
+  proposed_appraised_value?: number;
+  last_year_appraised_value?: number;
+  homestead?: boolean;
+  sqft?: number;
+  year_built?: number;
+  beds?: number;
+  baths?: number;
+};
+
+export type SledgeRequest = {
+  address: string;
+  notice?: Notice;
+  tax_rate?: number;
+  demo?: "1" | "2";
+};
