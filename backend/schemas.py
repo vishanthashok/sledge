@@ -132,6 +132,7 @@ class Comp(BaseModel):
 
 
 class Analysis(BaseModel):
+    gap_percent: Optional[float] = None
     median_price_per_sqft: Value
     indicated_value: Value
     proposed_value: Value
@@ -278,6 +279,7 @@ class ProgressEvent(BaseModel):
 
 
 class AgentEvent(BaseModel):
+    stats: Optional[dict[str, int]] = None
     type: Literal["agent"] = "agent"
     agent: AgentName
     action: AgentAction

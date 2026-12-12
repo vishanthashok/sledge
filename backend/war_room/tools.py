@@ -138,7 +138,16 @@ class WarRoomContext:
     pages_read_urls: set[str] = field(default_factory=set)
     agents_run: set[str] = field(default_factory=set)
 
+    # Both maps belong to this investigation. Nothing is shared across properties.
+    tool_cache: dict[str, str] = field(default_factory=dict)
+    pending: dict[str, asyncio.Event] = field(default_factory=dict)
+
     def emit(self, event: Any) -> None:
+        if isinstance(event, AgentEvent):
+            event = event.model_copy(update={"stats": {
+                "tool_calls": self.total_tool_calls,
+                "pages_read": len(self.pages_read_urls),
+            }})
         self.event_queue.put_nowait(event)
 
     def record_source(self, url: str, text: str, title: Optional[str] = None, counted_page: bool = False) -> None:
@@ -149,11 +158,11 @@ class WarRoomContext:
             self.titles[u] = title.strip()
         elif u not in self.titles:
             self.titles[u] = u
-        if counted_page:
-            self.pages_read_urls.add(u)
         cleaned = (text or "").strip()
         if not cleaned:
             return
+        if counted_page:
+            self.pages_read_urls.add(u)
         if u not in self.corpus:
             self.corpus[u] = cleaned
         elif cleaned not in self.corpus[u]:
@@ -269,7 +278,28 @@ async def execute_tavily_tool(
     tool_name: str,
     args: dict[str, Any],
 ) -> str:
-    """Execute a Tavily tool with 25s timeout, log it, store extracts in corpus, emit AgentEvent."""
+    """Coalesce identical parallel calls. Failed or empty responses can be retried."""
+    key = json.dumps([tool_name, args], sort_keys=True)
+    while key in ctx.pending:
+        await ctx.pending[key].wait()
+    if key in ctx.tool_cache:
+        detail, url = _format_tool_detail(tool_name, args)
+        ctx.emit(AgentEvent(agent=agent, action="thinking", detail=f"Reusing source: {detail}", url=url))
+        return ctx.tool_cache[key]
+
+    ctx.pending[key] = asyncio.Event()
+    try:
+        response = await _fetch_tool(ctx, agent, tool_name, args)
+        if json.loads(response).get("results"):
+            ctx.tool_cache[key] = response
+        return response
+    finally:
+        ctx.pending.pop(key).set()
+
+
+async def _fetch_tool(
+    ctx: WarRoomContext, agent: AgentName, tool_name: str, args: dict[str, Any]
+) -> str:
     detail, primary_url = _format_tool_detail(tool_name, args)
     ctx.total_tool_calls += 1
     ctx.emit(AgentEvent(agent=agent, action="tool_call", detail=detail, url=primary_url))
@@ -292,8 +322,8 @@ async def execute_tavily_tool(
         err = f"{tool_name} timed out after {TOOL_TIMEOUT_SECONDS:.0f}s"
         ctx.tool_logs.append(ToolLogEntry(agent=agent, tool=tool_name, args=args, summary=err, url=primary_url))
         return json.dumps({"error": err})
-    except Exception as exc:
-        err = f"{tool_name} failed: {exc}"
+    except Exception:
+        err = f"{tool_name} unavailable. Try another source."
         ctx.tool_logs.append(ToolLogEntry(agent=agent, tool=tool_name, args=args, summary=err, url=primary_url))
         return json.dumps({"error": err})
 

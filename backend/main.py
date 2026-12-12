@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 from typing import AsyncIterator, Optional
 
@@ -14,6 +15,7 @@ from mail_sender import send_protest_mail
 from packet import build_deadline_ics, build_filing_packet
 from pipeline.runner import run_live_pipeline
 from schemas import (
+    AgentEvent,
     ErrorEvent,
     MailSendRequest,
     MailSendResponse,
@@ -46,7 +48,7 @@ def _ndjson(payload: dict) -> str:
     return json.dumps(payload, separators=(",", ":")) + "\n"
 
 
-async def _stream_demo(slot: str) -> AsyncIterator[str]:
+async def _stream_demo(slot: str, agent: bool = False) -> AsyncIterator[str]:
     demo_path = DATA_DIR / f"demo-{slot}.json"
     if not demo_path.exists():
         yield _ndjson(
@@ -58,6 +60,32 @@ async def _stream_demo(slot: str) -> AsyncIterator[str]:
 
     raw = json.loads(demo_path.read_text(encoding="utf-8"))
     result = SledgeResult.model_validate(raw)
+
+    room = result.war_room
+    if agent and room:
+        # Replay only facts in the saved case. No synthetic searches or challenges.
+        events = [AgentEvent(agent="planner", action="thinking",
+                             detail="Cached case: " + room.plan)]
+        for comp in result.comps:
+            events.append(AgentEvent(agent="comps_hunter", action="found",
+                                      detail=comp.address, url=comp.source_url))
+        for item in room.evidence:
+            if item.agent in {"comps_hunter", "defects_hunter", "market_hunter", "redteam"}:
+                events.append(AgentEvent(agent=item.agent, action="found",
+                                          detail=item.claim, url=item.source_url))
+        for attack in room.attacks:
+            events.append(AgentEvent(agent="redteam", action="attack",
+                                      detail=attack.attack, url=attack.source_url))
+            if attack.rebuttal and not attack.conceded:
+                events.append(AgentEvent(agent="comps_hunter", action="rebut",
+                                          detail=attack.rebuttal, url=attack.source_url))
+        events.append(AgentEvent(agent="judge", action="verdict", detail=room.verdict.reasoning,
+                                 stats={"tool_calls": room.stats.tool_calls, "pages_read": room.stats.pages_read}))
+        for event in events:
+            yield _ndjson(event.model_dump(exclude_none=False))
+            await asyncio.sleep(0.18)
+        yield _ndjson(ResultEvent(data=result).model_dump())
+        return
 
     steps = [
         ("subject", f"Loaded cached property record for {result.subject.address}."),
@@ -79,7 +107,7 @@ KEEPALIVE_INTERVAL_SECONDS = 10.0
 async def _produce_sledge_events(req: SledgeRequest, queue: asyncio.Queue[Optional[str]]) -> None:
     try:
         if req.demo in ("1", "2"):
-            async for line in _stream_demo(req.demo):
+            async for line in _stream_demo(req.demo, req.mode == "agent"):
                 await queue.put(line)
             return
 
@@ -95,7 +123,8 @@ async def _produce_sledge_events(req: SledgeRequest, queue: asyncio.Queue[Option
         async for event in run_live_pipeline(req):
             await queue.put(_ndjson(event.model_dump()))
     except Exception as exc:
-        await queue.put(_ndjson(ErrorEvent(message=f"Unexpected pipeline error: {exc}").model_dump()))
+        logging.getLogger(__name__).warning("Case producer failed: %s", type(exc).__name__)
+        await queue.put(_ndjson(ErrorEvent(message="Could not complete this case. Please retry.").model_dump()))
     finally:
         await queue.put(None)
 
@@ -105,8 +134,8 @@ async def _stream_sledge(req: SledgeRequest) -> AsyncIterator[str]:
     producer = asyncio.create_task(_produce_sledge_events(req, queue))
     # Emit an immediate newline so proxies like Heroku see the first byte immediately,
     # and send periodic blank-line heartbeats to prevent 55s idle-stream disconnects.
-    yield "\n"
     try:
+        yield "\n"
         while True:
             try:
                 item = await asyncio.wait_for(queue.get(), timeout=KEEPALIVE_INTERVAL_SECONDS)
@@ -142,14 +171,22 @@ async def run_sledge(req: SledgeRequest) -> StreamingResponse:
     )
 
 
+def _require_letter(req: PacketRequest | MailSendRequest) -> None:
+    text = req.result.protest.full_text_markdown.strip()
+    if not text or text.startswith("# Incomplete case — do not file"):
+        raise HTTPException(status_code=422, detail="Generate a complete protest letter before filing.")
+
+
 @app.post("/api/packet", response_model=PacketResponse)
 async def create_packet(req: PacketRequest) -> PacketResponse:
+    _require_letter(req)
     _, response = await asyncio.to_thread(build_filing_packet, req)
     return response
 
 
 @app.post("/api/packet/mail", response_model=MailSendResponse)
 async def mail_packet(req: MailSendRequest) -> MailSendResponse:
+    _require_letter(req)
     try:
         return await asyncio.to_thread(send_protest_mail, req)
     except ValueError as exc:

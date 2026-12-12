@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import json
-import re
 from typing import Optional
 
 from pydantic import BaseModel, Field
 
 from config import JUDGE, PARSER
+from pipeline.comps import _normalize_address
+from pipeline.sales import sale_claim
 from schemas import (
     AgentEvent,
     Comp,
@@ -28,8 +29,8 @@ class EvidenceScore(BaseModel):
 class JudgeOutput(BaseModel):
     evidence_scores: list[EvidenceScore] = Field(default_factory=list)
     kept_comp_addresses: list[str] = Field(default_factory=list)
-    win_probability_low: int = Field(default=30, ge=0, le=100)
-    win_probability_high: int = Field(default=60, ge=0, le=100)
+    win_probability_low: int = Field(ge=0, le=100)
+    win_probability_high: int = Field(ge=0, le=100)
     reasoning: str = ""
     verifier_issues: list[str] = Field(default_factory=list)
 
@@ -56,7 +57,7 @@ Return ONLY valid JSON matching:
 
 
 def _norm_addr(addr: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", addr.lower())
+    return _normalize_address(addr)
 
 
 async def run_judge(
@@ -117,18 +118,23 @@ async def run_judge(
         if not ctx.verify_quote(ev.source_url, ev.quote):
             continue
         sc = score_by_idx.get(i)
-        if sc and sc.drop:
+        if sc is None or sc.drop or sc.score == 0:
             continue
-        scored = ev.model_copy(update={"judge_score": sc.score if sc else 1})
+        scored = ev.model_copy(update={"judge_score": sc.score})
         surviving_evidence.append(scored)
 
     kept_norms = {_norm_addr(a) for a in judged.kept_comp_addresses if a}
-    kept_comps = [c for c in comps if _norm_addr(c.address) in kept_norms]
-    # If judge returned empty list despite valid comps, preserve valid comps and note it
+    # A kept address alone cannot override a dropped citation.
+    supported = {(e.source_url, e.number, e.claim) for e in surviving_evidence if e.agent == "comps_hunter"}
+    kept_comps = [
+        c for c in comps if _norm_addr(c.address) in kept_norms
+        and (c.source_url, c.price.value, sale_claim(c)) in supported
+    ]
     issues = [i.strip() for i in judged.verifier_issues if i and i.strip()]
-    if not kept_comps and comps:
-        kept_comps = list(comps)
-        issues.append("Judge did not match candidate comp addresses; retained all verified comps.")
+    rejected_claims = {sale_claim(c) for c in comps if c not in kept_comps}
+    surviving_evidence = [e for e in surviving_evidence if e.claim not in rejected_claims]
+    if not kept_comps:
+        issues.append("No sales passed both address selection and citation review. No valuation was inferred.")
 
     low = min(judged.win_probability_low, judged.win_probability_high)
     high = max(judged.win_probability_low, judged.win_probability_high)

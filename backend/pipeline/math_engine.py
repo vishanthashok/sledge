@@ -168,6 +168,8 @@ def compute_math(
         )
 
     analysis = Analysis(
+        gap_percent=round(100 * (proposed - requested) / proposed, 2)
+        if proposed and requested is not None else None,
         median_price_per_sqft=median_value,
         indicated_value=indicated_value,
         proposed_value=proposed_value,

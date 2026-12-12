@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import math
 from datetime import datetime
 import re
 from typing import Optional
@@ -55,7 +56,12 @@ def _extract_street(address: str) -> str:
 
 
 def _normalize_address(addr: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", addr.lower())
+    # Ignore city/ZIP variations, but keep unit identifiers distinct.
+    line = re.split(r",(?!\s*(?:apartment\b|apt\b|unit\b|suite\b|#))|\s+austin\s+tx\b", addr.lower(), maxsplit=1)[0]
+    line = re.sub(r"\b(?:apartment|apt|unit)\b\.?\s*|#", " unit ", line)
+    aliases = {"street": "st", "avenue": "ave", "drive": "dr", "road": "rd",
+               "lane": "ln", "boulevard": "blvd", "court": "ct", "place": "pl"}
+    return " ".join(aliases.get(w,w) for w in re.findall(r"[a-z0-9]+", line))
 
 
 def _parse_date_score(sold_date: Optional[str]) -> float:
@@ -63,12 +69,9 @@ def _parse_date_score(sold_date: Optional[str]) -> float:
         return 0.0
     for fmt in ("%Y-%m-%d", "%Y-%m", "%Y"):
         try:
-            return datetime.strptime(sold_date.strip()[: len(fmt) + 2], fmt).timestamp()
+            return datetime.strptime(sold_date.strip(), fmt).toordinal()
         except ValueError:
             continue
-    match = re.search(r"(20\d{2})", sold_date)
-    if match:
-        return float(int(match.group(1)) * 10000)
     return 0.0
 
 
@@ -95,26 +98,29 @@ def filter_and_rank_comps(
     seen_addresses: set[str] = set()
     cleaned: list[Comp] = []
 
-    for rc in raw_comps:
+    for rc in sorted(raw_comps, key=lambda row: _parse_date_score(row.sold_date), reverse=True):
         if not rc.address or not rc.source_url:
             continue
         url = rc.source_url.strip()
-        if valid_urls and url not in valid_urls:
+        if url not in valid_urls or not url.startswith(("https://", "http://")):
             continue
-        if rc.sqft is None or rc.sqft <= 0:
+        if rc.sqft is None or not math.isfinite(rc.sqft) or rc.sqft <= 0:
             continue
-        if rc.price is None or rc.price <= 0:
+        if rc.price is None or not math.isfinite(rc.price) or rc.price <= 0:
             continue
 
         norm = _normalize_address(rc.address)
         if not norm or norm == subject_norm or norm in seen_addresses:
             continue
-        seen_addresses.add(norm)
 
         price_val = round(float(rc.price), 2)
         sqft_val = float(rc.sqft)
         ppsf = round(price_val / sqft_val, 2)
 
+        if price_val <= 0 or not math.isfinite(ppsf) or ppsf <= 0:
+            continue
+        seen_addresses.add(norm)
+        outside = bool(subject_sqft and abs(sqft_val - subject_sqft) / subject_sqft > 0.20)
         cleaned.append(
             Comp(
                 address=rc.address.strip(),
@@ -125,8 +131,8 @@ def filter_and_rank_comps(
                 baths=rc.baths,
                 price_per_sqft=ppsf,
                 source_url=url,
-                weak=False,
-                weak_reason=None,
+                weak=outside,
+                weak_reason="Living area differs by more than 20% from the subject." if outside else None,
             )
         )
 

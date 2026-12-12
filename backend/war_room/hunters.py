@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from typing import Optional, Union
 
 from pydantic import BaseModel, Field
 
 from config import HUNTER, PARSER
-from pipeline.comps import RawComp, filter_and_rank_comps, run_comps_step
+from pipeline.sales import sale_claim, sale_excerpt
+from pipeline.comps import _normalize_address, RawComp, filter_and_rank_comps, run_comps_step
 from schemas import AgentEvent, AgentName, Comp, SubjectProperty, ValueImpact, WarRoomEvidence
 from war_room.agent_loop import parse_agent_json, run_agent
 from war_room.tools import TAVILY_TOOL_SCHEMAS, WarRoomContext
@@ -41,12 +43,12 @@ class GenericHunterOutput(BaseModel):
 
 
 COMPS_HUNTER_SYSTEM = """You are comps_hunter in the SLEDGE Travis County property tax protest War Room.
-Use web_search and extract_page to find 5-8 comparable sales (or recent listings if sales are scarce) within the last 12 months in the same ZIP or neighborhood and within ~20% sqft of the subject property.
+Use web_search and extract_page to find 5-8 comparable sales (closed transactions only, never asking prices) within the last 12 months in the same ZIP or neighborhood and within ~20% sqft of the subject property.
 
 STRICT GROUNDING RULES:
 - NEVER invent a URL, number, address, or quote.
 - Every item MUST include `source_url` (exact URL returned by your tool calls) and `quote` (<=25 words copied VERBATIM from the tool result text for that URL).
-- Exclude the subject property itself from `comps`.
+- Exclude the subject property itself from `comps`. Quote the street address, sold price and sale context together.
 - When done researching, output ONLY valid JSON matching:
 {
   "comps": [
@@ -174,27 +176,23 @@ async def _run_comps_hunter(
     valid_urls = set(ctx.corpus.keys())
     ranked_comps = filter_and_rank_comps(raw_comps, subject, valid_urls, max_comps=8)
 
-    # Also ensure every ranked comp is represented in evidence if not already
-    existing_claims = {e.claim.lower() for e in verified_evidence}
-    quote_by_addr = {rc.address.strip().lower(): rc.quote.strip() for rc in parsed.comps}
-    for c in ranked_comps:
-        claim = f"Comp {c.address} sold for ${float(c.price.value):,.0f} ({c.sqft:g} sqft, ${c.price_per_sqft:.2f}/sqft)"
-        if claim.lower() not in existing_claims:
-            q = quote_by_addr.get(c.address.lower(), "")
-            if q and ctx.verify_quote(c.source_url, q):
-                ev = WarRoomEvidence(
-                    agent="comps_hunter",
-                    claim=claim,
-                    value_impact="lower",
-                    number=c.price.value,
-                    source_url=c.source_url,
-                    quote=q,
-                    judge_score=None,
-                )
-                verified_evidence.append(ev)
-                ctx.emit(AgentEvent(agent="comps_hunter", action="found", detail=claim, url=c.source_url))
-
     return ranked_comps, verified_evidence
+
+
+def _sale_evidence(comp: Comp, subject: SubjectProperty, ctx: WarRoomContext) -> WarRoomEvidence | None:
+    quote = sale_excerpt(comp, ctx.corpus.get(comp.source_url, ""))
+    if not quote:
+        return None
+    market, area = subject.tcad_market_value.value, subject.sqft.value
+    impact: ValueImpact = "neutral"
+    if isinstance(market, (float, int)) and isinstance(area, (float, int)) and market > 0 and area > 0:
+        benchmark = round(market / area, 2)
+        if comp.price_per_sqft != benchmark:
+            impact = "lower" if comp.price_per_sqft < benchmark else "higher"
+    return WarRoomEvidence(
+        agent="comps_hunter", claim=sale_claim(comp),
+        value_impact=impact, number=comp.price.value, source_url=comp.source_url, quote=quote,
+    )
 
 
 async def _run_generic_hunter(
@@ -235,66 +233,66 @@ async def run_parallel_hunters(
     market_brief: str,
     ctx: WarRoomContext,
 ) -> tuple[list[Comp], list[WarRoomEvidence]]:
+    # Supplement thin sales results while the other two hunters are still working.
     results = await asyncio.gather(
-        _run_comps_hunter(subject, comps_brief, ctx),
+        _collect_sales(subject, comps_brief, ctx),
         _run_generic_hunter("defects_hunter", DEFECTS_HUNTER_SYSTEM, subject, defects_brief, ctx),
         _run_generic_hunter("market_hunter", MARKET_HUNTER_SYSTEM, subject, market_brief, ctx),
         return_exceptions=True,
     )
-
-    comps: list[Comp] = []
-    evidence: list[WarRoomEvidence] = []
-
-    if not isinstance(results[0], Exception):
-        comps, comp_ev = results[0]
-        evidence.extend(comp_ev)
-    if not comps:
-        try:
-            from pipeline.comps import run_comps_step
-
-            fallback_comps, _ = await run_comps_step(subject)
-            comps = fallback_comps
-            for c in comps:
-                ctx.emit(
-                    AgentEvent(
-                        agent="comps_hunter",
-                        action="found",
-                        detail=f"Comp {c.address} sold for ${c.price.value:,.0f} ({c.sqft:.0f} sqft, ${c.price_per_sqft:.2f}/sqft)",
-                        url=c.source_url,
-                    )
-                )
-        except Exception:
-            pass
-    if not isinstance(results[1], Exception):
-        evidence.extend(results[1])
-    if not isinstance(results[2], Exception):
-        evidence.extend(results[2])
-
-    # Fallback/supplement: if comps_hunter hit a cap or returned <3 comps, use deterministic Tavily comps step
-    if len(comps) < 3:
-        try:
-            fallback_comps, fallback_docs = await run_comps_step(subject, [])
-            for doc in fallback_docs:
-                ctx.record_source(doc.url, doc.content, title=doc.title, counted_page=True)
-            seen_addrs = {c.address.strip().lower() for c in comps}
-            for c in fallback_comps:
-                if c.address.strip().lower() not in seen_addrs:
-                    comps.append(c)
-                    seen_addrs.add(c.address.strip().lower())
-                    claim = f"Comp {c.address} sold for ${float(c.price.value):,.0f} ({c.sqft:g} sqft, ${c.price_per_sqft:.2f}/sqft)"
-                    evidence.append(
-                        WarRoomEvidence(
-                            agent="comps_hunter",
-                            claim=claim,
-                            value_impact="lower",
-                            number=c.price.value,
-                            source_url=c.source_url,
-                            quote=f"{c.address} ${float(c.price.value):,.0f}",
-                            judge_score=None,
-                        )
-                    )
-                    ctx.emit(AgentEvent(agent="comps_hunter", action="found", detail=claim, url=c.source_url))
-        except Exception:
-            pass
-
+    for result in results:
+        if isinstance(result, asyncio.CancelledError):
+            raise result
+    if isinstance(results[0], BaseException):
+        raise results[0]
+    comps, evidence = results[0]
+    for agent, result in zip(("defects_hunter", "market_hunter"), results[1:]):
+        if isinstance(result, Exception):
+            ctx.emit(AgentEvent(agent=agent, action="thinking", detail="Search unavailable. No findings added."))
+        else:
+            evidence.extend(result)
     return comps, evidence
+
+
+async def _collect_sales(
+    subject: SubjectProperty, brief: str, ctx: WarRoomContext,
+) -> tuple[list[Comp], list[WarRoomEvidence]]:
+    try:
+        comps, evidence = await _run_comps_hunter(subject, brief, ctx)
+    except Exception as exc:
+        logging.getLogger(__name__).warning("Sales hunter failed: %s", type(exc).__name__)
+        comps, evidence = [], []
+
+    seen: set[str] = set()
+    supported: list[Comp] = []
+
+    def include(candidates: list[Comp]) -> None:
+        for comp in candidates:
+            key = _normalize_address(comp.address)
+            if key in seen or len(supported) >= 8:
+                continue
+            item = _sale_evidence(comp, subject, ctx)
+            if item is None:
+                continue
+            seen.add(key)
+            supported.append(comp)
+            evidence.append(item)
+            ctx.emit(AgentEvent(agent="comps_hunter", action="found",
+                                detail=item.claim, url=item.source_url))
+
+    include(comps)
+    if sum(not c.weak for c in supported) < 3:
+        ctx.emit(AgentEvent(agent="comps_hunter", action="thinking",
+                            detail="Checking additional sold listings for matching price excerpts."))
+        try:
+            extra, docs = await run_comps_step(subject)
+        except Exception as exc:
+            logging.getLogger(__name__).warning("Supplemental comps unavailable: %s", type(exc).__name__)
+            ctx.emit(AgentEvent(agent="comps_hunter", action="thinking",
+                                detail="Supplemental search unavailable. Keeping supported sales only."))
+        else:
+            for doc in docs:
+                ctx.record_source(doc.url, doc.content, title=doc.title, counted_page=True)
+            include(extra)
+
+    return supported, evidence

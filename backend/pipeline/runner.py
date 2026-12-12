@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import AsyncIterator
 
 from pipeline.comps import run_comps_step
@@ -143,7 +144,8 @@ async def run_live_pipeline(
         )
         yield ResultEvent(data=result)
     except Exception as exc:
-        yield ErrorEvent(message=str(exc))
+        logging.getLogger(__name__).warning("Case review failed: %s", type(exc).__name__)
+        yield ErrorEvent(message="Case review failed. Check the address and retry.")
 
 
 async def run_pipeline_full(req: SledgeRequest) -> SledgeResult:

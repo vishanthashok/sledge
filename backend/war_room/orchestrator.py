@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import logging
+from contextlib import suppress
 import json
 import time
 from typing import AsyncIterator
@@ -8,7 +10,7 @@ from typing import AsyncIterator
 import anthropic
 
 from config import API_TIMEOUT_SECONDS, MODEL, PARSER, get_anthropic_api_key
-from pipeline.draft import DRAFT_SYSTEM_PROMPT
+from pipeline.draft import DRAFT_SYSTEM_PROMPT, run_draft_step
 from pipeline.laws import LawCitation, fetch_texas_protest_laws
 from pipeline.math_engine import compute_math
 from pipeline.runner import run_live_pipeline
@@ -33,7 +35,7 @@ from schemas import (
 from war_room.agent_loop import build_cached_system, extract_json_text, parse_agent_json
 from war_room.hunters import run_parallel_hunters
 from war_room.judge import run_judge
-from war_room.planner import run_planner
+from war_room.planner import CasePlan, run_planner
 from war_room.redteam import run_rebuttal, run_redteam
 from war_room.tools import WarRoomContext
 
@@ -128,7 +130,7 @@ async def _run_war_room_draft(
     )
 
 
-async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeResult:
+async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeResult | None:
     started = time.monotonic()
     address = req.address.strip()
     if not address:
@@ -146,7 +148,19 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
         ctx.record_source(doc.url, doc.content, title=doc.title, counted_page=True)
 
     # Step 1: Plan (Opus + extended thinking)
-    plan = await run_planner(subject, req.notice, ctx)
+    review_notes: list[str] = []
+    try:
+        plan = await run_planner(subject, req.notice, ctx)
+    except Exception as exc:
+        logging.getLogger(__name__).warning("Planner unavailable: %s", type(exc).__name__)
+        review_notes.append("Planner unavailable. Used the standard property research plan.")
+        plan = CasePlan(
+            plan_summary=review_notes[-1],
+            comps_brief="Check nearby closed sales of similarly sized homes. Exclude asking prices.",
+            defects_brief="Check documented property condition and location constraints.",
+            market_brief="Look for cited neighborhood price trends around the appraisal date.",
+        )
+        ctx.emit(AgentEvent(agent="planner", action="thinking", detail=plan.plan_summary))
 
     # Step 2: Parallel Hunt (3 Sonnet hunters)
     ctx.emit(
@@ -163,16 +177,31 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
         ctx,
     )
 
+    if not comps:
+        ctx.emit(ErrorEvent(message="No closed sales with supporting price excerpts were found. Try Quick review for a separate source check."))
+        return None
+
     # Shared cached evidence bundle for redteam, rebuttal, judge, draft
     shared_bundle = build_shared_evidence_bundle(subject, comps, evidence, ctx)
 
     # Step 3: Red Team (TCAD Appraiser)
-    redteam_evidence, attacks = await run_redteam(subject, shared_bundle, ctx)
-    evidence.extend(redteam_evidence)
-
-    # Step 4: Rebuttal (comps_hunter, 1 round, max 4 tool calls)
-    attacks, rebuttal_evidence = await run_rebuttal(subject, attacks, shared_bundle, ctx)
-    evidence.extend(rebuttal_evidence)
+    try:
+        redteam_evidence, attacks = await run_redteam(subject, shared_bundle, ctx)
+    except Exception as exc:
+        logging.getLogger(__name__).warning("Red team unavailable: %s", type(exc).__name__)
+        attacks = []
+        review_notes.append("Red team unavailable. The judge reviewed the hunter evidence directly.")
+        ctx.emit(AgentEvent(agent="redteam", action="thinking", detail=review_notes[-1]))
+    else:
+        evidence.extend(redteam_evidence)
+        if attacks:
+            try:
+                attacks, rebuttal_evidence = await run_rebuttal(subject, attacks, shared_bundle, ctx)
+                evidence.extend(rebuttal_evidence)
+            except Exception as exc:
+                logging.getLogger(__name__).warning("Rebuttal unavailable: %s", type(exc).__name__)
+                review_notes.append("Rebuttal unavailable. Unanswered challenges were not defended.")
+                attacks = [a.model_copy(update={"conceded": True}) for a in attacks]
 
     # Refresh cached bundle with redteam + rebuttal findings for judge & draft
     full_bundle = build_shared_evidence_bundle(subject, comps, evidence, ctx)
@@ -193,6 +222,10 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
         ctx,
     )
 
+    verifier_issues.extend(review_notes)
+    if not kept_comps:
+        ctx.emit(ErrorEvent(message="No comparable sales passed citation review. Try another address or review the notice details."))
+        return None
     # Step 6: Pure-Python Math using ONLY judge-kept comps
     ctx.emit(
         ProgressEvent(
@@ -219,17 +252,34 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
     )
     for doc in law_docs:
         ctx.record_source(doc.url, doc.content, title=doc.title, counted_page=True)
-    protest = await _run_war_room_draft(
-        subject,
-        final_comps,
-        analysis,
-        verifier_issues,
-        scored_evidence,
-        attacks,
-        verdict,
-        full_bundle,
-        legal_authorities=law_citations,
-    )
+    analysis.win_probability_band = f"{verdict.win_probability_low}–{verdict.win_probability_high}%"
+    # The pre-judge bundle can contain rejected sales and claims. Never send it to the writer.
+    reviewed = json.dumps({
+        "accepted_sales": [c.model_dump() for c in final_comps],
+        "accepted_evidence": [item.model_dump() for item in scored_evidence],
+    })
+    try:
+        protest = await _run_war_room_draft(
+            subject, final_comps, analysis, verifier_issues, scored_evidence, attacks,
+            verdict, reviewed, legal_authorities=law_citations,
+        )
+    except Exception as exc:
+        logging.getLogger(__name__).warning("War Room draft unavailable: %s", type(exc).__name__)
+        note = "Retrying the letter with the reviewed sales and valuation."
+        ctx.emit(ProgressEvent(step="draft", message=note))
+        verifier_issues.append(note)
+        try:
+            protest = await run_draft_step(
+                subject, final_comps, analysis, verifier_issues, legal_authorities=law_citations,
+            )
+        except Exception as retry_error:
+            logging.getLogger(__name__).warning("Draft retry failed: %s", type(retry_error).__name__)
+            note = "Letter generation failed. Review the evidence and retry before filing."
+            verifier_issues.append(note)
+            protest = ProtestDraft(
+                summary=note, grounds="", talking_points=[], how_to_file=note,
+                full_text_markdown="# Incomplete case — do not file\n\n" + note,
+            )
 
     cited_urls: list[str] = []
     for field_name in (
@@ -283,7 +333,7 @@ async def _execute_war_room(req: SledgeRequest, ctx: WarRoomContext) -> SledgeRe
 async def run_war_room_pipeline(
     req: SledgeRequest,
 ) -> AsyncIterator[ProgressEvent | AgentEvent | ResultEvent | ErrorEvent]:
-    """Stream War Room events live; automatically fall back to linear pipeline on any failure."""
+    """Use linear recovery on unexpected errors, never to undo a rejected valuation."""
     queue: asyncio.Queue = asyncio.Queue()
     ctx = WarRoomContext(event_queue=queue)
     error_holder: list[Exception] = []
@@ -292,7 +342,8 @@ async def run_war_room_pipeline(
     async def _worker() -> None:
         try:
             res = await _execute_war_room(req, ctx)
-            result_holder.append(res)
+            if res is not None:
+                result_holder.append(res)
         except Exception as exc:
             error_holder.append(exc)
         finally:
@@ -308,16 +359,21 @@ async def run_war_room_pipeline(
     finally:
         if not task.done():
             task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
 
     if result_holder:
         yield ResultEvent(data=result_holder[0])
         return
 
-    # Automatic fallback to untouched linear pipeline with an error-type progress note
-    err_msg = str(error_holder[0]) if error_holder else "Unknown War Room error"
+    if not error_holder:
+        return
+
+    # Preserve the Quick fallback for unexpected failures without exposing provider responses.
+    logging.getLogger(__name__).warning("War Room failed: %s", type(error_holder[0]).__name__)
     yield ProgressEvent(
         step="subject",
-        message=f"War Room error ({err_msg}); falling back to linear pipeline...",
+        message="War Room unavailable; falling back to linear pipeline...",
     )
     async for event in run_live_pipeline(req):
         yield event
