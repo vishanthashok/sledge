@@ -5,6 +5,7 @@ import Stepper from "@/components/Stepper";
 import Results from "@/components/Results";
 import ErrorState from "@/components/ErrorState";
 import Footer from "@/components/Footer";
+import Logo from "@/components/Logo";
 import { runSledge, USE_MOCK } from "@/lib/api";
 import type { SledgeRequest, SledgeResult, Step } from "@/lib/types";
 
@@ -74,9 +75,8 @@ export default function Home() {
     <div className="flex min-h-screen flex-col">
       <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-navy/95 text-white backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-          <button onClick={reset} className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded bg-steel font-serif text-lg font-bold">S</span>
-            <span className="font-serif text-lg font-semibold tracking-wide">SLEDGE</span>
+          <button onClick={reset} className="text-white" title="Start over">
+            <Logo className="text-[26px]" head="#7F9CC4" />
           </button>
           <div className="flex items-center gap-3">
             {USE_MOCK && <span className="rounded-full bg-amber-300/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/30">Mock data</span>}

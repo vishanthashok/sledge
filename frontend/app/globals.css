@@ -8,6 +8,7 @@
   --color-steel-50: #f3f6fa;
   --color-paper: #fbfaf7;
   --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
+  --font-logo: var(--font-logo-face), "Rockwell", Georgia, serif;
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
