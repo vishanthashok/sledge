@@ -6,7 +6,7 @@ from typing import Optional, Union
 from pydantic import BaseModel, Field
 
 from config import HUNTER, PARSER
-from pipeline.comps import RawComp, filter_and_rank_comps
+from pipeline.comps import RawComp, filter_and_rank_comps, run_comps_step
 from schemas import AgentEvent, AgentName, Comp, SubjectProperty, ValueImpact, WarRoomEvidence
 from war_room.agent_loop import parse_agent_json, run_agent
 from war_room.tools import TAVILY_TOOL_SCHEMAS, WarRoomContext
@@ -134,7 +134,7 @@ async def _run_comps_hunter(
         f"Subject Property: {subject.address}\n"
         f"Subject Sqft: {subject.sqft.value}\n"
         f"Planner Brief: {brief}\n\n"
-        "Search for comparable sales/listings and return strict JSON with `comps` and `evidence`."
+        "Use at most 3-4 search/extract turns to find 5-8 sold comparable homes with price, sqft, and sold_date, then immediately return strict JSON with `comps` and `evidence`."
     )
     run_res = await run_agent(
         name="comps_hunter",
@@ -143,7 +143,7 @@ async def _run_comps_hunter(
         tools=TAVILY_TOOL_SCHEMAS,
         task=task,
         ctx=ctx,
-        max_turns=6,
+        max_turns=7,
     )
     parsed = await parse_agent_json(
         run_res.text,
@@ -269,5 +269,32 @@ async def run_parallel_hunters(
         evidence.extend(results[1])
     if not isinstance(results[2], Exception):
         evidence.extend(results[2])
+
+    # Fallback/supplement: if comps_hunter hit a cap or returned <3 comps, use deterministic Tavily comps step
+    if len(comps) < 3:
+        try:
+            fallback_comps, fallback_docs = await run_comps_step(subject, [])
+            for doc in fallback_docs:
+                ctx.record_source(doc.url, doc.content, title=doc.title, counted_page=True)
+            seen_addrs = {c.address.strip().lower() for c in comps}
+            for c in fallback_comps:
+                if c.address.strip().lower() not in seen_addrs:
+                    comps.append(c)
+                    seen_addrs.add(c.address.strip().lower())
+                    claim = f"Comp {c.address} sold for ${float(c.price.value):,.0f} ({c.sqft:g} sqft, ${c.price_per_sqft:.2f}/sqft)"
+                    evidence.append(
+                        WarRoomEvidence(
+                            agent="comps_hunter",
+                            claim=claim,
+                            value_impact="lower",
+                            number=c.price.value,
+                            source_url=c.source_url,
+                            quote=f"{c.address} ${float(c.price.value):,.0f}",
+                            judge_score=None,
+                        )
+                    )
+                    ctx.emit(AgentEvent(agent="comps_hunter", action="found", detail=claim, url=c.source_url))
+        except Exception:
+            pass
 
     return comps, evidence
