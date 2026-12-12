@@ -36,7 +36,7 @@ RULES:
 4. Exclude the subject property itself.
 5. Format sold_date as YYYY-MM-DD when full date is given, or YYYY-MM if only month/year is given, or null if not stated.
 6. price and sqft MUST be plain JSON numbers (no commas or dollar signs).
-7. Extract as many verified sold comps as appear in the documents (up to 15).
+7. Extract up to 10 verified sold comps that appear in the documents (prefer the most recent and closest in size).
 """
 
 
@@ -153,17 +153,11 @@ async def run_comps_step(subject: SubjectProperty) -> tuple[list[Comp], list[Pag
         else None
     )
 
-    sqft_hint = ""
-    if subject_sqft:
-        low = int(round(subject_sqft * 0.8))
-        high = int(round(subject_sqft * 1.2))
-        sqft_hint = f"{low} to {high} sqft"
-
     location = f"Austin TX {zip_code}".strip() if zip_code else subject.address
     queries = [
-        f"recently sold homes {location} {sqft_hint} sold price sqft".strip(),
-        f"homes sold last 12 months near {street} {location} sold price".strip(),
-        f"recently sold houses {location} beds baths sqft sold".strip(),
+        f"recently sold homes {location} sold price sqft".strip(),
+        f"recently sold single family homes {location} 2025 2026 sold price".strip(),
+        f"homes sold near {street} {location} beds baths sqft sold".strip(),
     ]
 
     search_lists = await asyncio.gather(
@@ -193,15 +187,14 @@ async def run_comps_step(subject: SubjectProperty) -> tuple[list[Comp], list[Pag
     if not combined_results:
         return [], []
 
-    top_urls = [r["url"] for r in combined_results if r.get("url")][:6]
+    top_urls = [r["url"] for r in combined_results if r.get("url")][:5]
     extracted = await tavily_extract(top_urls)
-    docs = merge_search_and_extracts(combined_results, extracted, max_chars_per_doc=4500)
+    docs = merge_search_and_extracts(combined_results, extracted, max_chars_per_doc=5000)
 
-    sqft_desc = f"{subject_sqft:g} sqft (target within 20%: {subject_sqft*0.8:.0f}-{subject_sqft*1.2:.0f} sqft)" if subject_sqft else "unknown sqft"
     user_prompt = (
-        f"Subject Property: {subject.address}\n"
-        f"Subject Sqft: {sqft_desc}\n\n"
-        f"Extract all verified recently sold comparable homes from the source documents below.\n\n"
+        f"Subject Property (exclude this address from comps): {subject.address}\n\n"
+        f"Extract ALL verified recently sold comparable homes from the source documents below. "
+        f"Do NOT drop comps based on sqft or ZIP — extract every verified sold home with price, sqft, and source_url; our Python code will rank and filter them.\n\n"
         f"SOURCE DOCUMENTS:\n{_format_documents(docs)}"
     )
 

@@ -81,15 +81,15 @@ async def run_subject_step(
 ) -> tuple[SubjectProperty, list[PageDocument]]:
     clean_address = address.strip()
     search_results = await tavily_search(
-        query=f"{clean_address} property details sqft beds baths market value appraisal",
+        query=f'"{clean_address}" sqft beds baths market value appraisal',
         search_depth="advanced",
-        max_results=8,
+        max_results=5,
         include_domains=SUBJECT_DOMAINS,
     )
 
-    top_urls = [r["url"] for r in search_results if r.get("url")][:5]
+    top_urls = [r["url"] for r in search_results if r.get("url")][:3]
     extracted = await tavily_extract(top_urls)
-    docs = merge_search_and_extracts(search_results, extracted, max_chars_per_doc=5000)
+    docs = merge_search_and_extracts(search_results, extracted, max_chars_per_doc=3500)
 
     if not docs:
         subject = SubjectProperty(address=clean_address)

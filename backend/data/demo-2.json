@@ -1,157 +1,229 @@
 {
   "subject": {
-    "address": "5608 Berkman Dr, Austin, TX 78723",
+    "address": "506 Krebs Ln, Austin, TX 78704",
     "sqft": {
-      "value": 1680,
+      "value": 1025,
       "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955",
       "formula": null,
-      "note": "Placeholder demo data until populated via cache.py"
+      "note": "Realtor.com lists 3 bed, 1 bath, 1,025 sqft single family home at 506 Krebs Ln."
     },
     "year_built": {
-      "value": 1962,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": null,
+      "tag": "NOT_FOUND",
+      "source_url": null,
       "formula": null,
       "note": null
     },
     "beds": {
       "value": 3,
       "tag": "SOURCED",
-      "source_url": "https://www.redfin.com/TX/Austin/5608-Berkman-Dr-78723",
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955",
       "formula": null,
       "note": null
     },
     "baths": {
-      "value": 2,
+      "value": 1,
       "tag": "SOURCED",
-      "source_url": "https://www.redfin.com/TX/Austin/5608-Berkman-Dr-78723",
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955",
       "formula": null,
       "note": null
     },
     "lot_size": {
-      "value": "7,405 sqft",
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": null,
+      "tag": "NOT_FOUND",
+      "source_url": null,
       "formula": null,
       "note": null
     },
     "tcad_market_value": {
-      "value": 585000,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": 850000.0,
+      "tag": "USER_PROVIDED",
+      "source_url": null,
       "formula": null,
-      "note": null
+      "note": "Proposed market value from user appraisal notice"
     },
     "tcad_appraised_value": {
-      "value": 585000,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": null,
+      "tag": "NOT_FOUND",
+      "source_url": null,
       "formula": null,
       "note": null
     }
   },
   "comps": [
     {
-      "address": "5412 Berkman Dr, Austin, TX 78723",
+      "address": "507 Krebs Ln, Austin, TX 78704",
       "price": {
-        "value": 505000,
+        "value": 499000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/5412-Berkman-Dr-78723",
+        "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
         "formula": null,
         "note": null
       },
-      "sold_date": "2026-02-02",
-      "sqft": 1620,
-      "beds": 3,
-      "baths": 2,
-      "price_per_sqft": 311.73,
-      "source_url": "https://www.redfin.com/TX/Austin/5412-Berkman-Dr-78723",
+      "sold_date": "2026-02-24",
+      "sqft": 1025.0,
+      "beds": 3.0,
+      "baths": 1.0,
+      "price_per_sqft": 486.83,
+      "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "5704 Westminster Dr, Austin, TX 78723",
+      "address": "4503 Garnett St, Austin, TX 78745",
       "price": {
-        "value": 525000,
+        "value": 345000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.zillow.com/homedetails/5704-Westminster-Dr-Austin-TX-78723",
+        "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
         "formula": null,
         "note": null
       },
-      "sold_date": "2026-01-11",
-      "sqft": 1710,
-      "beds": 3,
-      "baths": 2,
-      "price_per_sqft": 307.02,
-      "source_url": "https://www.zillow.com/homedetails/5704-Westminster-Dr-Austin-TX-78723",
+      "sold_date": "2025-11-26",
+      "sqft": 1020.0,
+      "beds": 3.0,
+      "baths": 1.0,
+      "price_per_sqft": 338.24,
+      "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "1408 Briarcliff Blvd, Austin, TX 78723",
+      "address": "2404 Euclid Ave, Austin, TX 78704",
       "price": {
-        "value": 518000,
+        "value": 610000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.realtor.com/realestateandhomes-detail/1408-Briarcliff-Blvd_Austin_TX_78723",
+        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
         "formula": null,
         "note": null
       },
-      "sold_date": "2025-12-05",
-      "sqft": 1660,
-      "beds": 3,
-      "baths": 2,
-      "price_per_sqft": 312.05,
-      "source_url": "https://www.realtor.com/realestateandhomes-detail/1408-Briarcliff-Blvd_Austin_TX_78723",
+      "sold_date": "2025-04-25",
+      "sqft": 1050.0,
+      "beds": 2.0,
+      "baths": 1.0,
+      "price_per_sqft": 580.95,
+      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "5510 Glissman Rd, Austin, TX 78723",
+      "address": "63 Navasota St, Austin, TX 78702",
       "price": {
-        "value": 542000,
+        "value": 575000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/5510-Glissman-Rd-78723",
+        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
         "formula": null,
         "note": null
       },
-      "sold_date": "2025-11-12",
-      "sqft": 1750,
-      "beds": 3,
-      "baths": 2,
-      "price_per_sqft": 309.71,
-      "source_url": "https://www.redfin.com/TX/Austin/5510-Glissman-Rd-78723",
+      "sold_date": "2025-06-27",
+      "sqft": 996.0,
+      "beds": 2.0,
+      "baths": 2.0,
+      "price_per_sqft": 577.31,
+      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "412 Krebs Ln, Austin, TX 78704",
+      "price": {
+        "value": 538000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/502-Krebs-Ln_Austin_TX_78704_M71107-67532",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": null,
+      "sqft": 1061.0,
+      "beds": 3.0,
+      "baths": 1.0,
+      "price_per_sqft": 507.07,
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/502-Krebs-Ln_Austin_TX_78704_M71107-67532",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "2702 Little John Ln, Austin, TX 78704",
+      "price": {
+        "value": 545000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-10-23",
+      "sqft": 1072.0,
+      "beds": 3.0,
+      "baths": 1.0,
+      "price_per_sqft": 508.4,
+      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "3203 Dolphin Dr, Austin, TX 78704",
+      "price": {
+        "value": 639000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-10-22",
+      "sqft": 977.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 654.04,
+      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+      "weak": false,
+      "weak_reason": null
+    },
+    {
+      "address": "3605 Marcae Ct, Austin, TX 78704",
+      "price": {
+        "value": 475000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-12-11",
+      "sqft": 1080.0,
+      "beds": 3.0,
+      "baths": 1.0,
+      "price_per_sqft": 439.81,
+      "source_url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994",
       "weak": false,
       "weak_reason": null
     }
   ],
   "analysis": {
     "median_price_per_sqft": {
-      "value": 310.72,
+      "value": 507.74,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "median([307.02, 309.71, 311.73, 312.05]) = 310.72",
-      "note": "Computed from 4 verified comparable sales"
+      "formula": "median([338.24, 439.81, 486.83, 507.07, 508.40, 577.31, 580.95, 654.04]) = 507.74",
+      "note": "Computed from 8 verified comparable sales"
     },
     "indicated_value": {
-      "value": 522009.6,
+      "value": 520433.5,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "310.72 * 1680 = 522009.60",
+      "formula": "507.74 * 1025 = 520433.50",
       "note": null
     },
     "proposed_value": {
-      "value": 585000.0,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": 850000.0,
+      "tag": "USER_PROVIDED",
+      "source_url": null,
       "formula": null,
-      "note": "From TCAD proposed market value"
+      "note": "Proposed market value from user appraisal notice"
     },
     "requested_value": {
-      "value": 522009.6,
+      "value": 520433.5,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "min(522009.60, 585000.00) = 522009.60",
+      "formula": "min(520433.50, 850000.00) = 520433.50",
       "note": null
     },
     "tax_rate": {
@@ -162,54 +234,92 @@
       "note": "Default Travis County combined property tax rate (2.0%)"
     },
     "est_annual_savings": {
-      "value": 1259.81,
+      "value": 6591.33,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "(585000.00 - 522009.60) * 0.02 = 1259.81",
+      "formula": "(850000.00 - 520433.50) * 0.02 = 6591.33",
       "note": null
     },
     "worth_filing": true,
     "homestead_cap_flag": false,
     "homestead_cap_note": null
   },
-  "verifier_issues": [],
+  "verifier_issues": [
+    "412 Krebs Ln has no sold_date, so the 12-month recency requirement cannot be verified."
+  ],
   "protest": {
-    "summary": "TCAD's proposed market value of $585,000 ($348.21/sqft) is above recent Windsor Park (78723) comparable sales, which indicate a median of $310.72/sqft and a value of $522,009.60. Protesting could save an estimated $1,259.81 per year at an assumed 2.0% tax rate.",
-    "grounds": "Over market value under Texas Tax Code Sec. 41.41(a)(1) and unequal appraisal under Texas Tax Code Sec. 41.41(a)(2) and Sec. 41.43(b)(3).",
+    "summary": "Protest of the proposed market value of $850,000 for 506 Krebs Ln, Austin, TX 78704. Eight verified comparable sales give a median of $507.74 per sqft. Applied to the subject's 1,025 sqft, that indicates a value of $520,433.50, which is the requested value. Estimated annual tax savings are $6,591.33, based on an assumed 2.0% combined tax rate.",
+    "grounds": "1) Over market value (Texas Tax Code Sec. 41.41): the proposed market value of $850,000 exceeds the market value indicated by eight verified comparable sales, which is $520,433.50. 2) Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3)): the subject is appraised at a higher level than comparable properties of similar size, bedroom and bathroom count in the same area. Year built, lot size and the current appraised value were not available from public records. Attach the official TCAD Notice of Appraised Value.",
     "talking_points": [
-      "Four recent 3-bed, 2-bath sales in 78723 between 1,620 and 1,750 sqft closed at a median of $310.72/sqft.",
-      "5412 Berkman Dr (1,620 sqft, same street) sold on 2026-02-02 for $505,000 ($311.73/sqft).",
-      "5704 Westminster Dr (1,710 sqft) sold on 2026-01-11 for $525,000 ($307.02/sqft).",
-      "Applying $310.72/sqft to the subject's 1,680 sqft supports an indicated value of $522,009.60, $62,990.40 below TCAD's proposed $585,000.",
-      "Under Texas Tax Code Sec. 41.43(b)(3), the property is unequally appraised relative to the median of comparable properties."
+      "The proposed market value of $850,000 is far above the $520,433.50 indicated by the median of eight verified comparable sales.",
+      "The median price per sqft of the eight comps is $507.74. Multiplied by the subject's 1,025 sqft, that gives $520,433.50.",
+      "Several close comps match the subject closely: 507 Krebs Ln (1,025 sqft, 3 bed/1 bath, sold for $499,000 on 2026-02-24) and 4503 Garnett St (1,020 sqft, 3 bed/1 bath, sold for $345,000 on 2025-11-26).",
+      "Comps in 78704 with 3 bed/1 bath layouts sold at $439.81 to $508.40 per sqft: 3605 Marcae Ct, 507 Krebs Ln, 412 Krebs Ln and 2702 Little John Ln. All are well below the proposed value.",
+      "Request a reduction to $520,433.50 under both over-market-value and unequal-appraisal grounds, and ask the appraiser to show the equity comparables behind the $850,000 figure. Note that the sale date for 412 Krebs Ln was not available from public records."
     ],
-    "how_to_file": "File online via the Travis Central Appraisal District (TCAD) portal at https://www.traviscad.org/e-file/ or submit Texas Comptroller Form 50-132 (Property Owner's Notice of Protest). Deadline is May 15 or 30 days after the notice was delivered, whichever is later.",
-    "full_text_markdown": "# Notice of Property Tax Protest\n\n**To:** Travis Central Appraisal District (TCAD) / Appraisal Review Board  \n**Property Address:** 5608 Berkman Dr, Austin, TX 78723  \n**Proposed Market Value:** $585,000  \n**Requested Market Value:** $522,009.60  \n\n## Grounds for Protest\n\nPursuant to **Texas Tax Code Sec. 41.41(a)(1)** (over market value) and **Sec. 41.41(a)(2) & Sec. 41.43(b)(3)** (unequal appraisal), I protest the proposed valuation of 5608 Berkman Dr, Austin, TX 78723.\n\n## Comparable Sales Analysis\n\nFour recent comparable sales in 78723 establish a median sale price of **$310.72/sqft**:\n\n| Address | Sold Date | Sqft | Sale Price | Price/Sqft |\n| --- | --- | --- | --- | --- |\n| 5412 Berkman Dr, Austin, TX 78723 | 2026-02-02 | 1,620 | $505,000 | $311.73 |\n| 5704 Westminster Dr, Austin, TX 78723 | 2026-01-11 | 1,710 | $525,000 | $307.02 |\n| 1408 Briarcliff Blvd, Austin, TX 78723 | 2025-12-05 | 1,660 | $518,000 | $312.05 |\n| 5510 Glissman Rd, Austin, TX 78723 | 2025-11-12 | 1,750 | $542,000 | $309.71 |\n\nAt **$310.72/sqft** across **1,680 sqft**, the indicated market value is **$522,009.60**.\n\n## Requested Relief\n\nI request that TCAD reduce the market value to **$522,009.60** (estimated annual tax savings of **$1,259.81** at an assumed 2.0% tax rate).\n\n## Filing Instructions\n\nSubmit via the TCAD online portal or Texas Comptroller Form 50-132 by **May 15** or **30 days after notice delivery**, whichever is later.\n"
+    "how_to_file": "File through the TCAD online portal or by submitting Texas Comptroller Form 50-132 (Notice of Protest) to the Travis Central Appraisal District. The deadline is May 15 or 30 days after the notice of appraised value was delivered, whichever is later. Check both boxes for over market value and unequal appraisal, request an informal hearing with a TCAD appraiser, and attach the official TCAD Notice of Appraised Value and this comparable sales table.",
+    "full_text_markdown": "# Notice of Protest - Travis Central Appraisal District\n\n**To:** Travis Central Appraisal District / Appraisal Review Board\n**Property:** 506 Krebs Ln, Austin, TX 78704\n**Owner:** [Owner name]\n**Date:** [Date]\n\n## Grounds for Protest\n\nI protest the 2026 appraisal of the above property on two grounds: (1) **over market value** under Texas Tax Code Sec. 41.41, and (2) **unequal appraisal** under Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3).\n\nThe subject is a 3 bed, 1 bath, 1,025 sqft single family home (Realtor.com). Year built, lot size and the current appraised value were not available from public records. The official TCAD Notice of Appraised Value is attached. The proposed market value on that notice is **$850,000**.\n\n## Comparable Sales\n\n| Address | Sold Date | Sqft | Bed/Bath | Price | $/Sqft |\n|---|---|---|---|---|---|\n| 507 Krebs Ln, 78704 | 2026-02-24 | 1,025 | 3/1 | $499,000 | $486.83 |\n| 4503 Garnett St, 78745 | 2025-11-26 | 1,020 | 3/1 | $345,000 | $338.24 |\n| 2404 Euclid Ave, 78704 | 2025-04-25 | 1,050 | 2/1 | $610,000 | $580.95 |\n| 63 Navasota St, 78702 | 2025-06-27 | 996 | 2/2 | $575,000 | $577.31 |\n| 412 Krebs Ln, 78704 | Not available | 1,061 | 3/1 | $538,000 | $507.07 |\n| 2702 Little John Ln, 78704 | 2025-10-23 | 1,072 | 3/1 | $545,000 | $508.40 |\n| 3203 Dolphin Dr, 78704 | 2025-10-22 | 977 | 3/2 | $639,000 | $654.04 |\n| 3605 Marcae Ct, 78704 | 2025-12-11 | 1,080 | 3/1 | $475,000 | $439.81 |\n\nThe sale date for 412 Krebs Ln was not available from public records.\n\n## Calculation\n\n- Median of the eight comparable $/sqft values: **$507.74**\n- Indicated value: $507.74 x 1,025 sqft = **$520,433.50**\n- Proposed value: $850,000\n- Requested value: the lesser of $520,433.50 and $850,000 = **$520,433.50**\n\nAt an assumed combined tax rate of 2.0%, the estimated annual savings are ($850,000 - $520,433.50) x 0.02 = $6,591.33.\n\n## Request\n\nI request that the proposed market value be reduced to **$520,433.50**. Because the subject is appraised above the level indicated by comparable properties, the appraisal is both over market value and unequal. I request an informal hearing with a TCAD appraiser and, if needed, a formal hearing before the Appraisal Review Board.\n\nRespectfully submitted,\n\n[Owner name]\n[Mailing address and phone]"
   },
   "sources": [
     {
-      "title": "Travis Central Appraisal District Property Search",
-      "url": "https://www.traviscad.org/property-search/"
+      "title": "506 Krebs Ln, Austin, TX 78704 - Realtor.com\u00ae",
+      "url": "https://www.realtor.com/realestateandhomes-detail/506-Krebs-Ln_Austin_TX_78704_M89641-52955"
     },
     {
-      "title": "5608 Berkman Dr, Austin, TX 78723 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/5608-Berkman-Dr-78723"
+      "title": "502 Krebs Ln, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/502-Krebs-Ln-78704/home/31704994"
     },
     {
-      "title": "5412 Berkman Dr, Austin, TX 78723 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/5412-Berkman-Dr-78723"
+      "title": "506 Krebs Ln, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998"
     },
     {
-      "title": "5704 Westminster Dr, Austin, TX 78723 | Zillow",
-      "url": "https://www.zillow.com/homedetails/5704-Westminster-Dr-Austin-TX-78723"
+      "title": "1318 Bonham Ter, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330"
     },
     {
-      "title": "1408 Briarcliff Blvd, Austin, TX 78723 | Realtor.com",
-      "url": "https://www.realtor.com/realestateandhomes-detail/1408-Briarcliff-Blvd_Austin_TX_78723"
+      "title": "502 Krebs Ln, Austin, TX 78704 | Realtor.com\u00ae",
+      "url": "https://www.realtor.com/realestateandhomes-detail/502-Krebs-Ln_Austin_TX_78704_M71107-67532"
     },
     {
-      "title": "5510 Glissman Rd, Austin, TX 78723 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/5510-Glissman-Rd-78723"
+      "title": "506 Krebs Ln, Austin, TX 78704 | Zillow",
+      "url": "https://www.zillow.com/homedetails/506-Krebs-Ln-Austin-TX-78704/29478732_zpid"
+    },
+    {
+      "title": "507 Krebs Ln, Austin, TX 78704",
+      "url": "https://www.redfin.com/TX/Austin/507-Krebs-Ln-78704/home/31705044"
+    },
+    {
+      "title": "2506 Ann Arbor Ave, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/2506-Ann-Arbor-Ave-78704/home/31681228"
+    },
+    {
+      "title": "Recently Sold Homes in 78704 - 810 Transactions | Zillow",
+      "url": "https://www.zillow.com/austin-tx-78704/sold"
+    },
+    {
+      "title": "Recently Sold Homes in Zilker Austin - 155 Transactions | Zillow",
+      "url": "https://www.zillow.com/zilker-austin-tx/sold"
+    },
+    {
+      "title": "Recently Sold Homes in Barton Hills Austin - 151 Transactions | Zillow",
+      "url": "https://www.zillow.com/barton-hills-austin-tx/sold"
+    },
+    {
+      "title": "Recently Sold Homes in Travis Heights Austin - 1716 Transactions | Zillow",
+      "url": "https://www.zillow.com/travis-heights-austin-tx/sold/15_p"
+    },
+    {
+      "title": "Austin, TX Recently Sold Homes | Redfin",
+      "url": "https://www.redfin.com/city/30818/TX/Austin/recently-sold"
+    },
+    {
+      "title": "Recently Sold Homes in 78704, TX - Redfin",
+      "url": "https://www.redfin.com/zipcode/78704/recently-sold"
+    },
+    {
+      "title": "Recently Sold Homes in 78704, TX | Realtor.com\u00ae",
+      "url": "https://www.realtor.com/realestateandhomes-search/78704/show-recently-sold"
     }
   ]
 }

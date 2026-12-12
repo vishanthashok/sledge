@@ -25,19 +25,34 @@ def _extract_json_text(raw: str) -> str:
     return text
 
 
-def _call_claude_sync(
+def _call_claude_structured_sync(
     system_prompt: str,
     user_prompt: str,
+    response_model: Type[T],
     max_tokens: int = 4096,
-) -> str:
+) -> T:
     client = anthropic.Anthropic(
         api_key=get_anthropic_api_key(),
         timeout=API_TIMEOUT_SECONDS,
     )
+    if hasattr(client.messages, "parse"):
+        try:
+            parsed_msg = client.messages.parse(
+                model=MODEL,
+                max_tokens=max_tokens,
+                system=system_prompt,
+                messages=[{"role": "user", "content": user_prompt}],
+                output_format=response_model,
+            )
+            if parsed_msg.parsed_output is not None:
+                return parsed_msg.parsed_output
+        except anthropic.BadRequestError:
+            # Fall back to standard JSON extraction if a model schema constraint is rejected
+            pass
+
     response = client.messages.create(
         model=MODEL,
         max_tokens=max_tokens,
-        temperature=0,
         system=system_prompt,
         messages=[{"role": "user", "content": user_prompt}],
     )
@@ -45,7 +60,10 @@ def _call_claude_sync(
     for block in response.content:
         if getattr(block, "type", None) == "text":
             parts.append(block.text)
-    return "\n".join(parts).strip()
+    raw_text = "\n".join(parts).strip()
+    json_text = _extract_json_text(raw_text)
+    data = json.loads(json_text)
+    return response_model.model_validate(data)
 
 
 async def call_claude_json(
@@ -59,15 +77,18 @@ async def call_claude_json(
     prompt = user_prompt
 
     for attempt in range(2):
-        raw_text = await asyncio.wait_for(
-            asyncio.to_thread(_call_claude_sync, system_prompt, prompt, max_tokens),
-            timeout=API_TIMEOUT_SECONDS + 2.0,
-        )
-        json_text = _extract_json_text(raw_text)
         try:
-            data = json.loads(json_text)
-            return response_model.model_validate(data)
-        except (json.JSONDecodeError, ValidationError) as exc:
+            return await asyncio.wait_for(
+                asyncio.to_thread(
+                    _call_claude_structured_sync,
+                    system_prompt,
+                    prompt,
+                    response_model,
+                    max_tokens,
+                ),
+                timeout=API_TIMEOUT_SECONDS + 2.0,
+            )
+        except (json.JSONDecodeError, ValidationError, ValueError) as exc:
             last_error = exc
             if attempt == 0:
                 prompt = (

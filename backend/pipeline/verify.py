@@ -48,7 +48,7 @@ Your job:
    - Sqft differs by more than 20% from subject sqft
    - Price appears to be an active list price or estimate rather than a closed sale
    - Obviously different property type (e.g., commercial, land-only, duplex vs single-family)
-3. List every discrepancy or data-quality issue in `issues` (empty list if none).
+3. List ONLY actual discrepancies, nulled fields, or data-quality warnings in `issues` (keep each to one short sentence; empty list if no issues).
 
 Return ONLY valid JSON matching:
 {
@@ -88,7 +88,7 @@ def _build_cited_docs_text(
     blocks: list[str] = []
     for idx, doc in enumerate(selected, start=1):
         blocks.append(
-            f"[SOURCE {idx}]\nURL: {doc.url}\nTITLE: {doc.title}\nCONTENT:\n{doc.content[:3500]}\n"
+            f"[SOURCE {idx}]\nURL: {doc.url}\nTITLE: {doc.title}\nCONTENT:\n{doc.content[:2500]}\n"
         )
     return "\n".join(blocks)
 

@@ -22,7 +22,8 @@ STRICT RULES:
    - Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3))
 5. `talking_points` MUST contain exactly 5 concise, high-impact points for the informal hearing with the TCAD appraiser.
 6. `how_to_file` MUST mention filing via the TCAD online portal or Texas Comptroller Form 50-132, and state the deadline: May 15 or 30 days after the notice was delivered, whichever is later.
-7. `full_text_markdown` MUST be a complete, ready-to-submit protest letter addressed to the Travis Central Appraisal District, including a clean Markdown table of the verified comparable sales, the calculation using ONLY the verified numbers, the requested value, and any homestead cap note if `homestead_cap_flag` is true.
+7. `full_text_markdown` MUST be a complete, concise (~300-450 words), ready-to-submit protest letter addressed to the Travis Central Appraisal District, including a clean Markdown table of the verified comparable sales, the calculation using ONLY the verified numbers, the requested value, and any homestead cap note if `homestead_cap_flag` is true.
+8. Ensure all newlines inside JSON strings are properly escaped as \\n so the output is strictly valid JSON.
 """
 
 
@@ -48,6 +49,6 @@ async def run_draft_step(
         system_prompt=DRAFT_SYSTEM_PROMPT,
         user_prompt=user_prompt,
         response_model=ProtestDraft,
-        max_tokens=4096,
+        max_tokens=6144,
     )
     return draft

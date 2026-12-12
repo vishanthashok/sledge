@@ -1,175 +1,229 @@
 {
   "subject": {
-    "address": "2104 Barton Hills Dr, Austin, TX 78704",
+    "address": "1507 Alameda Dr, Austin, TX 78704",
     "sqft": {
-      "value": 2150,
+      "value": 1692,
       "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "source_url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826",
       "formula": null,
-      "note": "Placeholder demo data until populated via cache.py"
+      "note": "Redfin lists 1692 sq. ft. for 1507 Alameda Dr; not from TCAD."
     },
     "year_built": {
-      "value": 1968,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": null,
+      "tag": "NOT_FOUND",
+      "source_url": null,
       "formula": null,
       "note": null
     },
     "beds": {
-      "value": 4,
+      "value": 2,
       "tag": "SOURCED",
-      "source_url": "https://www.redfin.com/TX/Austin/2104-Barton-Hills-Dr-78704",
+      "source_url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826",
       "formula": null,
       "note": null
     },
     "baths": {
-      "value": 2.5,
+      "value": 2,
       "tag": "SOURCED",
-      "source_url": "https://www.redfin.com/TX/Austin/2104-Barton-Hills-Dr-78704",
+      "source_url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826",
       "formula": null,
       "note": null
     },
     "lot_size": {
-      "value": "8,712 sqft",
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": null,
+      "tag": "NOT_FOUND",
+      "source_url": null,
       "formula": null,
       "note": null
     },
     "tcad_market_value": {
-      "value": 925000,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": 1050000.0,
+      "tag": "USER_PROVIDED",
+      "source_url": null,
       "formula": null,
-      "note": null
+      "note": "Proposed market value from user appraisal notice"
     },
     "tcad_appraised_value": {
-      "value": 925000,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": 980000.0,
+      "tag": "USER_PROVIDED",
+      "source_url": null,
       "formula": null,
-      "note": null
+      "note": "Proposed appraised value from user appraisal notice"
     }
   },
   "comps": [
     {
-      "address": "2208 Barton Hills Dr, Austin, TX 78704",
+      "address": "1105 Upland Dr, Austin, TX 78741",
       "price": {
-        "value": 775000,
+        "value": 525000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/2208-Barton-Hills-Dr-78704",
+        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
         "formula": null,
         "note": null
       },
-      "sold_date": "2026-02-14",
-      "sqft": 2080,
-      "beds": 3,
-      "baths": 2,
-      "price_per_sqft": 372.6,
-      "source_url": "https://www.redfin.com/TX/Austin/2208-Barton-Hills-Dr-78704",
+      "sold_date": "2025-10-01",
+      "sqft": 1396.0,
+      "beds": 2.0,
+      "baths": 2.0,
+      "price_per_sqft": 376.07,
+      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "1914 Rabb Glen St, Austin, TX 78704",
+      "address": "2112 Matterhorn Ln, Austin, TX 78704",
       "price": {
-        "value": 815000,
+        "value": 1350000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.zillow.com/homedetails/1914-Rabb-Glen-St-Austin-TX-78704",
+        "source_url": "https://www.redfin.com/TX/Austin/2601-Rock-Terrace-Dr-78704/home/31201493",
         "formula": null,
         "note": null
       },
-      "sold_date": "2026-01-22",
-      "sqft": 2210,
-      "beds": 4,
-      "baths": 2.5,
-      "price_per_sqft": 368.78,
-      "source_url": "https://www.zillow.com/homedetails/1914-Rabb-Glen-St-Austin-TX-78704",
+      "sold_date": "2025-12-12",
+      "sqft": 2020.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 668.32,
+      "source_url": "https://www.redfin.com/TX/Austin/2601-Rock-Terrace-Dr-78704/home/31201493",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "2305 Ford St, Austin, TX 78704",
+      "address": "3604 Wilson St, Austin, TX 78704",
       "price": {
-        "value": 790000,
+        "value": 649000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.realtor.com/realestateandhomes-detail/2305-Ford-St_Austin_TX_78704",
+        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
         "formula": null,
         "note": null
       },
-      "sold_date": "2025-11-30",
-      "sqft": 2120,
-      "beds": 3,
-      "baths": 2.5,
-      "price_per_sqft": 372.64,
-      "source_url": "https://www.realtor.com/realestateandhomes-detail/2305-Ford-St_Austin_TX_78704",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "2011 Forestglade Dr, Austin, TX 78704",
-      "price": {
-        "value": 845000,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/2011-Forestglade-Dr-78704",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-10-18",
-      "sqft": 2290,
-      "beds": 4,
-      "baths": 3,
-      "price_per_sqft": 369.0,
-      "source_url": "https://www.redfin.com/TX/Austin/2011-Forestglade-Dr-78704",
-      "weak": false,
-      "weak_reason": null
-    },
-    {
-      "address": "1806 Kinney Ave, Austin, TX 78704",
-      "price": {
-        "value": 760000,
-        "tag": "SOURCED",
-        "source_url": "https://www.zillow.com/homedetails/1806-Kinney-Ave-Austin-TX-78704",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-05-09",
-      "sqft": 1950,
-      "beds": 3,
-      "baths": 2,
-      "price_per_sqft": 389.74,
-      "source_url": "https://www.zillow.com/homedetails/1806-Kinney-Ave-Austin-TX-78704",
+      "sold_date": "2024-12-30",
+      "sqft": 1308.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 496.18,
+      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
       "weak": true,
-      "weak_reason": "Sold over 9 months ago and renovated modern interior compared to 1968 subject."
+      "weak_reason": "Sold Dec 30, 2024, more than 12 months ago; sqft 1,308 is about 23% below subject's 1,692."
+    },
+    {
+      "address": "1121 Reagan Ter, Austin, TX 78704",
+      "price": {
+        "value": 895000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-11-05",
+      "sqft": 1242.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 720.61,
+      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+      "weak": true,
+      "weak_reason": "Sqft 1,242 is about 27% below subject's 1,692."
+    },
+    {
+      "address": "2702 Little John Ln, Austin, TX 78704",
+      "price": {
+        "value": 545000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-10-23",
+      "sqft": 1072.0,
+      "beds": 3.0,
+      "baths": 1.0,
+      "price_per_sqft": 508.4,
+      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+      "weak": true,
+      "weak_reason": "Sqft 1,072 is about 37% below subject's 1,692."
+    },
+    {
+      "address": "2404 Euclid Ave, Austin, TX 78704",
+      "price": {
+        "value": 610000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-04-25",
+      "sqft": 1050.0,
+      "beds": 2.0,
+      "baths": 1.0,
+      "price_per_sqft": 580.95,
+      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+      "weak": true,
+      "weak_reason": "Sqft 1,050 is about 38% below subject's 1,692."
+    },
+    {
+      "address": "63 Navasota St, Austin, TX 78702",
+      "price": {
+        "value": 575000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-06-27",
+      "sqft": 996.0,
+      "beds": 2.0,
+      "baths": 2.0,
+      "price_per_sqft": 577.31,
+      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+      "weak": true,
+      "weak_reason": "Sqft 996 is about 41% below subject's 1,692; different zip (78702)."
+    },
+    {
+      "address": "3203 Dolphin Dr, Austin, TX 78704",
+      "price": {
+        "value": 639000.0,
+        "tag": "SOURCED",
+        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+        "formula": null,
+        "note": null
+      },
+      "sold_date": "2025-10-22",
+      "sqft": 977.0,
+      "beds": 3.0,
+      "baths": 2.0,
+      "price_per_sqft": 654.04,
+      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+      "weak": true,
+      "weak_reason": "Sqft 977 is about 42% below subject's 1,692."
     }
   ],
   "analysis": {
     "median_price_per_sqft": {
-      "value": 370.8,
+      "value": 579.13,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "median([368.78, 369.00, 372.60, 372.64]) = 370.80",
-      "note": "Computed from 4 verified non-weak comparable sales"
+      "formula": "median([376.07, 496.18, 508.40, 577.31, 580.95, 654.04, 668.32, 720.61]) = 579.13",
+      "note": "Computed from 8 verified comparable sales"
     },
     "indicated_value": {
-      "value": 797220.0,
+      "value": 979887.96,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "370.80 * 2150 = 797220.00",
+      "formula": "579.13 * 1692 = 979887.96",
       "note": null
     },
     "proposed_value": {
-      "value": 925000.0,
-      "tag": "SOURCED",
-      "source_url": "https://www.traviscad.org/property-search/",
+      "value": 1050000.0,
+      "tag": "USER_PROVIDED",
+      "source_url": null,
       "formula": null,
-      "note": "From TCAD proposed market value"
+      "note": "Proposed market value from user appraisal notice"
     },
     "requested_value": {
-      "value": 797220.0,
+      "value": 979887.96,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "min(797220.00, 925000.00) = 797220.00",
+      "formula": "min(979887.96, 1050000.00) = 979887.96",
       "note": null
     },
     "tax_rate": {
@@ -180,56 +234,96 @@
       "note": "Default Travis County combined property tax rate (2.0%)"
     },
     "est_annual_savings": {
-      "value": 2555.6,
+      "value": 1402.24,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "(925000.00 - 797220.00) * 0.02 = 2555.60",
+      "formula": "(1050000.00 - 979887.96) * 0.02 = 1402.24",
       "note": null
     },
     "worth_filing": true,
     "homestead_cap_flag": true,
-    "homestead_cap_note": "Proposed appraised value ($925,000) exceeds 110% of last year's appraised value ($810,000 x 1.10 = $891,000). Verify Texas Tax Code Sec. 23.23 homestead cap application with TCAD."
+    "homestead_cap_note": "Proposed appraised value ($980,000.00) exceeds 110% of last year's appraised value ($850,000.00 x 1.10 = $935,000.00). Verify Texas Tax Code Sec. 23.23 homestead cap application with TCAD."
   },
   "verifier_issues": [
-    "Marked 1806 Kinney Ave as a weak comp due to older sale date (2025-05-09) and smaller footprint (1,950 sqft)."
+    "6 of 8 comps differ from subject sqft by more than 20%, so the median price per sqft is weakly supported.",
+    "3604 Wilson St sold Dec 30, 2024, more than 12 months ago.",
+    "1105 Upland Dr is in zip 78741, outside the subject's 78704 area, and its sqft is about 17.5% below subject's.",
+    "2112 Matterhorn Ln sqft is about 19% above subject's, close to the 20% limit.",
+    "Source shows the subject 1507 Alameda Dr sold Nov 5, 2025 for $784,900, well below the $1,050,000 proposed market value."
   ],
   "protest": {
-    "summary": "TCAD's proposed market value of $925,000 ($430.23/sqft) exceeds recent comparable sales in Barton Hills (78704), which support a median of $370.80/sqft and an indicated value of $797,220. Filing a protest could save an estimated $2,555.60 annually at an assumed 2.0% tax rate.",
-    "grounds": "Over market value under Texas Tax Code Sec. 41.41(a)(1) and unequal appraisal compared to median adjusted comparable properties under Texas Tax Code Sec. 41.41(a)(2) and Sec. 41.43(b)(3).",
+    "summary": "Protest of the proposed TCAD market value of $1,050,000 for 1507 Alameda Dr, Austin, TX 78704. The median price per sqft of 8 verified comparable sales is $579.13. Applied to the subject's 1,692 sqft, that indicates $979,887.96, which is the requested value. The estimated annual tax savings are $1,402.24 at an assumed 2.0% combined rate. A homestead cap issue should also be verified.",
+    "grounds": "1) Over market value (Texas Tax Code Sec. 41.41): the proposed market value of $1,050,000 exceeds the $979,887.96 indicated by the median price per sqft ($579.13) of 8 verified comparable sales multiplied by the subject's 1,692 sqft. A listing source also reports that the subject sold Nov 5, 2025 for $784,900. 2) Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3)): the proposed value exceeds the value of comparable properties when they are appraised at the same median price per sqft, so the subject is not appraised equally with similar properties. The owner requests TCAD's own equity comparables for review.",
     "talking_points": [
-      "Four recent comparable sales in 78704 within 10% of the subject's 2,150 sqft sold at a median of $370.80/sqft, indicating a market value of $797,220.",
-      "2208 Barton Hills Dr (2,080 sqft, same street) sold on 2026-02-14 for $775,000 ($372.60/sqft), well below TCAD's $430.23/sqft valuation of the subject.",
-      "1914 Rabb Glen St (2,210 sqft, 4 bed / 2.5 bath) sold on 2026-01-22 for $815,000 ($368.78/sqft), directly contradicting a $925,000 assessment.",
-      "Under Texas Tax Code Sec. 41.43(b)(3), the appraised value should not exceed the median of a reasonable number of appropriately adjusted comparable properties.",
-      "Confirm the 10% homestead cap under Texas Tax Code Sec. 23.23 is properly applied to the appraised value."
+      "Median price per sqft of 8 verified comparable sales is $579.13; times 1,692 sqft gives $979,887.96, versus TCAD's proposed market value of $1,050,000.",
+      "A listing source reports the subject itself sold Nov 5, 2025 for $784,900, well below the $1,050,000 proposed market value. Bring documentation of this sale to the hearing.",
+      "The two closest-fit comps are 1105 Upland Dr ($376.07/sqft, 1,396 sqft) and 2112 Matterhorn Ln ($668.32/sqft, 2,020 sqft). Both sold in late 2025 and bracket the $579.13 median. Be candid that 6 of 8 comps differ from the subject's size by more than 20%.",
+      "Unequal appraisal (Sec. 41.43(b)(3)): ask the appraiser for TCAD's equity comparables and compare their per-sqft appraisals to the subject's. The subject's 1,692 sqft comes from Redfin, not TCAD. Ask TCAD to confirm its recorded sqft, and note that year built and lot size were not available from public records.",
+      "Homestead cap: the proposed appraised value of $980,000.00 exceeds 110% of last year's $850,000.00 ($935,000.00). Ask the appraiser to confirm that the Sec. 23.23 cap was applied correctly."
     ],
-    "how_to_file": "File online via the Travis Central Appraisal District (TCAD) portal at https://www.traviscad.org/e-file/ or submit Texas Comptroller Form 50-132 (Property Owner's Notice of Protest) by mail or in person. The statutory deadline is May 15 or 30 days after the Notice of Appraised Value was delivered, whichever is later.",
-    "full_text_markdown": "# Notice of Property Tax Protest\n\n**To:** Travis Central Appraisal District (TCAD) / Appraisal Review Board  \n**Property Address:** 2104 Barton Hills Dr, Austin, TX 78704  \n**Proposed Market Value:** $925,000  \n**Requested Market Value:** $797,220  \n\n## Grounds for Protest\n\nPursuant to **Texas Tax Code Sec. 41.41(a)(1)** (incorrect appraised/market value) and **Sec. 41.41(a)(2) & Sec. 41.43(b)(3)** (unequal appraisal), I formally protest the proposed market value of $925,000 for 2104 Barton Hills Dr, Austin, TX 78704.\n\n## Comparable Sales Analysis\n\nBased on four recent comparable sales in ZIP 78704 (excluding one older outlier sale), the median sale price is **$370.80/sqft**:\n\n| Address | Sold Date | Sqft | Sale Price | Price/Sqft |\n| --- | --- | --- | --- | --- |\n| 2208 Barton Hills Dr, Austin, TX 78704 | 2026-02-14 | 2,080 | $775,000 | $372.60 |\n| 1914 Rabb Glen St, Austin, TX 78704 | 2026-01-22 | 2,210 | $815,000 | $368.78 |\n| 2305 Ford St, Austin, TX 78704 | 2025-11-30 | 2,120 | $790,000 | $372.64 |\n| 2011 Forestglade Dr, Austin, TX 78704 | 2025-10-18 | 2,290 | $845,000 | $369.00 |\n\nApplying the median **$370.80/sqft** to the subject property's **2,150 sqft** yields an indicated market value of **$797,220**.\n\n## Requested Relief\n\nI respectfully request that TCAD reduce the market value of 2104 Barton Hills Dr to **$797,220** and confirm application of the 10% homestead cap where applicable. At an assumed 2.0% combined tax rate, this reduction represents **$2,555.60** in estimated annual tax savings.\n\n## Filing Instructions\n\nSubmit this protest through the TCAD online portal or via Texas Comptroller Form 50-132 on or before **May 15** or **30 days after delivery of the appraisal notice**, whichever is later.\n"
+    "how_to_file": "File through the TCAD online portal, or submit Texas Comptroller Form 50-132 (Notice of Protest) to the Travis Central Appraisal District. The deadline is May 15 or 30 days after the notice of appraised value was delivered, whichever is later. Check the boxes for over market value and unequal appraisal, request an informal hearing with a TCAD appraiser, and attach the official TCAD Notice of Appraised Value, the comparable sales table, and documentation of the Nov 5, 2025 sale.",
+    "full_text_markdown": "# Notice of Protest\n\n**To:** Travis Central Appraisal District / Appraisal Review Board\n**Property:** 1507 Alameda Dr, Austin, TX 78704\n**Proposed market value:** $1,050,000.00 | **Proposed appraised value:** $980,000.00\n\nI protest the appraisal of this property under Texas Tax Code Sec. 41.41 on two grounds: **(1) over market value**, and **(2) unequal appraisal** (Sec. 41.41 and Sec. 41.43(b)(3)).\n\n## Subject Property\n1,692 sqft, 2 bed, 2 bath (Redfin; not from TCAD). Year built and lot size were not available from public records. I will attach the official TCAD Notice of Appraised Value.\n\n## Verified Comparable Sales\n| Address | Sold | Price | Sqft | $/sqft | Note |\n|---|---|---|---|---|---|\n| 1105 Upland Dr, 78741 | 2025-10-01 | $525,000 | 1,396 | $376.07 | Different zip |\n| 2112 Matterhorn Ln, 78704 | 2025-12-12 | $1,350,000 | 2,020 | $668.32 | Larger than subject |\n| 3604 Wilson St, 78704 | 2024-12-30 | $649,000 | 1,308 | $496.18 | Older sale; smaller |\n| 1121 Reagan Ter, 78704 | 2025-11-05 | $895,000 | 1,242 | $720.61 | Smaller |\n| 2702 Little John Ln, 78704 | 2025-10-23 | $545,000 | 1,072 | $508.40 | Smaller |\n| 2404 Euclid Ave, 78704 | 2025-04-25 | $610,000 | 1,050 | $580.95 | Smaller |\n| 63 Navasota St, 78702 | 2025-06-27 | $575,000 | 996 | $577.31 | Different zip; smaller |\n| 3203 Dolphin Dr, 78704 | 2025-10-22 | $639,000 | 977 | $654.04 | Smaller |\n\nSix of the eight comparables differ from the subject's size by more than 20%. I ask the ARB to give the most weight to the first two, which bracket the median.\n\n## Calculation\nMedian price per sqft of the 8 comparables: **$579.13**\n$579.13 x 1,692 sqft = **$979,887.96**\n\n## Additional Evidence\nA listing source reports that the subject sold Nov 5, 2025 for $784,900, well below the $1,050,000 proposed market value. Documentation will be provided at the hearing.\n\n## Homestead Cap Note\nThe proposed appraised value of $980,000.00 exceeds 110% of last year's appraised value ($850,000.00 x 1.10 = $935,000.00). Please verify the application of the Texas Tax Code Sec. 23.23 homestead cap.\n\n## Requested Value\nI request that the market value be reduced to **$979,887.96**. At an assumed 2.0% combined tax rate, this would save an estimated $1,402.24 per year. I also request TCAD's equity comparables and an informal hearing."
   },
   "sources": [
     {
-      "title": "Travis Central Appraisal District Property Search",
-      "url": "https://www.traviscad.org/property-search/"
+      "title": "1507 Alameda Dr, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826"
     },
     {
-      "title": "2104 Barton Hills Dr, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/2104-Barton-Hills-Dr-78704"
+      "title": "1318 Bonham Ter, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330"
     },
     {
-      "title": "2208 Barton Hills Dr, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/2208-Barton-Hills-Dr-78704"
+      "title": "2601 Rock Terrace Dr, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/2601-Rock-Terrace-Dr-78704/home/31201493"
     },
     {
-      "title": "1914 Rabb Glen St, Austin, TX 78704 | Zillow",
-      "url": "https://www.zillow.com/homedetails/1914-Rabb-Glen-St-Austin-TX-78704"
+      "title": "506 Krebs Ln, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998"
     },
     {
-      "title": "2305 Ford St, Austin, TX 78704 | Realtor.com",
-      "url": "https://www.realtor.com/realestateandhomes-detail/2305-Ford-St_Austin_TX_78704"
+      "title": "1507 Alameda Dr, Austin, TX 78704 | Zillow",
+      "url": "https://www.zillow.com/homedetails/1507-Alameda-Dr-Austin-TX-78704/29458882_zpid"
     },
     {
-      "title": "2011 Forestglade Dr, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/2011-Forestglade-Dr-78704"
+      "title": "1507 Alameda Dr, Austin, TX 78704 | Realtor.com\u00ae",
+      "url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353"
+    },
+    {
+      "title": "1407 Alameda Dr, Austin, TX 78704 | Zillow",
+      "url": "https://www.zillow.com/homedetails/1407-Alameda-Dr-Austin-TX-78704/29458855_zpid"
+    },
+    {
+      "title": "Recently Sold Homes in 78704 - 810 Transactions | Zillow",
+      "url": "https://www.zillow.com/austin-tx-78704/sold"
+    },
+    {
+      "title": "Recently Sold Homes in Zilker Austin - 155 Transactions | Zillow",
+      "url": "https://www.zillow.com/zilker-austin-tx/sold"
+    },
+    {
+      "title": "Recently Sold Homes in Barton Hills Austin - 151 Transactions | Zillow",
+      "url": "https://www.zillow.com/barton-hills-austin-tx/sold"
+    },
+    {
+      "title": "Recently Sold Homes in Travis Heights Austin - 1716 Transactions | Zillow",
+      "url": "https://www.zillow.com/travis-heights-austin-tx/sold/15_p"
+    },
+    {
+      "title": "Austin, TX Recently Sold Homes | Redfin",
+      "url": "https://www.redfin.com/city/30818/TX/Austin/recently-sold"
+    },
+    {
+      "title": "Recently Sold Homes in 78704, TX - Redfin",
+      "url": "https://www.redfin.com/zipcode/78704/recently-sold"
+    },
+    {
+      "title": "Recently Sold Homes in 78704, TX | Realtor.com\u00ae",
+      "url": "https://www.realtor.com/realestateandhomes-search/78704/show-recently-sold"
+    },
+    {
+      "title": "Recently Sold Homes in Austin TX - 14591 Transactions | Zillow",
+      "url": "https://www.zillow.com/austin-tx/sold"
     }
   ]
 }
