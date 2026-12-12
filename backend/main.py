@@ -18,6 +18,7 @@ from schemas import (
     SledgeRequest,
     SledgeResult,
 )
+from war_room.orchestrator import run_war_room_pipeline
 
 app = FastAPI(title="SLEDGE Backend", version="0.1.0")
 
@@ -78,6 +79,11 @@ async def _stream_sledge(req: SledgeRequest) -> AsyncIterator[str]:
 
         if not req.address or not req.address.strip():
             yield _ndjson(ErrorEvent(message="Address is required.").model_dump())
+            return
+
+        if req.mode == "agent":
+            async for event in run_war_room_pipeline(req):
+                yield _ndjson(event.model_dump())
             return
 
         async for event in run_live_pipeline(req):
