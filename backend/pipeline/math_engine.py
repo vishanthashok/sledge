@@ -41,11 +41,16 @@ def compute_math(
     if median_pool:
         ppsf_values = sorted(c.price_per_sqft for c in median_pool)
         median_ppsf = round(statistics.median(ppsf_values), 2)
-        pool_label = (
-            f"Computed from {len(median_pool)} verified non-weak comparable sales"
-            if median_pool is valid_strong and len(valid_strong) != len(valid_all)
-            else f"Computed from {len(median_pool)} verified comparable sales"
-        )
+        weak_in_pool = sum(1 for c in median_pool if c.weak)
+        if median_pool is valid_strong and len(valid_strong) != len(valid_all):
+            pool_label = f"Computed from {len(median_pool)} non-weak comparable sales"
+        elif weak_in_pool > 0:
+            pool_label = (
+                f"Computed from {len(median_pool)} comparable sales "
+                f"(including {weak_in_pool} flagged as weak; fewer than 3 strong comps)"
+            )
+        else:
+            pool_label = f"Computed from {len(median_pool)} verified comparable sales"
         median_value = Value.calculated(
             value=median_ppsf,
             formula=f"median([{', '.join(f'{v:.2f}' for v in ppsf_values)}]) = {median_ppsf:.2f}",

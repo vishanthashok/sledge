@@ -16,7 +16,7 @@ STRICT RULES:
      "full_text_markdown": string
    }
 2. Use ONLY numbers, addresses, dates, and URLs present in the verified JSON provided to you. NEVER invent or extrapolate any number, dollar figure, sqft, date, or address.
-3. If a value is NOT_FOUND or null, state that it was not available from public records and recommend attaching the official TCAD Notice of Appraised Value.
+3. If a value is NOT_FOUND or null, state that it was not available from public records and recommend that the homeowner attach their official TCAD Notice of Appraised Value when filing. NEVER claim that a TCAD notice or any other document is already attached.
 4. Grounds MUST cite both:
    - Over market value (Texas Tax Code Sec. 41.41)
    - Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3))
