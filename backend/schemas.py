@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal, Optional, Union
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Tag = Literal["SOURCED", "CALCULATED", "ASSUMED", "USER_PROVIDED", "NOT_FOUND"]
 ProgressStep = Literal["subject", "comps", "math", "verify", "draft"]
@@ -165,6 +165,18 @@ class WarRoomEvidence(BaseModel):
     source_url: str
     quote: str
     judge_score: Optional[int] = None
+
+    @field_validator("value_impact", mode="before")
+    @classmethod
+    def _normalize_value_impact(cls, v: object) -> str:
+        s = str(v or "").strip().lower()
+        if s in ("lower", "higher", "neutral"):
+            return s
+        if "low" in s or "reduc" in s or "down" in s:
+            return "lower"
+        if "high" in s or "increas" in s or "up" in s:
+            return "higher"
+        return "neutral"
 
 
 class WarRoomAttack(BaseModel):

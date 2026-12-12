@@ -225,13 +225,21 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
   }, [result.defects, result.verifier_issues, result.protest?.talking_points]);
 
   const winBand = useMemo(() => {
+    const verdict = result.war_room?.verdict;
+    if (
+      verdict &&
+      typeof verdict.win_probability_low === "number" &&
+      typeof verdict.win_probability_high === "number"
+    ) {
+      return `${verdict.win_probability_low}%–${verdict.win_probability_high}%`;
+    }
     if (result.analysis?.win_probability_band) return result.analysis.win_probability_band;
     const strongCount = (result.comps ?? []).filter((c) => !c.weak).length;
     if (!result.analysis?.worth_filing) return "Low (< 25%)";
     if (strongCount >= 4) return "High (65%–80%)";
     if (strongCount >= 2) return "Moderate (45%–65%)";
     return "Fair (30%–50%)";
-  }, [result.analysis, result.comps]);
+  }, [result.war_room?.verdict, result.analysis, result.comps]);
 
   const defaultPacketSections = useMemo<PacketSection[]>(() => {
     return [
