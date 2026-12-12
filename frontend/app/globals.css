@@ -11,6 +11,7 @@
   --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+html, body { overflow-x: clip; }
 html { scroll-behavior: smooth; }
 body {
   background: #ffffff;
@@ -29,7 +30,8 @@ body {
   left: 50%;
   transform: translateX(-50%) translateY(4px);
   width: max-content;
-  max-width: 280px;
+  max-width: min(280px, 80vw);
+  display: none;
   white-space: normal;
   text-align: left;
   font-size: 12px;
@@ -47,7 +49,7 @@ body {
 }
 .tip:hover .tip-body,
 .tip:focus-within .tip-body,
-.tip:focus .tip-body { opacity: 1; transform: translateX(-50%) translateY(0); }
+.tip:focus .tip-body { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* Protest letter typography */
 .letter { font-family: var(--font-serif-face), Georgia, serif; color: #111827; font-size: 15px; line-height: 1.65; }
@@ -85,3 +87,7 @@ body {
 
 .tip-down .tip-body { bottom: auto; top: calc(100% + 8px); transform: translateX(-50%) translateY(-4px); }
 .tip-down:hover .tip-body, .tip-down:focus .tip-body, .tip-down:focus-within .tip-body { transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 640px) {
+  .tip .tip-body, .tip:hover .tip-body, .tip:focus .tip-body, .tip:focus-within .tip-body { left: auto; right: 0; transform: none; }
+}
