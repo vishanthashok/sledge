@@ -79,7 +79,8 @@ def _create_message_sync(
     if tools:
         kwargs["tools"] = tools
     if thinking_budget and thinking_budget > 0:
-        kwargs["thinking"] = {"type": "enabled", "budget_tokens": thinking_budget}
+        kwargs["thinking"] = {"type": "adaptive"}
+        kwargs["output_config"] = {"effort": "high" if thinking_budget >= 5000 else "medium"}
         if max_tokens <= thinking_budget:
             kwargs["max_tokens"] = thinking_budget + 4096
     return client.messages.create(**kwargs)
@@ -220,8 +221,41 @@ async def run_agent(
         messages.append({"role": "user", "content": tool_result_blocks})
 
         if tool_calls_used >= max_tool_calls and turns < max_turns:
-            # Give the agent one final turn with no tools to emit its JSON summary
             hit_cap = True
+
+    # If the agent hit a turn/tool cap without emitting its final JSON, do one tool-less wrap-up turn
+    if (hit_cap or "{" not in last_text) and messages and messages[-1]["role"] == "user":
+        wrap_msg = (
+            "Research budget reached. Return ONLY your final strict JSON now using ONLY "
+            "the tool results already collected above. Do not invent any URLs, numbers, or quotes."
+        )
+        if isinstance(messages[-1]["content"], list):
+            messages[-1]["content"].append({"type": "text", "text": wrap_msg})
+        else:
+            messages[-1]["content"] = f"{messages[-1]['content']}\n\n{wrap_msg}"
+        try:
+            final_resp = await asyncio.wait_for(
+                asyncio.to_thread(
+                    _create_message_sync,
+                    model=model,
+                    system=system,
+                    messages=messages,
+                    tools=[],
+                    max_tokens=max_tokens,
+                    thinking_budget=None,
+                    timeout=API_TIMEOUT_SECONDS,
+                ),
+                timeout=API_TIMEOUT_SECONDS + 3.0,
+            )
+            final_parts = [
+                getattr(b, "text", "") or ""
+                for b in final_resp.content
+                if getattr(b, "type", None) == "text"
+            ]
+            if final_parts:
+                last_text = "\n".join(final_parts).strip()
+        except Exception:
+            pass
 
     return AgentRunResult(
         text=last_text,
