@@ -4,28 +4,28 @@
     "sqft": {
       "value": 1692,
       "tag": "SOURCED",
-      "source_url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826",
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
       "formula": null,
-      "note": "Redfin lists 1692 sq. ft. for 1507 Alameda Dr; not from TCAD."
+      "note": "Also stated on Redfin as 1,692 sq ft."
     },
     "year_built": {
-      "value": null,
-      "tag": "NOT_FOUND",
-      "source_url": null,
+      "value": 1960,
+      "tag": "SOURCED",
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
       "formula": null,
       "note": null
     },
     "beds": {
       "value": 2,
       "tag": "SOURCED",
-      "source_url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826",
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
       "formula": null,
       "note": null
     },
     "baths": {
       "value": 2,
       "tag": "SOURCED",
-      "source_url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826",
+      "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
       "formula": null,
       "note": null
     },
@@ -34,7 +34,7 @@
       "tag": "NOT_FOUND",
       "source_url": null,
       "formula": null,
-      "note": null
+      "note": "Lot size for this property not found in provided sources."
     },
     "tcad_market_value": {
       "value": 1050000.0,
@@ -53,163 +53,91 @@
   },
   "comps": [
     {
-      "address": "1105 Upland Dr, Austin, TX 78741",
+      "address": "502 Sunset Cir, Austin, TX 78704",
       "price": {
-        "value": 525000.0,
+        "value": 700435.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+        "source_url": "https://www.tophap.com/homes/details/502-SUNSET-CIR-AUSTIN-TX-78704/167202491",
         "formula": null,
         "note": null
       },
-      "sold_date": "2025-10-01",
-      "sqft": 1396.0,
-      "beds": 2.0,
+      "sold_date": "2026-09-15",
+      "sqft": 1609.0,
+      "beds": 3.0,
       "baths": 2.0,
-      "price_per_sqft": 376.07,
-      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+      "price_per_sqft": 435.32,
+      "source_url": "https://www.tophap.com/homes/details/502-SUNSET-CIR-AUSTIN-TX-78704/167202491",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "2112 Matterhorn Ln, Austin, TX 78704",
+      "address": "1304 Travis Heights Blvd, Austin, TX 78704",
       "price": {
-        "value": 1350000.0,
+        "value": 1349000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/2601-Rock-Terrace-Dr-78704/home/31201493",
+        "source_url": "https://www.homes.com/austin-tx/travis-heights-neighborhood/sold/p2",
         "formula": null,
         "note": null
       },
-      "sold_date": "2025-12-12",
-      "sqft": 2020.0,
+      "sold_date": "2026-06-15",
+      "sqft": 1584.0,
       "beds": 3.0,
       "baths": 2.0,
-      "price_per_sqft": 668.32,
-      "source_url": "https://www.redfin.com/TX/Austin/2601-Rock-Terrace-Dr-78704/home/31201493",
+      "price_per_sqft": 851.64,
+      "source_url": "https://www.homes.com/austin-tx/travis-heights-neighborhood/sold/p2",
       "weak": false,
       "weak_reason": null
     },
     {
-      "address": "3604 Wilson St, Austin, TX 78704",
+      "address": "1112 Mission Rdg, Austin, TX 78704",
       "price": {
-        "value": 649000.0,
+        "value": 775000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
+        "source_url": "https://www.redfin.com/TX/Austin/1112-Mission-Rdg-78704/home/31618081",
         "formula": null,
         "note": null
       },
-      "sold_date": "2024-12-30",
-      "sqft": 1308.0,
+      "sold_date": "2026-05-21",
+      "sqft": 1379.0,
       "beds": 3.0,
       "baths": 2.0,
-      "price_per_sqft": 496.18,
-      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-      "weak": true,
-      "weak_reason": "Sold Dec 30, 2024, more than 12 months ago; sqft 1,308 is about 23% below subject's 1,692."
+      "price_per_sqft": 562.0,
+      "source_url": "https://www.redfin.com/TX/Austin/1112-Mission-Rdg-78704/home/31618081",
+      "weak": false,
+      "weak_reason": null
     },
     {
-      "address": "1121 Reagan Ter, Austin, TX 78704",
+      "address": "1701 Alameda Dr, Austin, TX 78704",
       "price": {
-        "value": 895000.0,
+        "value": 1300000.0,
         "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
+        "source_url": "https://www.urbanspacerealtors.com/homes/1701-alameda-dr-austin-tx-78704-09ca587c207b384c06325ccaefbd610c",
         "formula": null,
         "note": null
       },
-      "sold_date": "2025-11-05",
-      "sqft": 1242.0,
+      "sold_date": "2026-06-11",
+      "sqft": 2068.0,
       "beds": 3.0,
-      "baths": 2.0,
-      "price_per_sqft": 720.61,
-      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
-      "weak": true,
-      "weak_reason": "Sqft 1,242 is about 27% below subject's 1,692."
-    },
-    {
-      "address": "2702 Little John Ln, Austin, TX 78704",
-      "price": {
-        "value": 545000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-10-23",
-      "sqft": 1072.0,
-      "beds": 3.0,
-      "baths": 1.0,
-      "price_per_sqft": 508.4,
-      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-      "weak": true,
-      "weak_reason": "Sqft 1,072 is about 37% below subject's 1,692."
-    },
-    {
-      "address": "2404 Euclid Ave, Austin, TX 78704",
-      "price": {
-        "value": 610000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-04-25",
-      "sqft": 1050.0,
-      "beds": 2.0,
-      "baths": 1.0,
-      "price_per_sqft": 580.95,
-      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-      "weak": true,
-      "weak_reason": "Sqft 1,050 is about 38% below subject's 1,692."
-    },
-    {
-      "address": "63 Navasota St, Austin, TX 78702",
-      "price": {
-        "value": 575000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-06-27",
-      "sqft": 996.0,
-      "beds": 2.0,
-      "baths": 2.0,
-      "price_per_sqft": 577.31,
-      "source_url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330",
-      "weak": true,
-      "weak_reason": "Sqft 996 is about 41% below subject's 1,692; different zip (78702)."
-    },
-    {
-      "address": "3203 Dolphin Dr, Austin, TX 78704",
-      "price": {
-        "value": 639000.0,
-        "tag": "SOURCED",
-        "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-        "formula": null,
-        "note": null
-      },
-      "sold_date": "2025-10-22",
-      "sqft": 977.0,
-      "beds": 3.0,
-      "baths": 2.0,
-      "price_per_sqft": 654.04,
-      "source_url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998",
-      "weak": true,
-      "weak_reason": "Sqft 977 is about 42% below subject's 1,692."
+      "baths": 2.5,
+      "price_per_sqft": 628.63,
+      "source_url": "https://www.urbanspacerealtors.com/homes/1701-alameda-dr-austin-tx-78704-09ca587c207b384c06325ccaefbd610c",
+      "weak": false,
+      "weak_reason": null
     }
   ],
   "analysis": {
     "median_price_per_sqft": {
-      "value": 579.13,
+      "value": 595.32,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "median([376.07, 496.18, 508.40, 577.31, 580.95, 654.04, 668.32, 720.61]) = 579.13",
-      "note": "Computed from 8 verified comparable sales"
+      "formula": "median([435.32, 562.00, 628.63, 851.64]) = 595.32",
+      "note": "Computed from 4 verified comparable sales"
     },
     "indicated_value": {
-      "value": 979887.96,
+      "value": 1007281.44,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "579.13 * 1692 = 979887.96",
+      "formula": "595.32 * 1692 = 1007281.44",
       "note": null
     },
     "proposed_value": {
@@ -220,10 +148,10 @@
       "note": "Proposed market value from user appraisal notice"
     },
     "requested_value": {
-      "value": 979887.96,
+      "value": 1007281.44,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "min(979887.96, 1050000.00) = 979887.96",
+      "formula": "min(1007281.44, 1050000.00) = 1007281.44",
       "note": null
     },
     "tax_rate": {
@@ -234,10 +162,10 @@
       "note": "Default Travis County combined property tax rate (2.0%)"
     },
     "est_annual_savings": {
-      "value": 1402.24,
+      "value": 854.37,
       "tag": "CALCULATED",
       "source_url": null,
-      "formula": "(1050000.00 - 979887.96) * 0.02 = 1402.24",
+      "formula": "(1050000.00 - 1007281.44) * 0.02 = 854.37",
       "note": null
     },
     "worth_filing": true,
@@ -245,85 +173,435 @@
     "homestead_cap_note": "Proposed appraised value ($980,000.00) exceeds 110% of last year's appraised value ($850,000.00 x 1.10 = $935,000.00). Verify Texas Tax Code Sec. 23.23 homestead cap application with TCAD."
   },
   "verifier_issues": [
-    "6 of 8 comps differ from subject sqft by more than 20%, so the median price per sqft is weakly supported.",
-    "3604 Wilson St sold Dec 30, 2024, more than 12 months ago.",
-    "1105 Upland Dr is in zip 78741, outside the subject's 78704 area, and its sqft is about 17.5% below subject's.",
-    "2112 Matterhorn Ln sqft is about 19% above subject's, close to the 20% limit.",
-    "Source shows the subject 1507 Alameda Dr sold Nov 5, 2025 for $784,900, well below the $1,050,000 proposed market value."
+    "Agent output was empty; no evidence, addresses, or reasoning could be extracted.",
+    "Judge did not match candidate comp addresses; retained all verified comps."
   ],
   "protest": {
-    "summary": "Protest of the proposed TCAD market value of $1,050,000 for 1507 Alameda Dr, Austin, TX 78704. The median price per sqft of 8 verified comparable sales is $579.13. Applied to the subject's 1,692 sqft, that indicates $979,887.96, which is the requested value. The estimated annual tax savings are $1,402.24 at an assumed 2.0% combined rate. A homestead cap issue should also be verified.",
-    "grounds": "1) Over market value (Texas Tax Code Sec. 41.41): the proposed market value of $1,050,000 exceeds the $979,887.96 indicated by the median price per sqft ($579.13) of 8 verified comparable sales multiplied by the subject's 1,692 sqft. A listing source also reports that the subject sold Nov 5, 2025 for $784,900. 2) Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3)): the proposed value exceeds the value of comparable properties when they are appraised at the same median price per sqft, so the subject is not appraised equally with similar properties. The owner requests TCAD's own equity comparables for review.",
+    "summary": "Protest of the proposed 2026 TCAD values for 1507 Alameda Dr, Austin, TX 78704 (proposed market value $1,050,000; proposed appraised value $980,000). Four verified Travis Heights comparable sales have a median of $595.32/sqft. Applied to the subject's 1,692 sqft, that gives an indicated value of $1,007,281.44, which is the requested market value. The subject's own Nov 5, 2025 sale (last list price $784,900), creek-corridor location, nearby I-35 construction, and flat-to-declining Austin market data support the protest. Cautions: (1) The requested market value is above the $980,000 proposed appraised value, so the estimated $854.37 annual savings (assumes an unverified 2.0% rate) may not materialize if the appraised value is what gets taxed. The homestead cap issue is the stronger lever: $980,000 exceeds the $935,000 cap figure ($850,000 x 1.10). (2) Third-party tax-history figures ($795,340 for 2026, $892,661 for 2025) conflict with the notice values, so verify against the official TCAD notice. (3) The 502 Sunset Cir sold price differs by source, and the 1112 Mission Rdg price may be list-based. Expect TCAD to question both. (4) The listed sale dates for 502 Sunset Cir (2026-09-15) and the other 2026 comps should be confirmed against the valuation date. Lot size was not available from public records; attach your official TCAD Notice of Appraised Value when filing.",
+    "grounds": "1) Over market value (Texas Tax Code Sec. 41.41): the proposed market value of $1,050,000 exceeds the subject's market value. Four verified Travis Heights sales indicate $1,007,281.44 (median $595.32/sqft x 1,692 sqft). The subject's own sale on Nov 5, 2025 followed a last list price of $784,900, and Austin-area market data for December 2025 show flat-to-declining prices. 2) Unequal appraisal (Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3)): the subject is appraised higher than the median value per square foot of comparable Travis Heights properties ($595.32/sqft). Condition and location factors that reduce value include the 1960 build year, proximity to the Blunn Creek corridor (floodplain status unconfirmed), listing language marketing the home as a build-new-or-renovate opportunity, and ongoing I-35 construction. 3) Homestead cap: the proposed appraised value of $980,000 exceeds $935,000 ($850,000 x 1.10), so TCAD should verify application of Texas Tax Code Sec. 23.23.",
     "talking_points": [
-      "Median price per sqft of 8 verified comparable sales is $579.13; times 1,692 sqft gives $979,887.96, versus TCAD's proposed market value of $1,050,000.",
-      "A listing source reports the subject itself sold Nov 5, 2025 for $784,900, well below the $1,050,000 proposed market value. Bring documentation of this sale to the hearing.",
-      "The two closest-fit comps are 1105 Upland Dr ($376.07/sqft, 1,396 sqft) and 2112 Matterhorn Ln ($668.32/sqft, 2,020 sqft). Both sold in late 2025 and bracket the $579.13 median. Be candid that 6 of 8 comps differ from the subject's size by more than 20%.",
-      "Unequal appraisal (Sec. 41.43(b)(3)): ask the appraiser for TCAD's equity comparables and compare their per-sqft appraisals to the subject's. The subject's 1,692 sqft comes from Redfin, not TCAD. Ask TCAD to confirm its recorded sqft, and note that year built and lot size were not available from public records.",
-      "Homestead cap: the proposed appraised value of $980,000.00 exceeds 110% of last year's $850,000.00 ($935,000.00). Ask the appraiser to confirm that the Sec. 23.23 cap was applied correctly."
+      "Four verified Travis Heights sales (502 Sunset Cir, 1112 Mission Rdg, 1701 Alameda Dr, 1304 Travis Heights Blvd) have a median of $595.32/sqft. Applied to 1,692 sqft, that is $1,007,281.44, below the proposed market value of $1,050,000.",
+      "The subject's own sale is the best market evidence. Redfin shows it sold on Nov 5, 2025 after being listed at $784,900. Be ready for TCAD to say the actual sale price was not disclosed, and ask the appraiser to pull the MLS sale price.",
+      "The homestead cap is the strongest lever. The proposed appraised value of $980,000 is above $935,000 ($850,000 x 1.10). Ask the appraiser to verify the Sec. 23.23 cap calculation. Your tax savings depend on the appraised value, not only the market value.",
+      "Market trends do not support a large increase. Austin MSA December 2025 median price was $435K, down 3% YoY, with 4.2 months of inventory, 88 average days on market, and homes selling for about 90% of original list price. City of Austin single-family median was $584,900, down 4.1% YoY.",
+      "Condition and location adjustments: the home was built in 1960, sits across from the Blunn Creek Greenbelt (floodplain status not confirmed; check ATXFloodPro and FEMA NFHL before the hearing), and was marketed as 'Build new or renovate existing home.' Neighborhood I-35 construction (a $4.5 billion project with staging through 2033) adds disruption. Expect TCAD to cite the Compass listing's remodeled kitchen, so bring photos or repair estimates for any real defects."
     ],
-    "how_to_file": "File through the TCAD online portal, or submit Texas Comptroller Form 50-132 (Notice of Protest) to the Travis Central Appraisal District. The deadline is May 15 or 30 days after the notice of appraised value was delivered, whichever is later. Check the boxes for over market value and unequal appraisal, request an informal hearing with a TCAD appraiser, and attach the official TCAD Notice of Appraised Value, the comparable sales table, and documentation of the Nov 5, 2025 sale.",
-    "full_text_markdown": "# Notice of Protest\n\n**To:** Travis Central Appraisal District / Appraisal Review Board\n**Property:** 1507 Alameda Dr, Austin, TX 78704\n**Proposed market value:** $1,050,000.00 | **Proposed appraised value:** $980,000.00\n\nI protest the appraisal of this property under Texas Tax Code Sec. 41.41 on two grounds: **(1) over market value**, and **(2) unequal appraisal** (Sec. 41.41 and Sec. 41.43(b)(3)).\n\n## Subject Property\n1,692 sqft, 2 bed, 2 bath (Redfin; not from TCAD). Year built and lot size were not available from public records. I will attach the official TCAD Notice of Appraised Value.\n\n## Verified Comparable Sales\n| Address | Sold | Price | Sqft | $/sqft | Note |\n|---|---|---|---|---|---|\n| 1105 Upland Dr, 78741 | 2025-10-01 | $525,000 | 1,396 | $376.07 | Different zip |\n| 2112 Matterhorn Ln, 78704 | 2025-12-12 | $1,350,000 | 2,020 | $668.32 | Larger than subject |\n| 3604 Wilson St, 78704 | 2024-12-30 | $649,000 | 1,308 | $496.18 | Older sale; smaller |\n| 1121 Reagan Ter, 78704 | 2025-11-05 | $895,000 | 1,242 | $720.61 | Smaller |\n| 2702 Little John Ln, 78704 | 2025-10-23 | $545,000 | 1,072 | $508.40 | Smaller |\n| 2404 Euclid Ave, 78704 | 2025-04-25 | $610,000 | 1,050 | $580.95 | Smaller |\n| 63 Navasota St, 78702 | 2025-06-27 | $575,000 | 996 | $577.31 | Different zip; smaller |\n| 3203 Dolphin Dr, 78704 | 2025-10-22 | $639,000 | 977 | $654.04 | Smaller |\n\nSix of the eight comparables differ from the subject's size by more than 20%. I ask the ARB to give the most weight to the first two, which bracket the median.\n\n## Calculation\nMedian price per sqft of the 8 comparables: **$579.13**\n$579.13 x 1,692 sqft = **$979,887.96**\n\n## Additional Evidence\nA listing source reports that the subject sold Nov 5, 2025 for $784,900, well below the $1,050,000 proposed market value. Documentation will be provided at the hearing.\n\n## Homestead Cap Note\nThe proposed appraised value of $980,000.00 exceeds 110% of last year's appraised value ($850,000.00 x 1.10 = $935,000.00). Please verify the application of the Texas Tax Code Sec. 23.23 homestead cap.\n\n## Requested Value\nI request that the market value be reduced to **$979,887.96**. At an assumed 2.0% combined tax rate, this would save an estimated $1,402.24 per year. I also request TCAD's equity comparables and an informal hearing."
+    "how_to_file": "File through the TCAD online portal, or submit Texas Comptroller Form 50-132 (Notice of Protest) to the Travis Central Appraisal District. The deadline is May 15 or 30 days after the appraisal notice was delivered, whichever is later. Lot size was not available from public records, so attach your official TCAD Notice of Appraised Value, along with this letter and the comparable sale sources, when you file. Check the 502 Sunset Cir sale date against the valuation date, and verify the floodplain status of the parcel before your informal hearing.",
+    "full_text_markdown": "**Travis Central Appraisal District**\n**Re: Notice of Protest, 1507 Alameda Dr, Austin, TX 78704**\nAccount/Property ID: [homeowner to insert from TCAD notice]\n\nTo the Appraisal Review Board and Chief Appraiser:\n\nI protest the proposed values for the above property (market value $1,050,000; appraised value $980,000) on two grounds: (1) the market value is over market value, Texas Tax Code Sec. 41.41; and (2) the property is unequally appraised, Texas Tax Code Sec. 41.41 and Sec. 41.43(b)(3).\n\n**Subject:** 1,692 sqft, 2 bed / 2 bath, built 1960, Travis Heights. Lot size was not available from public records I reviewed. I will submit my official TCAD Notice of Appraised Value with my filing.\n\n**Comparable sales (Travis Heights / 78704)**\n\n| Address | Sold | Sqft | Bed/Bath | Price | $/sqft |\n|---|---|---|---|---|---|\n| 502 Sunset Cir | 2026-09-15 | 1,609 | 3/2 | $700,435 | $435.32 |\n| 1112 Mission Rdg | 2026-05-21 | 1,379 | 3/2 | $775,000 | $562.00 |\n| 1701 Alameda Dr | 2026-06-11 | 2,068 | 3/2.5 | $1,300,000 | $628.63 |\n| 1304 Travis Heights Blvd | 2026-06-15 | 1,584 | 3/2 | $1,349,000 | $851.64 |\n\n**Calculation:** median $/sqft = $595.32. $595.32 x 1,692 sqft = **$1,007,281.44**.\n\n**Additional evidence:**\n- The subject sold Nov 5, 2025 after being listed at $784,900 (Redfin).\n- The home is across from the Blunn Creek Greenbelt. Its floodplain status was not confirmed from public records.\n- Listing language marketed the home as a build-new-or-renovate opportunity.\n- Nearby I-35 reconstruction ($4.5 billion project, with staging through 2033) affects Travis Heights.\n- Austin MSA December 2025 median price was $435K, down 3% Y"
   },
   "sources": [
-    {
-      "title": "1507 Alameda Dr, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826"
-    },
-    {
-      "title": "1318 Bonham Ter, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/1318-Bonham-Ter-78704/home/31618330"
-    },
-    {
-      "title": "2601 Rock Terrace Dr, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/2601-Rock-Terrace-Dr-78704/home/31201493"
-    },
-    {
-      "title": "506 Krebs Ln, Austin, TX 78704 | Redfin",
-      "url": "https://www.redfin.com/TX/Austin/506-Krebs-Ln-78704/home/31704998"
-    },
-    {
-      "title": "1507 Alameda Dr, Austin, TX 78704 | Zillow",
-      "url": "https://www.zillow.com/homedetails/1507-Alameda-Dr-Austin-TX-78704/29458882_zpid"
-    },
     {
       "title": "1507 Alameda Dr, Austin, TX 78704 | Realtor.com\u00ae",
       "url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353"
     },
     {
-      "title": "1407 Alameda Dr, Austin, TX 78704 | Zillow",
-      "url": "https://www.zillow.com/homedetails/1407-Alameda-Dr-Austin-TX-78704/29458855_zpid"
+      "title": "502 SUNSET CIR, AUSTIN, TX 78704",
+      "url": "https://www.tophap.com/homes/details/502-SUNSET-CIR-AUSTIN-TX-78704/167202491"
     },
     {
-      "title": "Recently Sold Homes in 78704 - 810 Transactions | Zillow",
-      "url": "https://www.zillow.com/austin-tx-78704/sold"
+      "title": "Recently Sold Travis Heights, Austin Real Estate & Homes - pg 2",
+      "url": "https://www.homes.com/austin-tx/travis-heights-neighborhood/sold/p2"
     },
     {
-      "title": "Recently Sold Homes in Zilker Austin - 155 Transactions | Zillow",
-      "url": "https://www.zillow.com/zilker-austin-tx/sold"
+      "title": "1112 Mission Rdg, Austin, TX 78704",
+      "url": "https://www.redfin.com/TX/Austin/1112-Mission-Rdg-78704/home/31618081"
     },
     {
-      "title": "Recently Sold Homes in Barton Hills Austin - 151 Transactions | Zillow",
-      "url": "https://www.zillow.com/barton-hills-austin-tx/sold"
+      "title": "1701 Alameda DR, Austin, TX 78704 | Travis Heights | MLS 5282070 | Urbanspace",
+      "url": "https://www.urbanspacerealtors.com/homes/1701-alameda-dr-austin-tx-78704-09ca587c207b384c06325ccaefbd610c"
     },
     {
-      "title": "Recently Sold Homes in Travis Heights Austin - 1716 Transactions | Zillow",
-      "url": "https://www.zillow.com/travis-heights-austin-tx/sold/15_p"
+      "title": "1507 Alameda Dr, Austin, TX 78704 - Movoto",
+      "url": "https://www.movoto.com/austin-tx/1507-alameda-dr-austin-tx-78704/pid_8ii0bh54nh"
     },
     {
-      "title": "Austin, TX Recently Sold Homes | Redfin",
-      "url": "https://www.redfin.com/city/30818/TX/Austin/recently-sold"
+      "title": "Recently Sold Real Estate & Homes near Trinity Episcopal School Of Austin, West Lake Hills - pg 3 - Homes.com",
+      "url": "https://www.homes.com/west-lake-hills-tx/trinity-episcopal-school-of-austin-school/s-lfx260e9lbd7h/sold/p3"
     },
     {
-      "title": "Recently Sold Homes in 78704, TX - Redfin",
-      "url": "https://www.redfin.com/zipcode/78704/recently-sold"
+      "title": "502 Sunset CIR Home for Sale in Austin, TX | Homecity Real Estate",
+      "url": "https://www.homecity.com/property-search/detail/44/2416431/502-sunset-cir-austin-tx-78704"
     },
     {
-      "title": "Recently Sold Homes in 78704, TX | Realtor.com\u00ae",
-      "url": "https://www.realtor.com/realestateandhomes-search/78704/show-recently-sold"
+      "title": "1112 Mission Rdg, Austin, TX 78704 - MLS# 4669301 - Coldwell Banker",
+      "url": "https://www.coldwellbanker.com/tx/austin/1112-mission-rdg/lid-P00800000H7w1ujRg8UAnTJscLQIRz4W4rKebJH2"
     },
     {
-      "title": "Recently Sold Homes in Austin TX - 14591 Transactions | Zillow",
-      "url": "https://www.zillow.com/austin-tx/sold"
+      "title": "1507 Alameda Dr, Austin, TX 78704",
+      "url": "https://www.compass.com/homedetails/1507-Alameda-Dr-Austin-TX-78704/1FUJLB_pid"
+    },
+    {
+      "title": "South Austin 78704 Neighborhood Guide | LRG Realty",
+      "url": "https://lrgrealty.com/lrg-blog/south-austin-neighborhood-guide"
+    },
+    {
+      "title": "Travis Heights, Austin: Lots, Blunn Creek and City Rules",
+      "url": "https://austinhomeshq.com/market-guides/travis-heights"
+    },
+    {
+      "title": "Travis Heights-Fairview Park Historic District - THC Atlas - Texas.gov",
+      "url": "https://atlas.thc.texas.gov/NR/pdfs/100006796/100006796.pdf"
+    },
+    {
+      "title": "I-35 Expansion: Transforming Texas Infrastructure and Boosting Economic Growth \u2014 Beck Reit Commercial",
+      "url": "https://beckreitcre.com/east-austin-i-35-expansion"
+    },
+    {
+      "title": "Transportation Impacts | Downtown Austin Alliance",
+      "url": "https://downtownaustin.com/getting-around/transportation-impacts"
+    },
+    {
+      "title": "1507 Alameda Dr, Austin, TX 78704 | Redfin",
+      "url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826"
+    },
+    {
+      "title": "Austin Housing Market Report December 2025",
+      "url": "https://www.realtyaustin.com/blog/austin-housing-market-report-december-2025"
+    },
+    {
+      "title": "December 2024 Central Texas Housing Market Report",
+      "url": "https://www.chrisandersonaustin.com/blog/december-2024-central-texas-housing-market-report"
+    },
+    {
+      "title": "The Austin Report \ud83e\udd20 on Instagram: \"\ud83c\udfe1 Austin Housing Market Drops the \u201cUrgency\u201d Heading Into a More Stable 2026 \ud83d\udcca \ud83d\udcc4 Comment \u201cREPORT\u201d if \u2026\"",
+      "url": "https://www.instagram.com/p/DT7611DE7zd"
+    },
+    {
+      "title": "Austin Market Report: December 2025 | Keenan Group",
+      "url": "https://thekeenangroup.com/the-source/austin-luxury-market-december-2025"
+    },
+    {
+      "title": "Central Texas Housing Report - 2025 Year End Wrap Up | Austin Texas Real Estate",
+      "url": "https://www.youtube.com/watch?v=3HHU60KmLmQ"
     }
-  ]
+  ],
+  "war_room": {
+    "plan": "TCAD's proposed $1,050,000 market value works out to about $620/sqft for a 1960-built, 2-bed/2-bath, 1,692 sqft home in 78704. We will attack it on three fronts: lower $/sqft comparable sales, age-related and location-related defects, and a flat-to-declining Austin and 78704 market as of Jan 1. We will also challenge the homestead cap: the proposed $980,000 appraised value is a 15.3% jump from last year's $850,000, above the 10% cap limit of $935,000, so we must confirm whether TCAD added new improvements or misapplied the cap.",
+    "evidence": [
+      {
+        "agent": "comps_hunter",
+        "claim": "Subject lot size is 5,092 sqft, built 1960, 1,692 sqft, 2 baths, Travis Heights. This is from third-party listing data, not the TCAD site directly.",
+        "value_impact": "neutral",
+        "number": 5092,
+        "source_url": "https://www.movoto.com/austin-tx/1507-alameda-dr-austin-tx-78704/pid_8ii0bh54nh",
+        "quote": "1507 Alameda Dr is a 2 baths, 1692 Sqft house built in 1960 on a 5092 Sqft lot",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "The 2026 appraisal-district split for the subject is land $655,327 and improvements $140,013, for a total of $795,340. Land is about 82% of the total, so land value drives the assessment. This is from Realtor.com's tax history, not TCAD directly.",
+        "value_impact": "neutral",
+        "number": "Land $655,327 / Improvement $140,013 / Total $795,340",
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
+        "quote": "| 2026 | $16,276 | $795,340 | = | $655,327 | + | $140,013 |",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "The 2025 split was land $524,262 and improvements $368,399, for a total of $892,661. Land rose about 25% and improvements fell about 62% year over year.",
+        "value_impact": "neutral",
+        "number": "Land $524,262 / Improvement $368,399 / Total $892,661",
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
+        "quote": "| 2025 | $17,690 | $892,661 | = | $524,262 | + | $368,399 |",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "The subject itself sold Nov 5, 2025, 20 days after listing at $784,900 ($464/sqft). The sale price was not disclosed. This is far below the $620.57/sqft figure in the brief.",
+        "value_impact": "lower",
+        "number": 784900,
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
+        "quote": "Oct 15, 2025 Listed UnlockMLS$784,900$464/sqft",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "The subject's sale listing marketed it to builders and investors as a build-new-or-renovate opportunity. This suggests dated condition and land-driven value. A different Compass description of the same address mentions a remodeled kitchen, so condition needs verification. The homes.com page also shows conflicting sqft and year-built data, which I disregarded.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://www.homes.com/west-lake-hills-tx/trinity-episcopal-school-of-austin-school/s-lfx260e9lbd7h/sold/p3",
+        "quote": "Build new or renovate existing home.",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "502 Sunset Cir is a 1958 single-story home on a 0.265-acre cul-de-sac lot, marketed as needing updates. At $700,435 it is about $435/sqft, well below the subject's $620.57/sqft. Redfin and Compass list a $799,000 list price ($496/sqft), so the sold price differs by source.",
+        "value_impact": "lower",
+        "number": 435,
+        "source_url": "https://www.homecity.com/property-search/detail/44/2416431/502-sunset-cir-austin-tx-78704",
+        "quote": "Tons of potential to make this property your own!",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "1112 Mission Ridge is a 1950 mid-century home (2 bed/1 bath main house plus a 1/1 guest cottage) with a 'future potential' pitch. It sold May 21, 2026 after a $775,000 list price. The sold price was not shown, so $562/sqft is list-based. That is below $620.57/sqft.",
+        "value_impact": "lower",
+        "number": 562,
+        "source_url": "https://www.coldwellbanker.com/tx/austin/1112-mission-rdg/lid-P00800000H7w1ujRg8UAnTJscLQIRz4W4rKebJH2",
+        "quote": "Price per Sq. Ft: $562 per Sq. Ft.",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "Comp 502 Sunset Cir, Austin, TX 78704 sold for $700,435 (1609 sqft, $435.32/sqft)",
+        "value_impact": "lower",
+        "number": 700435.0,
+        "source_url": "https://www.tophap.com/homes/details/502-SUNSET-CIR-AUSTIN-TX-78704/167202491",
+        "quote": "502 Sunset Cir, Austin, TX last sold on Sep 15, 2026 for $700,435",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "Comp 1304 Travis Heights Blvd, Austin, TX 78704 sold for $1,349,000 (1584 sqft, $851.64/sqft)",
+        "value_impact": "lower",
+        "number": 1349000.0,
+        "source_url": "https://www.homes.com/austin-tx/travis-heights-neighborhood/sold/p2",
+        "quote": "1304 Travis Heights Blvd, Austin, TX 78704. $1,349,000. Sold Jun 15, 2026.",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "Comp 1112 Mission Rdg, Austin, TX 78704 sold for $775,000 (1379 sqft, $562.00/sqft)",
+        "value_impact": "lower",
+        "number": 775000.0,
+        "source_url": "https://www.redfin.com/TX/Austin/1112-Mission-Rdg-78704/home/31618081",
+        "quote": "sold on May 21, 2026 after being listed at $775000",
+        "judge_score": 1
+      },
+      {
+        "agent": "comps_hunter",
+        "claim": "Comp 1701 Alameda Dr, Austin, TX 78704 sold for $1,300,000 (2068 sqft, $628.63/sqft)",
+        "value_impact": "lower",
+        "number": 1300000.0,
+        "source_url": "https://www.urbanspacerealtors.com/homes/1701-alameda-dr-austin-tx-78704-09ca587c207b384c06325ccaefbd610c",
+        "quote": "Price $1,300,000",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The listing says the home sits directly across from the Blunn Creek Greenbelt and Little Stacy Park. That puts it close to a spring-fed creek corridor. I did not confirm the parcel's FEMA or City floodplain status, so run it on ATXFloodPro and FEMA NFHL.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://www.compass.com/homedetails/1507-Alameda-Dr-Austin-TX-78704/1FUJLB_pid",
+        "quote": "Perfectly situated across from Blunn Creek Greenbelt and Little Stacy Park",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "A local guide says flood risk along Blunn Creek needs careful lot selection. This is general neighborhood context, not a parcel-specific FEMA determination.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://lrgrealty.com/lrg-blog/south-austin-neighborhood-guide",
+        "quote": "Flood risk along Blunn Creek and Bouldin Creek requires careful lot selection",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "A Travis Heights market guide says creek-side lots call for a floodplain lookup. This supports checking the parcel's floodplain and flood-insurance status. It does not show that the parcel is in a floodplain.",
+        "value_impact": "neutral",
+        "number": null,
+        "source_url": "https://austinhomeshq.com/market-guides/travis-heights",
+        "quote": "Creek-side lots call for a floodplain lookup",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "Blunn Creek is a permanent spring-fed stream running through the center of the Travis Heights district, and Little Stacy Park sits at a horseshoe bend of the creek. That confirms the creek runs near Alameda Dr.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://atlas.thc.texas.gov/NR/pdfs/100006796/100006796.pdf",
+        "quote": "Blunn Creek, a permanent spring-fed stream that runs north-south through the center of the district",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The I-35 Capital Express Central project is a roughly $4.5B, multi-year rebuild of I-35 through central Austin. Neighborhood-level construction disruption and noise from it will continue for years. Travis Heights is bounded by I-35 on the east.",
+        "value_impact": "lower",
+        "number": "$4.5 billion",
+        "source_url": "https://beckreitcre.com/east-austin-i-35-expansion",
+        "quote": "TxDOT's $4.5 billion Capital Express Central will remove I-35's raised lanes, lower the road, add new lanes",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "Reconstruction of the Riverside Drive bridge over I-35 is under way, with frontage-road traffic shifts. Riverside Drive is an arterial on the edge of the Travis Heights area.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://downtownaustin.com/getting-around/transportation-impacts",
+        "quote": "crews begin reconstruction of the Riverside Drive bridge over I-35",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "Lady Bird Lake trail access near I-35 is restricted by construction. Staging and waterway limits last through 2033, which points to a long construction horizon.",
+        "value_impact": "lower",
+        "number": "2033",
+        "source_url": "https://downtownaustin.com/getting-around/transportation-impacts",
+        "quote": "The parking lot under the I-35 bridge will be closed for materials and equipment staging through 2033.",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "Austin's Congress Avenue Urban Design Initiative runs from Jan 2026 through Summer 2027. It adds construction disruption on the Congress corridor, which borders Travis Heights.",
+        "value_impact": "lower",
+        "number": "Jan 2026 - Summer 2027",
+        "source_url": "https://downtownaustin.com/getting-around/transportation-impacts",
+        "quote": "Construction will begin January 2026 and continue through Summer 2027.",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The appraisal district lists the home as built in 1960, so it is about 66 years old. Original-era systems and older materials are plausible at that age. Realtor.com shows 18 permits recorded since 1985, so the permit history needs to be pulled and reviewed. Do not assume there were no major-system permits.",
+        "value_impact": "lower",
+        "number": "18 permits",
+        "source_url": "https://www.realtor.com/realestateandhomes-detail/1507-Alameda-Dr_Austin_TX_78704_M86629-92353",
+        "quote": "18 permits",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "A neighborhood guide flags age-related defect risks for older Travis Heights homes: cast-iron drains, old wiring and foundation settling. These are generic risks, not findings for this property. This 1960 home is just outside the guide's 'pre-1960' group.",
+        "value_impact": "lower",
+        "number": null,
+        "source_url": "https://lrgrealty.com/lrg-blog/south-austin-neighborhood-guide",
+        "quote": "Cast iron drain lines, original knob-and-tube wiring, and pier-and-beam settling are common.",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The listing describes a terraced backyard, which suggests a sloped lot. The property also has alley access. The listing also mentions a remodeled kitchen, which offsets any dated-interior argument.",
+        "value_impact": "neutral",
+        "number": null,
+        "source_url": "https://www.compass.com/homedetails/1507-Alameda-Dr-Austin-TX-78704/1FUJLB_pid",
+        "quote": "The terraced backyard is a peaceful escape with a koi pond, fountain, and lush greenery, plus the bonus of alley access.",
+        "judge_score": 1
+      },
+      {
+        "agent": "defects_hunter",
+        "claim": "The subject sold on Nov 5, 2025, with a last list price of $784,900 and 20 days on market. This is below the 2026 appraisal-district market value of about $892,661. It is the strongest market-based evidence for a protest.",
+        "value_impact": "lower",
+        "number": "$784,900",
+        "source_url": "https://www.redfin.com/TX/Austin/1507-Alameda-Dr-78704/home/31616826",
+        "quote": "sold on Nov 5, 2025 after being listed at $784900",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Austin MSA (ABoR/Unlock MLS) December 2025: median home price $435K, down 3% YoY. This is the Jan 1, 2026 snapshot, and it contradicts a roughly +15% appraisal increase.",
+        "value_impact": "lower",
+        "number": "-3% YoY; $435K",
+        "source_url": "https://www.realtyaustin.com/blog/austin-housing-market-report-december-2025",
+        "quote": "The median home price reached $435K, declining 3% year-over-year and rising 1% month-over-month.",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Austin MSA December 2025: months of inventory rose to 4.2, up 0.4 from a year earlier. That is more supply and softer pricing leverage for sellers.",
+        "value_impact": "lower",
+        "number": "4.2 months (+0.4 YoY)",
+        "source_url": "https://www.realtyaustin.com/blog/austin-housing-market-report-december-2025",
+        "quote": "Housing supply stood at 4.2 months, 0.4 months higher than a year ago and 2.1 months higher than November.",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Austin MSA December 2025: average days on market were 88, up 7 days YoY. Active listings rose 9% YoY to 10,372.",
+        "value_impact": "lower",
+        "number": "88 days (+7 YoY)",
+        "source_url": "https://www.realtyaustin.com/blog/austin-housing-market-report-december-2025",
+        "quote": "Homes spent an average of 88 days on market, up 7 days compared to last year and up 9 days from November.",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Austin MSA December 2025: homes sold for about 90% of the original list price on average, which indicates sizeable negotiated discounts.",
+        "value_impact": "lower",
+        "number": "90% of original list",
+        "source_url": "https://www.realtyaustin.com/blog/austin-housing-market-report-december-2025",
+        "quote": "selling for an average of 90% of the original list price",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Prior-year baseline, Austin MSA December 2024 (ABoR): median price $450,000, only +1.4% YoY, with 3.8 months of inventory. This is stagnation, not a 15% jump.",
+        "value_impact": "lower",
+        "number": "$450,000 (+1.4% YoY); 3.8 months inventory",
+        "source_url": "https://www.chrisandersonaustin.com/blog/december-2024-central-texas-housing-market-report",
+        "quote": "$450,000 \u2013 Median price for residential homes, 1.4% more than December 2023.",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Prior-year baseline, Austin MSA December 2024: average close-to-list ratio was 92.2%, versus 91.6% in December 2023.",
+        "value_impact": "neutral",
+        "number": "92.2%",
+        "source_url": "https://www.chrisandersonaustin.com/blog/december-2024-central-texas-housing-market-report",
+        "quote": "92.2% \u2013 Average close to list price, compared to 91.6% in December 2023.",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Austin MSA full-year 2025 (Unlock MLS): median price $435,000, down 2.4% YoY.",
+        "value_impact": "lower",
+        "number": "-2.4% YoY; $435,000",
+        "source_url": "https://www.instagram.com/p/DT7611DE7zd",
+        "quote": "Median home price: $435,000 \u2013 Down 2.4% year-over-year",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "City of Austin December 2025 (Unlock MLS, all property types): median price $550,000, down 0.6% YoY. Inventory was 4.0 months and close-to-list was 90.9%. That is flat to down, not +15%.",
+        "value_impact": "lower",
+        "number": "$550,000 (-0.6% YoY); 4.0 months; 90.9%",
+        "source_url": "https://www.instagram.com/p/DT7611DE7zd",
+        "quote": "Median price: $550,000 (-0.6% YoY)",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "City of Austin single-family December 2025 (ABoR MLS via Keenan Group): median sales price $584,900, down 4.1% YoY. Months of supply were 3.18 and $/sqft was $339.",
+        "value_impact": "lower",
+        "number": "$584,900 (-4.1% YoY); $339/sqft",
+        "source_url": "https://thekeenangroup.com/the-source/austin-luxury-market-december-2025",
+        "quote": "Median sales price: $584,900 (-4.1% year-over-year)",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "City of Austin December 2025: 54% of listings had price drops and the list-to-close ratio was 91.38%.",
+        "value_impact": "lower",
+        "number": "54% price drops; 91.38% list-to-close",
+        "source_url": "https://thekeenangroup.com/the-source/austin-luxury-market-december-2025",
+        "quote": "the high frequency of price drops (54%) and a list-to-close ratio of 91.38% mean buyers still have significant negotiating power",
+        "judge_score": 1
+      },
+      {
+        "agent": "market_hunter",
+        "claim": "Travis and Williamson counties 2025 resale: median price flat at $475,000 and average $/sqft down 2.7% to $285. This shows no appreciation versus 2024.",
+        "value_impact": "lower",
+        "number": "$475,000 flat; $285/sqft (-2.7%)",
+        "source_url": "https://www.youtube.com/watch?v=3HHU60KmLmQ",
+        "quote": "The median price of a resale home remained flat at $475,000, the average price increased 1.2%. to $628,770",
+        "judge_score": 1
+      }
+    ],
+    "attacks": [],
+    "verdict": {
+      "kept_comp_addresses": [
+        "502 Sunset Cir, Austin, TX 78704",
+        "1304 Travis Heights Blvd, Austin, TX 78704",
+        "1112 Mission Rdg, Austin, TX 78704",
+        "1701 Alameda Dr, Austin, TX 78704"
+      ],
+      "win_probability_low": 30,
+      "win_probability_high": 60,
+      "reasoning": ""
+    },
+    "stats": {
+      "tool_calls": 29,
+      "pages_read": 119,
+      "agents": 6,
+      "seconds": 332.08
+    }
+  }
 }

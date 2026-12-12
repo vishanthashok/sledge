@@ -99,14 +99,16 @@ class NoticeInput(BaseModel):
 
 
 class SledgeRequest(BaseModel):
-    address: str
+    address: str = ""
     notice: Optional[NoticeInput] = None
     tax_rate: Optional[float] = None
+    demo: Optional[str] = None
     mode: RunMode = "linear"
 
 
 class SubjectProperty(BaseModel):
     address: str
+    property_id: Optional[Union[Value, str]] = None
     sqft: Value = Field(default_factory=Value.not_found)
     year_built: Value = Field(default_factory=Value.not_found)
     beds: Value = Field(default_factory=Value.not_found)
@@ -139,6 +141,7 @@ class Analysis(BaseModel):
     worth_filing: bool
     homestead_cap_flag: bool
     homestead_cap_note: Optional[str] = None
+    win_probability_band: Optional[str] = None
 
 
 class ProtestDraft(BaseModel):
@@ -194,14 +197,66 @@ class WarRoomResult(BaseModel):
     stats: WarRoomStats
 
 
+class FilingDeskItem(BaseModel):
+    value: Optional[str] = None
+    source_url: Optional[str] = None
+    note: Optional[str] = None
+
+
+class FilingDesk(BaseModel):
+    property_id: Optional[str] = None
+    online_protest_url: Optional[Union[FilingDeskItem, str]] = None
+    online_protest_source_url: Optional[str] = None
+    mailing_address: Optional[Union[FilingDeskItem, str]] = None
+    mailing_address_source_url: Optional[str] = None
+    deadline: Optional[Union[FilingDeskItem, str]] = None
+    deadline_date: Optional[str] = None
+    deadline_source_url: Optional[str] = None
+    source_url: Optional[str] = None
+
+
+HearingPreference = Literal["in_person", "phone", "affidavit"]
+
+
+class PacketOwnerInfo(BaseModel):
+    full_name: str = ""
+    mailing_address: str = ""
+    phone: str = ""
+    email: str = ""
+    hearing_preference: HearingPreference = "in_person"
+
+
 class SledgeResult(BaseModel):
     subject: SubjectProperty
     comps: list[Comp]
     analysis: Analysis
+    defects: Optional[list[str]] = None
     verifier_issues: list[str]
     protest: ProtestDraft
     sources: list[SourceItem]
+    filing_desk: Optional[FilingDesk] = None
     war_room: Optional[WarRoomResult] = None
+
+
+class PacketRequest(BaseModel):
+    property_id: str = ""
+    owner: PacketOwnerInfo
+    result: SledgeResult
+
+
+class PacketSection(BaseModel):
+    title: str
+    pages: int
+    description: Optional[str] = None
+
+
+class PacketResponse(BaseModel):
+    filename: str
+    total_pages: int
+    sections: list[PacketSection]
+    pdf_url: Optional[str] = None
+    pdf_base64: Optional[str] = None
+    note: Optional[str] = None
 
 
 class ProgressEvent(BaseModel):

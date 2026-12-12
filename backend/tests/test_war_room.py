@@ -108,6 +108,7 @@ def test_war_room_fallback_to_linear_on_failure(monkeypatch: pytest.MonkeyPatch)
     async def fake_linear(req):
         yield ProgressEvent(step="subject", message="Linear fallback running")
         demo = json.loads((BACKEND_DIR / "data" / "demo-1.json").read_text(encoding="utf-8"))
+        demo.pop("war_room", None)
         yield ResultEvent(data=SledgeResult.model_validate(demo))
 
     monkeypatch.setattr("war_room.orchestrator._execute_war_room", boom)
