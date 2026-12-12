@@ -631,7 +631,8 @@ def build_deadline_ics(
         if m:
             clean_date = f"{m.group(1)}{m.group(2)}{m.group(3)}"
     if not clean_date:
-        year = datetime.now(timezone.utc).year
+        now = datetime.now(timezone.utc)
+        year = now.year + 1 if (now.month, now.day) > (5, 15) else now.year
         clean_date = f"{year}0515"
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

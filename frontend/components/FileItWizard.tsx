@@ -315,7 +315,7 @@ export default function FileItWizard({ result }: { result: SledgeResult }) {
         signature_confirmed: mailConfirmed,
       });
       setMailReceipt(resp);
-      if (resp.tracking_number) {
+      if (resp.status === "queued" && resp.tracking_number) {
         setSavedConfirmation(resp.tracking_number);
         setConfirmationInput(resp.tracking_number);
         try {
