@@ -22,8 +22,8 @@ export default function Hero({onSubmit}:{onSubmit:(r:SledgeRequest)=>void}){
     <div className="blueprint" aria-hidden="true"/>
     <div className="intro">
       <div className="eyebrow">Travis County <span>/</span> Texas</div>
-      <h1>Your appraisal is<br/>probably wrong.<br/><em>SLEDGE it.</em></h1>
-      <p>Travis County property tax protests, built by an AI war room.</p>
+      <h1>Start a new case</h1>
+      <p>Enter the property address as it appears on your notice.</p>
       <form onSubmit={submit}>
         <div className="switch">{(["linear","agent"] as const).map(m=><button key={m} type="button" aria-pressed={m===mode} onClick={()=>set(m)}>{m==="agent"?<><Network/> War Room</>:<><Zap/> Quick</>}</button>)}</div>
         <div className="search"><MapPin/><input name="address" aria-label="Property address" placeholder="Enter your home address" required pattern=".*\S.*" autoComplete="street-address"/><button className="primary">SLEDGE IT <ArrowRight/></button></div>
