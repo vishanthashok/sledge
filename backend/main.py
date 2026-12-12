@@ -35,7 +35,7 @@ _extra_origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", *_extra_origins],
-    allow_origin_regex=r"^https://.*\.vercel\.app$",
+    allow_origin_regex=r"^https://.*\.(vercel\.app|herokuapp\.com)$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -73,26 +73,56 @@ async def _stream_demo(slot: str) -> AsyncIterator[str]:
     yield _ndjson(ResultEvent(data=result).model_dump())
 
 
-async def _stream_sledge(req: SledgeRequest) -> AsyncIterator[str]:
+KEEPALIVE_INTERVAL_SECONDS = 10.0
+
+
+async def _produce_sledge_events(req: SledgeRequest, queue: asyncio.Queue[Optional[str]]) -> None:
     try:
         if req.demo in ("1", "2"):
             async for line in _stream_demo(req.demo):
-                yield line
+                await queue.put(line)
             return
 
         if not req.address or not req.address.strip():
-            yield _ndjson(ErrorEvent(message="Address is required.").model_dump())
+            await queue.put(_ndjson(ErrorEvent(message="Address is required.").model_dump()))
             return
 
         if req.mode == "agent":
             async for event in run_war_room_pipeline(req):
-                yield _ndjson(event.model_dump())
+                await queue.put(_ndjson(event.model_dump()))
             return
 
         async for event in run_live_pipeline(req):
-            yield _ndjson(event.model_dump())
+            await queue.put(_ndjson(event.model_dump()))
     except Exception as exc:
-        yield _ndjson(ErrorEvent(message=f"Unexpected pipeline error: {exc}").model_dump())
+        await queue.put(_ndjson(ErrorEvent(message=f"Unexpected pipeline error: {exc}").model_dump()))
+    finally:
+        await queue.put(None)
+
+
+async def _stream_sledge(req: SledgeRequest) -> AsyncIterator[str]:
+    queue: asyncio.Queue[Optional[str]] = asyncio.Queue()
+    producer = asyncio.create_task(_produce_sledge_events(req, queue))
+    # Emit an immediate newline so proxies like Heroku see the first byte immediately,
+    # and send periodic blank-line heartbeats to prevent 55s idle-stream disconnects.
+    yield "\n"
+    try:
+        while True:
+            try:
+                item = await asyncio.wait_for(queue.get(), timeout=KEEPALIVE_INTERVAL_SECONDS)
+            except asyncio.TimeoutError:
+                yield "\n"
+                continue
+            if item is None:
+                break
+            yield item
+    finally:
+        if not producer.done():
+            producer.cancel()
+            try:
+                await producer
+            except asyncio.CancelledError:
+                pass
 
 
 @app.get("/health")
@@ -105,6 +135,10 @@ async def run_sledge(req: SledgeRequest) -> StreamingResponse:
     return StreamingResponse(
         _stream_sledge(req),
         media_type="application/x-ndjson",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "X-Accel-Buffering": "no",
+        },
     )
 
 
