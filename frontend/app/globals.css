@@ -20,8 +20,8 @@ main{flex:1}
 nav,.row,.strip,.strip span,summary,.search,.logo,.switch{display:flex;align-items:center;gap:12px}
 nav{height:82px;justify-content:space-between}
 .row{flex-wrap:wrap}
-.logo,.logo:hover{padding:0;border:none;background:none;font-size:26px;font-weight:950;letter-spacing:-1.3px}
-.logo svg{background:var(--blue);color:var(--base);width:36px;height:36px;padding:6px;border-radius:6px;stroke-width:2.6}
+.logo,.logo:hover{padding:0;border:none;background:none;flex:none;width:204px}
+.logo img{display:block;width:100%;height:auto;filter:invert(1) hue-rotate(180deg)}
 small,.eyebrow,.totals{font:12px/1.5 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .eyebrow{display:flex;align-items:center;gap:13px;color:var(--blue);letter-spacing:.17em}
 .eyebrow:before{content:"";background:#89b7f0;width:32px;height:2px}
@@ -127,8 +127,7 @@ tfoot{color:var(--blue)}
 }
 @media(max-width:740px){
  nav{height:65px}
- .logo{font-size:20px;gap:6px}
- .logo svg{width:29px;height:29px}
+ .logo,.logo:hover{width:clamp(120px,38vw,158px)}
  .county{display:none}
  nav .row{gap:5px;justify-content:flex-end}
  nav small{font-size:9px}
