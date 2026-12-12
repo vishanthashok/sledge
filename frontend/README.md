@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SLEDGE frontend
 
-## Getting Started
+Next.js (App Router, TypeScript, Tailwind v4) UI for SLEDGE. Enter a Travis County address, watch the 5-step stepper, get a cited protest letter.
 
-First, run the development server:
+## Run
 
 ```bash
+cd frontend
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Modes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Default | Effect |
+|---|---|---|
+| `NEXT_PUBLIC_USE_MOCK` | unset | `1` plays `mocks/sample-result.json` with fake progress events. No backend needed. |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8000` | Backend base URL. The app POSTs to `{API_URL}/api/sledge`. |
 
-## Learn More
+Mock mode (demo-safe):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+NEXT_PUBLIC_USE_MOCK=1 npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Live mode, backend on :8000:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_USE_MOCK=0 npm run dev
+```
 
-## Deploy on Vercel
+Env vars are read at build/dev start. Restart the dev server after changing them. A "Mock data" chip shows in the header when mock mode is on.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+In mock mode, type `error` as the address to see the error screen.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Backend contract notes
+
+- Request body: `{ address, notice?, tax_rate?, demo? }`. Empty notice fields are omitted.
+- `tax_rate` is sent as a decimal (2.5% becomes `0.025`) and only when the user changes it from the 2.0% default. Otherwise the backend should apply its own assumed rate.
+- Demo links send `{ address: "Demo house 1", demo: "1" }` (or `"2"`).
+- Response is NDJSON (`progress`, `result`, `error`). The backend must allow CORS from the frontend origin.
+- Tax rate display accepts `0.02` or `2` and shows `2%` either way.
+
+## Layout
+
+```
+app/page.tsx            state machine: idle > running > done | error
+lib/types.ts            API contract types
+lib/api.ts              NDJSON streaming client + mock player
+lib/format.ts           $, commas, % formatting only (no math on values)
+components/             Hero, Stepper, SavingsCard, HomesteadBanner, SubjectCard,
+                        CompTable, TagBadge, ProtestDoc, InfoCards, ErrorState, Footer
+mocks/sample-result.json
+```
+
+Print / Save PDF prints only the protest letter (see `@media print` in `app/globals.css`).
