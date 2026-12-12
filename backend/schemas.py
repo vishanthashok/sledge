@@ -245,11 +245,11 @@ def default_travis_filing_desk() -> FilingDesk:
     year = now.year + 1 if (now.month, now.day) > (5, 15) else now.year
     return FilingDesk(
         online_protest_url=FilingDeskItem(
-            value="https://www.traviscad.org/e-file/",
-            source_url="https://www.traviscad.org/protests/",
-            note="Travis Central Appraisal District official online e-file portal.",
+            value="https://traviscad.org/portal",
+            source_url="https://traviscad.org/protests/",
+            note="Travis Central Appraisal District official online protest portal.",
         ),
-        online_protest_source_url="https://www.traviscad.org/protests/",
+        online_protest_source_url="https://traviscad.org/protests/",
         mailing_address=FilingDeskItem(
             value="Travis Central Appraisal District, P.O. Box 149012, Austin, TX 78714-9012",
             source_url="https://www.traviscad.org/contact/",

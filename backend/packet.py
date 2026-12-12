@@ -641,7 +641,7 @@ def build_deadline_ics(
     desc_parts = [
         f"File your Travis County property tax protest for {summary_addr}.",
         f"TCAD Property ID: {property_id}." if property_id else "",
-        "File online at https://www.traviscad.org/e-file/ or mail Form 50-132 to Travis Central Appraisal District.",
+        "File online at https://traviscad.org/portal or mail Form 50-132 to Travis Central Appraisal District.",
     ]
     description = " ".join(p for p in desc_parts if p).replace("\n", " ")
 
