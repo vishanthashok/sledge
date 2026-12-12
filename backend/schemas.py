@@ -6,6 +6,17 @@ from pydantic import BaseModel, Field
 
 Tag = Literal["SOURCED", "CALCULATED", "ASSUMED", "USER_PROVIDED", "NOT_FOUND"]
 ProgressStep = Literal["subject", "comps", "math", "verify", "draft"]
+RunMode = Literal["linear", "agent"]
+AgentName = Literal[
+    "planner",
+    "comps_hunter",
+    "defects_hunter",
+    "market_hunter",
+    "redteam",
+    "judge",
+]
+AgentAction = Literal["thinking", "tool_call", "found", "attack", "rebut", "verdict"]
+ValueImpact = Literal["lower", "higher", "neutral"]
 
 
 class Value(BaseModel):
@@ -91,6 +102,7 @@ class SledgeRequest(BaseModel):
     address: str
     notice: Optional[NoticeInput] = None
     tax_rate: Optional[float] = None
+    mode: RunMode = "linear"
 
 
 class SubjectProperty(BaseModel):
@@ -142,6 +154,46 @@ class SourceItem(BaseModel):
     url: str
 
 
+class WarRoomEvidence(BaseModel):
+    agent: str
+    claim: str
+    value_impact: ValueImpact
+    number: Optional[Union[int, float, str]] = None
+    source_url: str
+    quote: str
+    judge_score: Optional[int] = None
+
+
+class WarRoomAttack(BaseModel):
+    target_claim: str
+    attack: str
+    source_url: Optional[str] = None
+    rebuttal: Optional[str] = None
+    conceded: bool = False
+
+
+class WarRoomVerdict(BaseModel):
+    kept_comp_addresses: list[str] = Field(default_factory=list)
+    win_probability_low: int = 0
+    win_probability_high: int = 0
+    reasoning: str = ""
+
+
+class WarRoomStats(BaseModel):
+    tool_calls: int = 0
+    pages_read: int = 0
+    agents: int = 0
+    seconds: float = 0.0
+
+
+class WarRoomResult(BaseModel):
+    plan: str
+    evidence: list[WarRoomEvidence] = Field(default_factory=list)
+    attacks: list[WarRoomAttack] = Field(default_factory=list)
+    verdict: WarRoomVerdict
+    stats: WarRoomStats
+
+
 class SledgeResult(BaseModel):
     subject: SubjectProperty
     comps: list[Comp]
@@ -149,12 +201,21 @@ class SledgeResult(BaseModel):
     verifier_issues: list[str]
     protest: ProtestDraft
     sources: list[SourceItem]
+    war_room: Optional[WarRoomResult] = None
 
 
 class ProgressEvent(BaseModel):
     type: Literal["progress"] = "progress"
     step: ProgressStep
     message: str
+
+
+class AgentEvent(BaseModel):
+    type: Literal["agent"] = "agent"
+    agent: AgentName
+    action: AgentAction
+    detail: str
+    url: Optional[str] = None
 
 
 class ResultEvent(BaseModel):

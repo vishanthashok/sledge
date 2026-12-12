@@ -11,7 +11,15 @@ DATA_DIR = BACKEND_DIR / "data"
 load_dotenv(BACKEND_DIR / ".env")
 
 MODEL = "claude-sonnet-5-5"
+PLANNER = "claude-opus-5-5"
+JUDGE = "claude-opus-5-5"
+HUNTER = "claude-sonnet-5-5"
+PARSER = "claude-haiku-5-5"
+
 API_TIMEOUT_SECONDS = 30.0
+TOOL_TIMEOUT_SECONDS = 25.0
+AGENT_TIMEOUT_SECONDS = 120.0
+AGENT_MAX_TOOL_CALLS = 12
 DEFAULT_TAX_RATE = 0.02
 
 
