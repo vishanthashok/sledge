@@ -27,7 +27,7 @@ export default function ProtestDoc({
     <div className="row tools dash-doc-bar">
       <div>
         <h3>{filing?"Protest Brief & Letter":"Case Review"}</h3>
-        <small>Ready to submit to Travis Central Appraisal District</small>
+        <small>Review before submitting to Travis Central Appraisal District</small>
       </div>
       <div className="dash-doc-actions">
         <div className="switch" role="group" aria-label="Document view">

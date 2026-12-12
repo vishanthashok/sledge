@@ -1,8 +1,8 @@
 "use client";
-import {useMemo} from "react";
+import type {AgentEvent} from "@/lib/types";
 import type {SledgeResult} from "@/lib/types";
 import FileItWizard from "../FileItWizard";
-import SavingsHero from "./savings-hero";
+import Overview from "./overview";
 import VerdictCard from "./verdict-card";
 import EvidenceBoard from "./evidence-board";
 import BattleLog from "./battle-log";
@@ -14,72 +14,30 @@ function domainOf(url:string){
   try{return new URL(url).hostname.replace(/^www\./,"")}catch{return "source"}
 }
 
-export default function Report({result:r}:{result:SledgeResult}){
+
+export type Tab="Overview"|"Property"|"Comparable sales"|"War Room"|"Evidence"|"Sources"|"Protest letter"|"Filing desk";
+type Props={
+  result:SledgeResult;
+  tab:Tab;
+  go:(tab:Tab)=>void;
+  events:AgentEvent[];
+  preview:boolean; mock:boolean;
+  explore:React.ReactNode;
+  open:()=>void;
+};
+
+export default function Report({result:r,tab,go,events,preview,mock,explore,open}:Props){
   const {war_room:w,protest:p,analysis:a,subject:{address,property_id,...facts}}=r;
-
-  const reduction = useMemo(()=>{
-    const prop = typeof a.proposed_value.value==="number"?a.proposed_value.value:null;
-    const req = typeof a.requested_value.value==="number"?a.requested_value.value:null;
-    return prop!==null&&req!==null&&prop>req?prop-req:null;
-  },[a.proposed_value.value,a.requested_value.value]);
-
-  const winBand = w?.verdict
-    ? `${w.verdict.win_probability_low}–${w.verdict.win_probability_high}%`
-    : a.win_probability_band || "—";
-
-  return <article className="report dash-report">
-    <div className="dash-header">
-      <div>
-        <div className="dash-badges">
-          <span className="dash-pill">Travis County Case Dashboard</span>
-          <span className={`dash-pill ${a.worth_filing?"dash-pill-green":"dash-pill-muted"}`}>
-            {a.worth_filing?"Strong Protest Case":"Fair Valuation"}
-          </span>
-        </div>
-        <h2 className="dash-title">{address}</h2>
-      </div>
-      <a className="filing-link dash-cta" href="#file-your-protest">Prepare &amp; File Packet →</a>
-    </div>
-
-    <div className="dash-kpis">
-      <div className="dash-kpi">
-        <small>Est. Annual Savings</small>
-        <strong className="green">{money(a.est_annual_savings.value)}</strong>
-        <span>per year at {typeof a.tax_rate.value==="number"?`${(a.tax_rate.value*100).toFixed(2)}%`:"2.00%"}</span>
-      </div>
-      <div className="dash-kpi">
-        <small>Target Reduction</small>
-        <strong>{reduction!==null?money(reduction):"—"}</strong>
-        <span>{a.gap_percent!=null?`${a.gap_percent}% below TCAD`:"based on comps"}</span>
-      </div>
-      <div className="dash-kpi">
-        <small>Verified Comps</small>
-        <strong>{r.comps.length}</strong>
-        <span>median {money(a.median_price_per_sqft.value)}/sqft</span>
-      </div>
-      <div className="dash-kpi">
-        <small>Win Odds</small>
-        <strong className="dash-blue">{winBand}</strong>
-        <span>{r.sources.length} cited sources</span>
-      </div>
-    </div>
-
-    <nav className="dash-tabs" aria-label="Dashboard sections">
-      <a href="#section-overview">Overview</a>
-      {w&&<a href="#section-evidence">Evidence &amp; War Room</a>}
-      <a href="#section-comps">Comps ({r.comps.length})</a>
-      <a href="#section-protest">Protest Brief</a>
-      <a href="#section-sources">Laws &amp; Sources ({r.sources.length})</a>
-      <a href="#file-your-protest">File It</a>
-    </nav>
-
-    <div id="section-overview"><SavingsHero a={a}/></div>
-
-    {w&&<div id="section-evidence" className="dash-stack">
-      <VerdictCard room={w}/>
-      <div className="split"><EvidenceBoard items={w.evidence}/><BattleLog items={w.attacks}/></div>
-    </div>}
-
+  return <article className="report" aria-label={address} onClick={event=>{
+    const link=(event.target as HTMLElement).closest("a");
+    const target=link?.getAttribute("href");
+    if(target==="#section-subject"||target==="#section-comps"||target==="#section-protest"){
+      event.preventDefault();
+      go(target==="#section-subject"?"Property":target==="#section-comps"?"Comparable sales":"Protest letter");
+    }
+  }}>
+    {tab==="Overview"&&<Overview result={r} go={go}/>}
+    {tab==="Property"&&<>
     <section id="section-subject" className="panel dash-card">
       <div className="dash-card-head"><h3>Subject Property Profile</h3><small>TCAD &amp; public records</small></div>
       <div className="fields">
@@ -92,8 +50,10 @@ export default function Report({result:r}:{result:SledgeResult}){
       </div>
     </section>
 
-    <div id="section-comps"><CompTable result={r}/></div>
-
+    </>}
+    {tab==="Comparable sales"&&<div id="section-comps"><CompTable result={r}/></div>}
+    <div className="view" hidden={tab!=="Evidence"}>
+      {w?<EvidenceBoard items={w.evidence}/>:<section className="panel"><h3>Case evidence</h3><p>Quick review includes comparable sales and verification notes.</p><button onClick={()=>go("Comparable sales")}>See comparable sales</button></section>}
     <details className="panel dash-card">
       <summary>Verification Audit ({r.verifier_issues.length?`${r.verifier_issues.length} notes`:"All clear"})</summary>
       <div className="dash-audit-list">
@@ -101,6 +61,13 @@ export default function Report({result:r}:{result:SledgeResult}){
       </div>
     </details>
 
+    </div>
+    {tab==="War Room"&&<>
+      {w?<><VerdictCard room={w}/><BattleLog items={w.attacks}/></>:<section className="panel"><h3>Quick review</h3><p>Start a War Room review to see agent challenges and rebuttals.</p><button onClick={open}>New review</button></section>}
+      {!!events.length&&<details className="panel"><summary>Agent activity</summary>{events.map((e,i)=><p key={i}><small>{e.agent} / {e.action}</small>　{e.detail}</p>)}</details>}
+      {preview&&explore}
+    </>}
+    <div className="view documents" hidden={tab!=="Protest letter"}>
     <div id="section-protest">
       <ProtestDoc filing={a.worth_filing} text={p.full_text_markdown} summary={p.summary} grounds={p.grounds}/>
     </div>
@@ -120,8 +87,10 @@ export default function Report({result:r}:{result:SledgeResult}){
       </section>
     </div>
 
+    </div>
+    {tab==="Sources"&&<>
     <section id="section-sources" className="panel dash-card">
-      <div className="dash-card-head"><h3>Cited Laws &amp; Sources</h3><small>{r.sources.length} verified links</small></div>
+      <div className="dash-card-head"><h3>Cited Laws &amp; Sources</h3><small>{r.sources.length} links</small></div>
       <div className="dash-sources">
         {r.sources.map((s,i)=><a key={i} className="dash-source-chip" href={s.url} target="_blank" rel="noreferrer">
           <span className="dash-source-domain">{domainOf(s.url)}</span>
@@ -130,6 +99,9 @@ export default function Report({result:r}:{result:SledgeResult}){
       </div>
     </section>
 
-    <FileItWizard result={r}/>
+    </>}
+    <div className="view" hidden={tab!=="Filing desk"}>
+      {preview&&!mock?<section className="panel"><h3>Sample case</h3><p>Analyze your own property to prepare a filing packet. Sample information cannot be submitted.</p><button className="primary" onClick={open}>Analyze my property</button></section>:<FileItWizard result={r}/>}
+    </div>
   </article>
 }
